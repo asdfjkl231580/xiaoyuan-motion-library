@@ -1,0 +1,57 @@
+{
+  "id": "CP-04",
+  "name": "对照表逐行",
+  "scene": "compare",
+  "description": "一张三栏对照表。右边那一栏先从上往下铺出一块主色的高亮底；然后一行一行出来：左边是比什么，中间是灰色的旧答案，右边是放大弹出的新答案。",
+  "fits": "几个维度逐项比较：价格、时间、难度……每个维度两边各一个答案。最多 5 行。",
+  "prompt": "用【对照表逐行】，左栏叫「{head_left}」，右栏叫「{head_right}」，每一行是「{rows}」",
+  "duration": 5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "对比",
+    "表格",
+    "逐行"
+  ],
+  "params": [
+    {
+      "id": "head_left",
+      "type": "string",
+      "label": "中间那栏（被比下去的）的表头",
+      "default": "传统剪辑"
+    },
+    {
+      "id": "head_right",
+      "type": "string",
+      "label": "右边那栏（要推的）的表头",
+      "default": "AI 生成"
+    },
+    {
+      "id": "rows",
+      "type": "string",
+      "label": "每行写成 比什么:左边答案:右边答案，用 | 隔开",
+      "default": "时间:3 小时:10 分钟|门槛:要学软件:会打字就行|动画:自己一帧帧调:自动配好"
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "label": "每一项出现的秒数，用 | 隔开；不填就按固定间隔出",
+      "default": "",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 对照表逐行",
+  "tier": "free",
+  "license": "MIT"
+}

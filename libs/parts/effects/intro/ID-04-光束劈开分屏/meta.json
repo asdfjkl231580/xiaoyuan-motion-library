@@ -1,0 +1,25 @@
+{
+  "id": "ID-04",
+  "name": "光束劈开分屏",
+  "scene": "intro",
+  "description": "一道直立的光束从左划到右，劈开出两个画面：左边照片、右边超大“名字”，中间留一条发光的分割线。最俐落。",
+  "fits": "爆点之后 5 秒",
+  "prompt": "用【光束劈开分屏】",
+  "duration": 3.3,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "高级"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 I4",
+  "tier": "free",
+  "license": "MIT"
+}

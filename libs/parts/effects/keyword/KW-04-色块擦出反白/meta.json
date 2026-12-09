@@ -1,0 +1,28 @@
+{
+  "id": "KW-04",
+  "name": "色块擦出反白",
+  "scene": "keyword",
+  "description": "珊瑚色块从左往右扫过关键词，字变白。",
+  "fits": "一句话里要人记住的那个词",
+  "prompt": "用【色块擦出反白】",
+  "duration": 1.67,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 K1",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

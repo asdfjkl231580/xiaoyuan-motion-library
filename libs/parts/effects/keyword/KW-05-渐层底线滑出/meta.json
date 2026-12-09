@@ -1,0 +1,28 @@
+{
+  "id": "KW-05",
+  "name": "渐层底线滑出",
+  "scene": "keyword",
+  "description": "关键词下面一条蓝到珊瑚的粗底线从左滑出，字本身不动。最克制。",
+  "fits": "一句话里要人记住的那个词",
+  "prompt": "用【渐层底线滑出】",
+  "duration": 1.77,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 K2",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

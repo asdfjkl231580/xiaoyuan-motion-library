@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小源超级动效库 · 6场景×5招 定稿挑选页（电影级 + 超级科技）</title>
+<style>
+  :root {
+    --bg: #05070D; --card: #0D1322; --line: #202A42; --tx: #F8FAFC; --mut: #94A3B8;
+    --gold: #FFB800; --co: #FF5E45; --bl: #3D8BFF; --cyn: #00F0FF; --ok: #22C55E;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font-family: "PingFang SC", -apple-system, sans-serif; }
+  header, .toolbar, main, footer { max-width: 1580px; margin: auto; padding: 16px 24px; }
+  header { padding-top: 28px; }
+  h1 { margin: 0 0 8px; font-size: 28px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .pill {
+    font-size: 13px; padding: 4px 14px; border-radius: 999px;
+    background: linear-gradient(135deg, rgba(0,240,255,0.18), rgba(255,184,0,0.18));
+    border: 1px solid rgba(0,240,255,0.5); color: var(--cyn);
+  }
+  header p { color: var(--mut); font-size: 14.5px; line-height: 1.7; margin: 4px 0; }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(5, 7, 13, 0.94); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .tabs, .stabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab, .stab {
+    background: #141C30; color: var(--mut); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  .tab.active { background: var(--gold); color: #05070D; border-color: var(--gold); }
+  .stab.active { background: var(--cyn); color: #05070D; border-color: var(--cyn); }
+
+  h2 {
+    margin: 28px 0 4px; font-size: 22px; border-left: 5px solid var(--gold); padding-left: 12px;
+  }
+  .sub { color: var(--mut); font-size: 14px; margin: 0 0 14px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 470px), 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 13px;
+    display: flex; flex-direction: column; gap: 10px; transition: border-color 0.2s, opacity 0.2s;
+  }
+  .card[data-v="ok"]  { border-color: var(--ok); box-shadow: 0 0 30px rgba(34,197,94,0.18); }
+  .card[data-v="alt"] { border-color: var(--bl); }
+  .card[data-v="no"]  { opacity: 0.4; }
+
+  .chead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .chead h3 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chead h3 b { padding: 2px 8px; border-radius: 6px; background: var(--co); color: #FFF; font-size: 12.5px; }
+  .stag {
+    font-size: 11.5px; padding: 2px 8px; border-radius: 999px; font-weight: 700;
+    background: rgba(0,240,255,0.12); border: 1px solid rgba(0,240,255,0.4); color: var(--cyn);
+  }
+  .stag.cinema { background: rgba(255,184,0,0.14); border-color: rgba(255,184,0,0.45); color: var(--gold); }
+  .stag.fluid  { background: rgba(168,85,247,0.16); border-color: rgba(168,85,247,0.5); color: #D8B4FE; }
+
+  .acts { display: flex; gap: 6px; flex-shrink: 0; }
+  .acts button {
+    background: #182138; color: var(--mut); border: 1px solid #2C3A5E;
+    border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .acts button:hover { color: #FFF; border-color: var(--gold); }
+  .acts button.zm { color: var(--gold); }
+
+  .sbox {
+    width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+    background: #04060B; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .sbox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .desc { font-size: 13px; color: var(--mut); line-height: 1.55; min-height: 40px; }
+
+  .btns { display: flex; gap: 8px; }
+  .btns button {
+    flex: 1; background: #182035; color: var(--tx); border: 1px solid #2D3B5E;
+    border-radius: 8px; padding: 8px 4px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .card[data-v="ok"]  .ok  { background: var(--ok); border-color: var(--ok); color: #052E16; }
+  .card[data-v="alt"] .alt { background: var(--bl); border-color: var(--bl); color: #FFF; }
+  .card[data-v="no"]  .no  { background: #882626; border-color: #882626; color: #FFF; }
+
+  footer {
+    position: sticky; bottom: 0; z-index: 40;
+    background: rgba(5, 7, 13, 0.96); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  footer button#cp {
+    background: linear-gradient(135deg, #FFB800, #FF5E45); color: #05070D;
+    border: 0; border-radius: 10px; padding: 11px 22px; font-size: 15px; font-weight: 900; cursor: pointer;
+  }
+  footer textarea {
+    flex: 1; min-width: 240px; height: 42px; background: #0A0F1D; color: var(--tx);
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 12.5px;
+  }
+
+  #modal {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    background: rgba(3, 5, 10, 0.94); backdrop-filter: blur(12px);
+    align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 20px;
+  }
+  #modal.open { display: flex; }
+  #modal .mbox {
+    width: min(92vw, 1440px); aspect-ratio: 16 / 9;
+    border-radius: 16px; overflow: hidden; border: 2px solid var(--gold);
+    box-shadow: 0 30px 100px rgba(0,0,0,0.85); background: #05070D;
+  }
+  #modal iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #modal .mbar { display: flex; align-items: center; gap: 14px; }
+  #modal .mbar button {
+    background: #1B243D; color: #FFF; border: 1px solid #35456E;
+    border-radius: 8px; padding: 8px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>小源超级动效库 · 定稿挑选页 <span class="pill">6 大场景 × 5 招 = 30 满配动效 · 超级科技 + 高燃电影 + 流体极光</span></h1>
+  <p>全部 30 招均按<strong>无框满屏 + 残影/震屏/冲击波/Canvas 物理粒子/3D 景深</strong>满配标准打造，涵盖「高燃电影」「超级科技全息 HUD」「黑金激光」「VisionOS 流体极光」等截然不同的风格。滑到哪格自动循环播放，可点「⤢ 大屏」全屏验货；挑完点最下面<strong>「复制我的定稿选择」</strong>发回给我，我们立刻把留下的招式封成三端共享正式素材库。</p>
+</header>
+
+<div class="toolbar">
+  <div class="tabs" id="tabs"></div>
+  <div class="stabs" id="stabs">
+    <button class="stab active" data-st="ALL">全部风格</button>
+    <button class="stab" data-st="scifi">⚡ 超级科技</button>
+    <button class="stab" data-st="cinema">🎬 高燃电影</button>
+    <button class="stab" data-st="fluid">✨ 流体/空间</button>
+  </div>
+</div>
+
+<main id="main"></main>
+
+<footer>
+  <button id="cp">复制我的定稿选择</button>
+  <span id="st" style="color:var(--mut);font-size:13.5px;"></span>
+  <textarea id="out" readonly placeholder="点选核准/备选/不要后，这里会生成你的定稿清单"></textarea>
+</footer>
+
+<div id="modal">
+  <div class="mbar">
+    <span id="mTitle" style="font-size:18px;font-weight:700;color:var(--gold);"></span>
+    <button id="mReplay">↻ 从头重播</button>
+    <button id="mClose">✕ 关闭大屏</button>
+  </div>
+  <div class="mbox"><iframe id="mFrame"></iframe></div>
+</div>
+
+<script>
+const SCENES = [
+  ["A", "场景 A · 爆点开场（前 3 秒锁喉）", "决定 73% 播放量生死的前 3 秒：从电影快闪、全息解密、激光切装甲到曲速冲镜。", [
+    ["A01", "7帧快闪 + 双残影巨字砸屏", "cinema", "电影预告", "0.2s 7帧真实截图+单字快切 → 260px红蓝残影砸落 + 冲击波 + 95颗重力火星。"],
+    ["A02", "量子全息扫描解密开场", "scifi", "超级科技", "青蓝透视网格 + 双旋转HUD环 + 激光扫描线逐字解密锁定巨字 + 脉冲锁屏。"],
+    ["A03", "高能激光对角线切割黑金装甲", "scifi", "黑金激光", "高能激光束火花四溅沿对角切开双块暗金装甲板，装甲炸飞露出炽金核心标题。"],
+    ["A04", "VisionOS 极光流体玻璃折射", "fluid", "空间流体", "Canvas 实时紫青极光流体波纹 + 悬浮毛玻璃空间棱镜 3D 景深拉清 + 扫光。"],
+    ["A05", "曲速星空隧道超光速冲镜", "scifi", "星际曲速", "Canvas 190 颗星轨超光速向镜头冲刺拉伸 → 轰然刹停闪白炸出核心暴论。"]
+  ]],
+  ["B", "场景 B · 观点反转 & 痛点重击", "把观众原有错误认知瞬间击碎，建立强烈“原来我看错了”的继续看动机。", [
+    ["B01", "激光红斩劈碎旧认知 → 喷泉新判", "cinema", "高燃电影", "珊瑚红激光一刀将旧观念劈成两半炸飞，新观点伴随 100 颗火焰喷泉冲出。"],
+    ["B02", "赛博系统红屏报错 → 覆写升级", "scifi", "赛博覆写", "红屏 CRITICAL 报错框震屏抖动 → 青蓝能量波一键 OVERRIDE 刷新至 V4.0。"],
+    ["B03", "3D 巨石砸翻认知天平 + 火星", "cinema", "物理冲击", "炽金「真实痛点」重块轰然砸落，弹性砸翻 3D 杠杆天平 + 冲击波火星四射。"],
+    ["B04", "视觉撕裂双屏对撞 + 闪电 VS", "cinema", "高能对撞", "左红误区与右绿正解两块斜切屏高速对撞合拢，中缝炸出 180px 发光 VS 徽章。"],
+    ["B05", "战术狙击准星 HUD 锁死真痛点", "scifi", "战术HUD", "红色战术十字准星全屏搜索排除伪因，瞬间缩紧锁死唯一真病因并轰出脉冲。"]
+  ]],
+  ["C", "场景 C · 数据核爆 & 商业实证", "用震撼的动态数据把说服力拉满，适合实测对比、复盘、成交与增长证明。", [
+    ["C01", "320px 烫金巨字飙升 + 火焰喷泉", "cinema", "数据核爆", "满屏巨型烫金数字狂飙 + 底部 120 颗上升火焰粒子喷泉 + 扫光倍数爆标。"],
+    ["C02", "全息 3D 能量柱阵列对比", "scifi", "全息数据", "青蓝透视网格地板上四根发光能量柱逐级拔起，顶峰爆出 2.5 倍红色射线标签。"],
+    ["C03", "战斗机驾驶舱 HUD 仪表盘报警", "scifi", "战机HUD", "双环刻度仪表盘发光指针轰鸣飙进红区，170px 巨数狂跳触发红光告警冲击波。"],
+    ["C04", "霓虹指数拐点曲线 + 火星爆发", "fluid", "曲线叙事", "灰线线性苦干 vs 发光金色指数起飞曲线，在破局拐点炸开光环直冲顶端火星。"],
+    ["C05", "3D 机械翻牌里程表 + 震屏落定", "cinema", "重工机械", "四块超大 3D 机场翻牌高速翻滚锁死成交数，落定震屏冲击波 + 金属扫光。"]
+  ]],
+  ["D", "场景 D · 逻辑拆解 & 结构推进", "每 15–20 秒推进一层理解，让复杂方法论一眼看懂且爽感不断。", [
+    ["D01", "3D 弧形甩牌 → 翻面聚焦 → 胶囊", "cinema", "3D连招", "5张3D牌弧形甩入翻面迸火星 → 放大第2张虚化其余景深 → 收进底部导航胶囊。"],
+    ["D02", "神经网络节点光脉冲传导闭环", "scifi", "神经光网", "Canvas 全息脑网多条发光突触上能量光球高速传导，依次点亮五节点增长闭环。"],
+    ["D03", "全息蓝图三核能量磁吸咬合", "scifi", "科技蓝图", "流量/转化/交付三块发光核心从三方呼啸飞入磁吸咬合，震屏炸出蓝金能量波。"],
+    ["D04", "3D 透视时间公路 · 光柱冲天", "fluid", "空间时间轴", "斜角 3D 时间大道延伸，一年 3 次顾问节点依次升起冲天光柱与脉冲波纹。"],
+    ["D05", "思维盲区科幻声呐雷达扫描", "scifi", "声呐雷达", "旋转金色雷达光扇扫过暗区，瞬间爆亮外部盲区坐标并弹出发光战术标签。"]
+  ]],
+  ["E", "场景 E · 真人实拍 & 界面联动", "直接叠加在你 4K 真人实拍或真实软件画面之上，真人与科技感无缝融合。", [
+    ["E01", "3D 网页狙击弹大 + 放大镜 + 红章", "cinema", "界面连招", "真实网页 3D 摆正 → 光标点击 2.4× 弹大 → 光学放大镜+老虎机 → 红章砸屏。"],
+    ["E02", "真人实拍 · 钢铁侠式 AR 战术 HUD", "scifi", "AR实拍", "直接叠在小源 4K 实拍上！人脸双旋转全息追踪环 + 侧边声波频谱数据栏。"],
+    ["E03", "微信/AI 高情商对话激光反杀", "scifi", "对话推演", "客户提问气泡弹出 → 红激光斩掉新手错回 → 扫光绿框弹出顾问级高阶回应。"],
+    ["E04", "真人丝滑缩屏画中画 + 能量步轨", "fluid", "口播画中画", "全屏实拍平滑缩成左侧发光圆角窗，右侧依次弹入三张扫光步骤能量卡。"],
+    ["E05", "爆款手机通知瀑布 + 实时监控屏", "scifi", "实时看板", "左侧四条高能转发/评论通知微震连弹，右侧科幻监控屏实时狂飙播放与完播率。"]
+  ]],
+  ["F", "场景 F · 品牌卡 & 电影级收尾转化", "强化「小源说说」个人 IP 记忆点，把最后 3 秒变成关注、转发与评论转化。", [
+    ["F01", "300 粒子引力涡旋 → 真人品牌卡", "scifi", "粒子涡旋", "Canvas 300 颗粒子带拖尾旋转坍缩 → 核爆闪白 → 旋转光环真人头像+210px大字。"],
+    ["F02", "全息投影底座升起 3D 玻璃名片", "scifi", "全息投影", "底部青蓝全息投影仪射出立体光锥与上升光尘，悬浮 3D 玻璃个人名片凌空凝结。"],
+    ["F03", "双斜色带赛车扫幕 → 金句火星", "cinema", "高速扫幕", "红蓝高速双斜色带清屏切镜 → 150px 终极金句震屏定格 + 95 颗彩色火星喷泉。"],
+    ["F04", "深空粒子星云 → 光标点赞关注爆", "fluid", "星云转化", "Canvas 深空星尘连线背景 + 失焦拉清金句 + 真实光标点击「+关注」炸光。"],
+    ["F05", "能量收纳打包 → 评论暗号光爆", "cinema", "暗号转化", "三张赠品卡旋转吸入发光文件夹 + 评论区打出暗号「切片」点击发送全屏炸星火。"]
+  ]]
+];
+
+const KEY = "xiaoyuan-pro30-final-v1";
+let PICKS = {};
+try { PICKS = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+let CUR_SCENE = "ALL";
+let CUR_STYLE = "ALL";
+
+const tabsEl = document.getElementById("tabs");
+const mainEl = document.getElementById("main");
+const stEl = document.getElementById("st");
+const outEl = document.getElementById("out");
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const f = e.target;
+    if (e.isIntersecting) {
+      const url = `demo.html?id=${f.dataset.id}`;
+      if (f.getAttribute("src") !== url) f.setAttribute("src", url);
+    } else if (f.getAttribute("src")) {
+      f.removeAttribute("src");
+    }
+  });
+}, { rootMargin: "220px" });
+
+function renderTabs() {
+  const all = [["ALL", "全部 6 场景（30招）"], ...SCENES.map(([k, t]) => [k, t.split("（")[0]])];
+  tabsEl.innerHTML = all.map(([k, l]) => `<button class="tab ${CUR_SCENE === k ? "active" : ""}" data-s="${k}">${l}</button>`).join("");
+  tabsEl.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+    CUR_SCENE = b.dataset.s; renderTabs(); renderGrid();
+  });
+}
+
+document.querySelectorAll(".stab").forEach(b => b.onclick = () => {
+  CUR_STYLE = b.dataset.st;
+  document.querySelectorAll(".stab").forEach(x => x.classList.toggle("active", x === b));
+  renderGrid();
+});
+
+function renderGrid() {
+  io.disconnect();
+  mainEl.innerHTML = "";
+  const list = CUR_SCENE === "ALL" ? SCENES : SCENES.filter(s => s[0] === CUR_SCENE);
+  list.forEach(([sk, title, sub, items]) => {
+    const filtered = CUR_STYLE === "ALL" ? items : items.filter(it => it[2] === CUR_STYLE);
+    if (!filtered.length) return;
+    const sec = document.createElement("section");
+    sec.innerHTML = `<h2>${title}</h2><p class="sub">${sub}</p><div class="grid"></div>`;
+    const grid = sec.querySelector(".grid");
+    filtered.forEach(([id, name, stKey, stLabel, desc]) => {
+      const c = document.createElement("div");
+      c.className = "card";
+      c.dataset.id = id;
+      if (PICKS[id]) c.dataset.v = PICKS[id];
+      c.innerHTML = `
+        <div class="chead">
+          <h3><b>${id}</b>${name} <span class="stag ${stKey}">${stLabel}</span></h3>
+          <div class="acts">
+            <button class="rp" title="重播">↻</button>
+            <button class="zm" title="影院大屏">⤢ 大屏</button>
+          </div>
+        </div>
+        <div class="sbox"><iframe data-id="${id}"></iframe></div>
+        <div class="desc">${desc}</div>
+        <div class="btns">
+          <button class="ok">核准留下</button>
+          <button class="alt">备选</button>
+          <button class="no">淘汰</button>
+        </div>`;
+      const ifr = c.querySelector("iframe");
+      c.querySelector(".rp").onclick = () => {
+        if (ifr.contentWindow && ifr.contentWindow.replay) ifr.contentWindow.replay();
+        else ifr.src = `demo.html?id=${id}&r=${Date.now()}`;
+      };
+      c.querySelector(".zm").onclick = () => openModal(id, name);
+      ["ok", "alt", "no"].forEach(v => {
+        c.querySelector("." + v).onclick = () => {
+          if (c.dataset.v === v) { delete c.dataset.v; delete PICKS[id]; }
+          else { c.dataset.v = v; PICKS[id] = v; }
+          try { localStorage.setItem(KEY, JSON.stringify(PICKS)); } catch (e) {}
+          updateSummary();
+        };
+      });
+      grid.appendChild(c);
+      io.observe(ifr);
+    });
+    mainEl.appendChild(sec);
+  });
+}
+
+function buildText() {
+  const L = { ok: "核准", alt: "备选", no: "淘汰" };
+  return "小源超级动效库（30选）定稿选择：\n" +
+    SCENES.map(([k, t, _, items]) =>
+      t.split("（")[0] + "：" + items.map(([id, n]) => `${id}${n}(${PICKS[id] ? L[PICKS[id]] : "未选"})`).join("、")
+    ).join("\n");
+}
+
+function updateSummary() {
+  const total = Object.keys(PICKS).length;
+  const okN = Object.values(PICKS).filter(v => v === "ok").length;
+  const altN = Object.values(PICKS).filter(v => v === "alt").length;
+  stEl.textContent = `已评 ${total} / 30（核准 ${okN} · 备选 ${altN}）`;
+  outEl.value = buildText();
+}
+
+document.getElementById("cp").onclick = async () => {
+  updateSummary();
+  outEl.select();
+  try {
+    await navigator.clipboard.writeText(outEl.value);
+    stEl.textContent = "✓ 定稿清单已复制，直接粘贴回对话即可！";
+  } catch (e) {
+    document.execCommand("copy");
+    stEl.textContent = "✓ 已全选，请按 Cmd+C 复制";
+  }
+};
+
+const modal = document.getElementById("modal"), mFrame = document.getElementById("mFrame"), mTitle = document.getElementById("mTitle");
+function openModal(id, name) { mTitle.textContent = `${id} · ${name}`; mFrame.src = `demo.html?id=${id}`; modal.classList.add("open"); }
+document.getElementById("mReplay").onclick = () => { if (mFrame.contentWindow && mFrame.contentWindow.replay) mFrame.contentWindow.replay(); };
+document.getElementById("mClose").onclick = () => { modal.classList.remove("open"); mFrame.removeAttribute("src"); };
+modal.onclick = e => { if (e.target === modal) document.getElementById("mClose").click(); };
+
+renderTabs();
+renderGrid();
+updateSummary();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "id": "UI-08",
+  "name": "大字翻牌 + 色块标签",
+  "scene": "ui-demo",
+  "description": "不画软件窗口，直接把要搜的词用超大翻牌字打出来，下面色块写“已安装”。最省画面、最杂志。",
+  "fits": "教学最核心的画面",
+  "prompt": "用【大字翻牌 + 色块标签】",
+  "duration": 2.4,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 U4",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

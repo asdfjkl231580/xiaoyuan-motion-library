@@ -1,0 +1,28 @@
+{
+  "id": "UI-06",
+  "name": "卡片 3D 翻入 + 逐字输入",
+  "scene": "ui-demo",
+  "description": "没有光标，每一步是一张卡片从下面 3D 翻进来，卡片上的字自己打出来，最后盖上“已安装”色块。节奏快、干净。",
+  "fits": "教学最核心的画面",
+  "prompt": "用【卡片 3D 翻入 + 逐字输入】",
+  "duration": 2.8,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 U2",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

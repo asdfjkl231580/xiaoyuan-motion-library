@@ -1,0 +1,28 @@
+{
+  "id": "OP-08",
+  "name": "巨大数字砸下",
+  "scene": "opening",
+  "description": "用片子里最狠的数字开场：“20 分钟”从天而降砸在画面上，整个画面震一下。适合有数字的集数。",
+  "fits": "前 3 秒抓住人的第一个画面",
+  "prompt": "用【巨大数字砸下】",
+  "duration": 2.27,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 H4",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

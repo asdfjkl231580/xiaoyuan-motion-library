@@ -1,0 +1,28 @@
+{
+  "id": "LS-04",
+  "name": "杂志编号列表",
+  "scene": "list",
+  "description": "大号编号 + 粗字逐行出现，每行出现时左边一小块珊瑚色块闪一下。最像杂志目录。",
+  "fits": "“它自己拆分镜、写画面、做动画、渲染”这类流程",
+  "prompt": "用【杂志编号列表】",
+  "duration": 3.17,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 L4",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "AV-03",
+  "name": "渐层环",
+  "scene": "avatar",
+  "description": "圆形头像外面一圈蓝到珊瑚的渐层环，环会慢慢转。科技感最重。",
+  "fits": "数字人头像全程固定在右下角",
+  "prompt": "用【渐层环】",
+  "duration": 3.8,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 A3",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

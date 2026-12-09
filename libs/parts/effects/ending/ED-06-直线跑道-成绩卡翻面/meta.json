@@ -1,0 +1,28 @@
+{
+  "id": "ED-06",
+  "name": "直线跑道 + 成绩卡翻面",
+  "scene": "ending",
+  "description": "直线跑道，品牌小头像跑到终点，冲线后终点那张卡翻面变成成绩卡（第几圈 / 工具 / 用时）。",
+  "fits": "每集固定的结尾",
+  "prompt": "用【直线跑道 + 成绩卡翻面】",
+  "duration": 3.4,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 E1",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

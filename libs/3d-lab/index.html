@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小源真 3D 立体实验场 · Three.js 浅色摄影棚工业美学（3 大王炸样板）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #F1F5F9; color: #0F172A;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    padding: 32px 38px 80px;
+  }
+  .wrap { max-width: 1460px; margin: 0 auto; }
+  .hero {
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 22px; padding: 28px 32px;
+    box-shadow: 0 12px 36px rgba(15,23,42,0.06); margin-bottom: 28px;
+  }
+  .hero h1 { font-size: 32px; font-weight: 900; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .pill { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: #FFF7ED; color: #EA580C; border: 1px solid #FDBA74; font-weight: 900; }
+  .pill.dark { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+  .hero p { margin-top: 10px; font-size: 15px; color: #475569; line-height: 1.7; max-width: 1040px; }
+
+  .cards { display: flex; flex-direction: column; gap: 28px; }
+  .card {
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 18px 48px rgba(15,23,42,0.08);
+  }
+  .chead {
+    padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 1px solid #F1F5F9; flex-wrap: wrap;
+  }
+  .left { display: flex; align-items: center; gap: 12px; }
+  .cid { font-family: Menlo, monospace; font-size: 13px; font-weight: 900; padding: 5px 10px; border-radius: 8px; background: #F97316; color: #FFFFFF; }
+  .cname { font-size: 20px; font-weight: 900; color: #0F172A; }
+  .csub { font-size: 13px; color: #64748B; margin-top: 2px; }
+  .acts { display: flex; align-items: center; gap: 10px; }
+  .btn {
+    border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A;
+    padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .btn:hover { background: #F8FAFC; border-color: #94A3B8; }
+  .btn.pri { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+  .btn.pri:hover { background: #1E293B; }
+
+  .view { width: 100%; aspect-ratio: 16 / 9; background: #ECEFF3; position: relative; }
+  .view iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .cfoot {
+    padding: 14px 24px; background: #F8FAFC; border-top: 1px solid #F1F5F9;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  }
+  .scrub { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #475569; font-weight: 700; }
+  .scrub input { width: 220px; accent-color: #F97316; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2E8F0; color: #334155; font-weight: 700; }
+
+  #modal {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.92); z-index: 999;
+    display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 20px;
+  }
+  #modal.open { display: flex; }
+  #modalBox { width: min(94vw, 1440px); aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 100px rgba(0,0,0,0.6); }
+  #modalBox iframe { width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>小源真 3D 立体实验场 <span class="pill">Three.js 真 3D WebGL 引擎</span> <span class="pill dark">对标黄叔「AI 爆款工厂」浅色立体美学</span></h1>
+    <p>完全不是 2D 卡片加阴影！下面 3 个样板均由 <b>Three.js 真 3D 引擎离线实时渲染</b>：统一亮白浅色摄影棚、真实平行光软阴影（PCFSoftShadowMap）、物理实体化数据物件、抛光地板反光与 3D 摄像机 XYZ 空间穿梭。你可以拖动下方时间条逐帧看光影厚度，也可以全屏播放体验 60fps 镜头推进。</p>
+  </div>
+  <div class="cards" id="cards"></div>
+</div>
+
+<div id="modal">
+  <div style="display:flex;align-items:center;gap:14px;color:#FFF;">
+    <span id="mTitle" style="font-size:18px;font-weight:900;"></span>
+    <button class="btn" id="mReplay">↻ 重播</button>
+    <button class="btn" id="mClose">✕ 关闭</button>
+  </div>
+  <div id="modalBox"><iframe id="mFrame"></iframe></div>
+</div>
+
+<script>
+const DEMOS = [
+  {
+    id: 'T3D_4',
+    maxT: 8.6,
+    name: '🔥 新增王炸：小源 3D 巨型爆款视频照片墙 + 镜头扎进计数台 + Z 轴 20 层叠牌',
+    sub: '完整复刻黄叔开场 0–16s 四连神技 · 100% 铺入你本机 64 张真实作品形成 128 格 3D 凹槽墙，贴地仰拍逐格点亮 → 扎进计数台 → Z 轴拔出 20 层 v1..v20 叠牌对比！',
+    tags: ['128 格真实作品凹槽墙', '贴地仰拍逐格点亮', 'Z 轴扎进计数板转场', '20 层立体版本叠牌']
+  },
+  {
+    id: 'T3D_1',
+    maxT: 6.0,
+    name: '3D 浅色工业展厅一镜到底走廊穿梭',
+    sub: '对标黄叔 031.5s & 060.2s · 玻璃窗柱列 + 吊灯钢梁 + 6 块带底座实体立牌 + 地板镜像倒影 + 尽头主展墙',
+    tags: ['真 3D 建筑纵深', '多平面视差穿梭', '实体立牌与接触阴影', '抛光地板微倒影']
+  },
+  {
+    id: 'T3D_2',
+    maxT: 6.0,
+    name: '3D 实体硬币柱阵数据森林爆发',
+    sub: '对标黄叔 117.6s · 420+ 枚双色倒角 3D 硬币物理落栈堆高 + 低机位环绕仰拍 + 实体悬浮数据牌',
+    tags: ['物理数据实体化', '420+ 真实阴影叠层', '3D 环绕推拉运镜', '浅色棚拍高质感']
+  },
+  {
+    id: 'T3D_3',
+    maxT: 6.0,
+    name: '3D 自动化流水线传送带 + 机械臂 + AI 质检出厂门',
+    sub: '对标黄叔 069.8s / 098.5s / 108.0s · 前景可动橙色机械臂遮挡 + 6 只高清标牌纸箱 + 5 颗绿灯质检龙门架 + 出厂大门',
+    tags: ['前景机械臂遮挡景深', '实景物理传送带', '5 灯逐颗变绿交互', '完整产线隐喻']
+  }
+];
+
+const container = document.getElementById('cards');
+DEMOS.forEach(d => {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = `
+    <div class="chead">
+      <div class="left">
+        <span class="cid">${d.id}</span>
+        <div>
+          <div class="cname">${d.name}</div>
+          <div class="csub">${d.sub}</div>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn" data-a="rep">↻ 重播</button>
+        <button class="btn pri" data-a="full">⤢ 全屏大屏看立体感</button>
+      </div>
+    </div>
+    <div class="view"><iframe src="stage3d.html?id=${d.id}"></iframe></div>
+    <div class="cfoot">
+      <div class="scrub">
+        <span>手动拖帧检验光影：</span>
+        <input type="range" min="0" max="${d.maxT || 6.0}" step="0.05" value="0">
+        <span class="ts" style="font-family:Menlo,monospace;min-width:44px;">LIVE</span>
+      </div>
+      <div class="tags">${d.tags.map(t => `<span class="tag">✓ ${t}</span>`).join('')}</div>
+    </div>`;
+  const ifr = el.querySelector('iframe');
+  const rng = el.querySelector('input');
+  const tsEl = el.querySelector('.ts');
+  el.querySelector('[data-a="rep"]').onclick = () => {
+    tsEl.textContent = 'LIVE';
+    try { ifr.contentWindow.replay(); } catch { ifr.src = `stage3d.html?id=${d.id}`; }
+  };
+  el.querySelector('[data-a="full"]').onclick = () => {
+    document.getElementById('mTitle').textContent = `${d.id} · ${d.name}`;
+    document.getElementById('mFrame').src = `stage3d.html?id=${d.id}`;
+    document.getElementById('modal').classList.add('open');
+  };
+  rng.oninput = () => {
+    const v = parseFloat(rng.value);
+    tsEl.textContent = v.toFixed(1) + 's';
+    try { ifr.contentWindow.__seekTo(v); } catch {}
+  };
+  container.appendChild(el);
+});
+
+document.getElementById('mClose').onclick = () => { document.getElementById('modal').classList.remove('open'); document.getElementById('mFrame').src = 'about:blank'; };
+document.getElementById('mReplay').onclick = () => { try { document.getElementById('mFrame').contentWindow.replay(); } catch {} };
+</script>
+</body>
+</html>

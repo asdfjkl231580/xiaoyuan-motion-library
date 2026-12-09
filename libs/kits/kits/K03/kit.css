@@ -1,0 +1,14 @@
+/* K03 杂志排版 */
+.k03 { font-family: 'Noto Serif SC', serif; color: #111; background: #f3efe6; box-shadow: -40px 0 80px #0003; }
+.k03 .d { font-family: 'Playfair Display', serif; white-space: nowrap; }
+.k03 .it { font-family: 'Playfair Display', serif; font-style: italic; white-space: nowrap; }
+.k03 .h { font-weight: 900; white-space: nowrap; }
+.k03 .red { color: #d6301f; }
+.k03 .top { left: 110px; top: 60px; width: 1700px; display: flex; justify-content: space-between; font-family: 'Playfair Display', serif; font-size: 24px; letter-spacing: .28em; }
+.k03 .rule { position: absolute; height: 2px; background: #111; transform-origin: 0 50%; }
+.k03 .vr { position: absolute; width: 2px; background: #111; transform-origin: 50% 0; }
+.k03 .mk { position: absolute; overflow: hidden; }
+.k03 b { color: #d6301f; font-weight: 900; font-style: normal; }
+.k03 .sub { font-size: 56px; font-weight: 700; color: #111; bottom: 58px; }
+.k03 .sub::before { content: ""; display: inline-block; width: 16px; height: 16px; background: #d6301f; margin-right: 20px; position: relative; top: -6px; }
+.k03 .ring { position: absolute; border: 5px solid #d6301f; border-radius: 50%; }

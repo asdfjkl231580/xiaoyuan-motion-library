@@ -1,0 +1,25 @@
+{
+  "id": "TR-04",
+  "name": "3D 翻页",
+  "scene": "transition",
+  "description": "整个画面像一页纸往左翻过去，背面就是下一章。最像在翻教材。",
+  "fits": "从上一章切到下一章的那一下",
+  "prompt": "用【3D 翻页】",
+  "duration": 2.0,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 T4",
+  "tier": "free",
+  "license": "MIT"
+}

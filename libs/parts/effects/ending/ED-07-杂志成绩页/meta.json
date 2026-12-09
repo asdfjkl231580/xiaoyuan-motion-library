@@ -1,0 +1,28 @@
+{
+  "id": "ED-07",
+  "name": "杂志成绩页",
+  "scene": "ending",
+  "description": "整页像杂志封底：巨大的“20”分钟、粗黑线上小头像冲过去，最后“关注”大字冲进来，下面一条珊瑚线。",
+  "fits": "每集固定的结尾",
+  "prompt": "用【杂志成绩页】",
+  "duration": 3.3,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 E2",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小源统一多风格动效母库 v2.1 · 32 招终极核准（16:9 + 9:16 双画幅）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #080B12; color: #F1F5F9;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    padding: 28px 34px 96px;
+  }
+  .top {
+    max-width: 1520px; margin: 0 auto 22px;
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 20px;
+  }
+  .title { font-size: 30px; font-weight: 900; letter-spacing: 0.5px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .pill { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: rgba(61,139,255,0.16); color: #93C5FD; border: 1px solid rgba(61,139,255,0.35); font-weight: 700; }
+  .pill.gold { background: rgba(250,204,21,0.14); color: #FDE047; border-color: rgba(250,204,21,0.35); }
+  .sub { color: #94A3B8; font-size: 14px; margin-top: 8px; line-height: 1.6; max-width: 980px; }
+
+  .toolbar {
+    max-width: 1520px; margin: 0 auto 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    background: #0F1420; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px 18px;
+  }
+  .group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .glabel { font-size: 12px; color: #64748B; font-weight: 800; letter-spacing: 1px; margin-right: 4px; text-transform: uppercase; }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.12); background: #161D2D; color: #CBD5E1;
+    padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: #1E293B; color: #FFF; border-color: rgba(255,255,255,0.28); }
+  .btn.active { background: #3B82F6; color: #FFF; border-color: #60A5FA; box-shadow: 0 0 18px rgba(59,130,246,0.35); }
+  .btn.ratio-active { background: #F59E0B; color: #09090B; border-color: #FBBF24; }
+  .btn.safe-active { background: #10B981; color: #052E16; border-color: #34D399; }
+
+  .grid {
+    max-width: 1520px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 20px;
+  }
+  .grid.mode-9x16 { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
+
+  .card {
+    background: #0F1420; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .chead {
+    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .cid { font-family: Menlo, monospace; font-size: 13px; font-weight: 900; padding: 3px 8px; border-radius: 6px; background: rgba(59,130,246,0.2); color: #93C5FD; }
+  .cid.skin-swiss-brutalist { background: #D9FF00; color: #000; }
+  .cid.skin-y2k-glitch { background: #CCFF00; color: #000; }
+  .cid.skin-apple-keynote { background: #F5F5F7; color: #1D1D1F; }
+  .cid.skin-github-pro { background: #10B981; color: #052E16; }
+  .cname { font-size: 15px; font-weight: 800; color: #F8FAFC; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cbtns { display: flex; gap: 6px; }
+  .mbtn {
+    border: 1px solid rgba(255,255,255,0.14); background: #172033; color: #E2E8F0;
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .mbtn:hover { background: #263552; }
+  .mbtn.copied { background: #10B981; color: #052E16; border-color: #34D399; }
+
+  .frame-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #04060C; overflow: hidden; }
+  .grid.mode-9x16 .frame-box { aspect-ratio: 9 / 16; }
+  .frame-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .cfoot { padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.06); color: #94A3B8; font-weight: 700; }
+  .desc { font-size: 13px; color: #94A3B8; line-height: 1.5; }
+
+  /* Fullscreen Modal */
+  #modal {
+    position: fixed; inset: 0; background: rgba(2,4,10,0.92); z-index: 999;
+    display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 24px;
+  }
+  #modal.open { display: flex; }
+  #modalStage { width: min(92vw, 1360px); aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.18); background: #000; }
+  #modalStage.v916 { width: auto; height: 84vh; aspect-ratio: 9/16; }
+  #modalStage iframe { width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    <div class="title">
+      小源统一多风格动效母库 v2.1
+      <span class="pill">32 招终极核准</span>
+      <span class="pill gold">Claude · Codex · Antigravity · HyperFrames 通用</span>
+    </div>
+    <div class="sub">
+      完整集齐你亲选定稿的 <b>21 招深色电影 / 超级科幻主力</b> + <b>8 招 GitHub 顶流开源新流派（Dan Koe 分形树 / 3D 爆炸拆解 / 3D 航线地图 / 磁力点阵 / AI 命令流式生成 / 无限白板穿梭 / 滑块联动数据 / 高定遮罩反色）</b> + <b>3 招破圈高对比皮肤（瑞士黑黄 / Win98 弹窗反杀 / Apple 纯白）</b>。
+    </div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="group" id="skinFilters">
+    <span class="glabel">风格皮肤</span>
+    <button class="btn active" data-skin="all">全部 (32)</button>
+    <button class="btn" data-skin="github-pro">GitHub 新流派 (8)</button>
+    <button class="btn" data-skin="dark-cinema">深色电影/科幻 (21)</button>
+    <button class="btn" data-skin="swiss-brutalist">瑞士黑黄粗野 (1)</button>
+    <button class="btn" data-skin="y2k-glitch">Y2K 弹窗反杀 (1)</button>
+    <button class="btn" data-skin="apple-keynote">Apple 纯白极简 (1)</button>
+  </div>
+  <div class="group" id="sceneFilters">
+    <span class="glabel">适用场景</span>
+    <button class="btn active" data-scene="all">全部</button>
+    <button class="btn" data-scene="A">A 爆点开场</button>
+    <button class="btn" data-scene="B">B 观点反转</button>
+    <button class="btn" data-scene="C">C 数据核爆</button>
+    <button class="btn" data-scene="D">D 逻辑拆解</button>
+    <button class="btn" data-scene="E">E 真人/界面</button>
+    <button class="btn" data-scene="F">F 品牌收尾</button>
+  </div>
+  <div class="group">
+    <span class="glabel">画幅预览</span>
+    <button class="btn ratio-active" id="btn169">16:9 横屏</button>
+    <button class="btn" id="btn916">9:16 竖屏口播</button>
+    <button class="btn" id="btnSafe" style="display:none;">显示平台安全区线</button>
+  </div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div id="modal">
+  <div style="display:flex;align-items:center;gap:14px;">
+    <span id="modalTitle" style="font-size:18px;font-weight:900;"></span>
+    <button class="btn" id="modalReplay">↻ 重播</button>
+    <button class="btn" id="modalClose">✕ 关闭</button>
+  </div>
+  <div id="modalStage"><iframe id="modalFrame"></iframe></div>
+</div>
+
+<script>
+const ITEMS = [
+  { id: "GH11", name: "高定遮罩上推 + 弧形路径字 + 瞬间反色", skin: "github-pro", skinName: "GitHub 新流派", scene: "A", sceneName: "A 爆点开场", treatment: "Cover 全屏", desc: "源自 iart-ai/kinetic-typography：0% 发光特效，弧形流动字 + 底线裁切抬升 + 瞬间黑白反色。" },
+  { id: "GH01", name: "Dan Koe 极简黑白复利分形树", skin: "github-pro", skinName: "GitHub 新流派", scene: "B", sceneName: "B 观点反转", treatment: "Cover 全屏", desc: "源自 claude-animation-skills/dan-koe：纯黑底 1.5px 白线，1 个白点长出 8 层 256 枝复利树。" },
+  { id: "GH05", name: "极简几何点阵磁力瞬间对齐", skin: "github-pro", skinName: "GitHub 新流派", scene: "B", sceneName: "B 观点反转", treatment: "Cover 全屏", desc: "源自 claude-animation-skills/minimalistic-graphics：96 个内耗灰点瞬间磁力对齐成笔直箭头。" },
+  { id: "GH10", name: "左侧参数滑块实时驱动右侧数据飙升", skin: "github-pro", skinName: "GitHub 新流派", scene: "C", sceneName: "C 数据核爆", treatment: "Cover 全屏", desc: "源自 HyperFrames/panel-edit-live-sync：双栏控制台拖动滑块，右侧完播率柱图实时暴涨。" },
+  { id: "GH02", name: "3D 立体分层爆炸结构拆解", skin: "github-pro", skinName: "GitHub 新流派", scene: "D", sceneName: "D 逻辑拆解", treatment: "Cover 全屏", desc: "源自 claude-animation-skills/breakdown：像拆 iPhone 般把内容在 3D 空间分层拆解并拉出引线。" },
+  { id: "GH04", name: "3D 等高线地形航线追踪地图", skin: "github-pro", skinName: "GitHub 新流派", scene: "D", sceneName: "D 逻辑拆解", treatment: "Cover 全屏", desc: "源自 claude-animation-skills/map-route：等高线矢量地图 + 虚拟相机追踪黄金航线飞跃三里程碑。" },
+  { id: "GH09", name: "超大无限白板一镜到底镜头穿梭", skin: "github-pro", skinName: "GitHub 新流派", scene: "D", sceneName: "D 逻辑拆解", treatment: "Cover 全屏", desc: "源自 HyperFrames/spatial-pan-stations：4200px 无限白板，零硬切一镜推拉穿梭三个业务站点。" },
+  { id: "GH07", name: "AI 命令框实时输入 → 流式生成卡片", skin: "github-pro", skinName: "GitHub 新流派", scene: "E", sceneName: "E 真人/界面", treatment: "Cover 全屏", desc: "源自 HyperFrames/prompt-type-submit-generate：苹果风命令框实时打字提交，流式展开 3 张结果卡。" },
+
+  { id: "A01", name: "7帧快闪 + 双残影巨字砸屏", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "A", sceneName: "A 爆点开场", treatment: "Cover 全屏", desc: "0.0 秒极速快闪破冰，双色残影巨字伴随震屏砸落。" },
+  { id: "A02", name: "量子全息扫描解密开场", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "A", sceneName: "A 爆点开场", treatment: "Cover 全屏", desc: "科幻青色全息扫描线 + 字符矩阵乱码逐字解码锁死主题。" },
+  { id: "A03", name: "高能激光对角线切割黑金装甲", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "A", sceneName: "A 爆点开场", treatment: "Cover 全屏", desc: "熔岩激光斜切黑金装甲板，爆出高能火花露出爆点标题。" },
+  { id: "W4_2", name: "Win98 复古报错连环弹窗 → 酸性接管", skin: "y2k-glitch", skinName: "Y2K 弹窗反杀", scene: "A", sceneName: "A 爆点开场", treatment: "Cover 全屏", desc: "三连 Win98 像素警告框叠加制造紧迫感，随后被黑底酸性绿荧光大字强行接管反杀。" },
+
+  { id: "B01", name: "激光红斩劈碎旧认知 → 喷泉新判", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "B", sceneName: "B 观点反转", treatment: "Cover 全屏", desc: "红色高能光刃斜劈旧观点碎裂飞散，金火喷泉托举新判断。" },
+  { id: "B03", name: "3D 巨石砸翻认知天平 + 火星", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "B", sceneName: "B 观点反转", treatment: "Cover 全屏", desc: "物理杠杆天平失衡倾覆，核心筹码砸落溅起物理火星。" },
+  { id: "B04", name: "视觉撕裂双屏对撞 + 闪电 VS", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "B", sceneName: "B 观点反转", treatment: "Cover 全屏", desc: "左右对立双屏高速相撞，中线裂出高压电弧 VS 符号。" },
+  { id: "W3_1", name: "黑黄双跑马灯 + 粗黑框网格硬切", skin: "swiss-brutalist", skinName: "瑞士黑黄粗野", scene: "B", sceneName: "B 观点反转", treatment: "Cover 全屏", desc: "上下黑黄高速滚动宣言条 + 四象限不对称瑞士粗黑框网格硬切，零模糊强态度。" },
+  { id: "W5_1", name: "Apple Keynote 纯白神奇移动换词", skin: "apple-keynote", skinName: "Apple 纯白极简", scene: "B", sceneName: "B 观点反转", treatment: "Cover 全屏", desc: "纯白留白舞台，旧概念柔焦推走，核心新词渐变放大落定，极致克制高级。" },
+
+  { id: "C01", name: "320px 烫金巨字飙升 + 火焰喷泉", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "C", sceneName: "C 数据核爆", treatment: "Cover 全屏", desc: "超大烫金数字卡词狂飙到位，底部金色粒子火焰喷涌。" },
+  { id: "C02", name: "全息 3D 能量柱阵列对比", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "C", sceneName: "C 数据核爆", treatment: "Cover 全屏", desc: "多组透视 3D 能量柱冲天升起，碾压式展示前后数据落差。" },
+  { id: "C03", name: "战斗机驾驶舱 HUD 仪表盘报警", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "C", sceneName: "C 数据核爆", treatment: "Cover 全屏", desc: "科幻仪表指针冲入红区报警，直观呈现转化率/风险阈值。" },
+  { id: "C04", name: "霓虹指数拐点曲线 + 火星爆发", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "C", sceneName: "C 数据核爆", treatment: "Cover 全屏", desc: "SVG 霓虹指数曲线沿路径飞升，在拐点爆出火花与关键里程碑。" },
+  { id: "C05", name: "3D 机械翻牌里程表 + 震屏落定", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "C", sceneName: "C 数据核爆", treatment: "Cover 全屏", desc: "机场机械翻牌式数字高速滚动，末位震屏卡死。" },
+
+  { id: "D02", name: "神经网络节点光脉冲传导闭环", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "D", sceneName: "D 逻辑拆解", treatment: "Cover 全屏", desc: "多节点系统拓扑图依次点亮，高能光脉冲沿连线跑通闭环。" },
+  { id: "D03", name: "全息蓝图三核能量磁吸咬合", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "D", sceneName: "D 逻辑拆解", treatment: "Cover 全屏", desc: "三枚核心模块旋转磁吸咬合成完整引擎，适合讲三步法/三角模型。" },
+  { id: "D05", name: "思维盲区科幻声呐雷达扫描", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "D", sceneName: "D 逻辑拆解", treatment: "Cover 全屏", desc: "声呐雷达扇面旋转扫描，精准锁定并高亮隐藏盲区坐标。" },
+
+  { id: "E01", name: "3D 网页狙击弹大 + 放大镜 + 红章", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "E", sceneName: "E 真人/界面", treatment: "Cover 全屏", desc: "真实产品/网页截图 3D 弹出，光学放大镜扫过细节并重盖红章。" },
+  { id: "E02", name: "真人实拍 · 钢铁侠式 AR 战术 HUD", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "E", sceneName: "E 真人/界面", treatment: "Overlay 叠层", desc: "在真人实拍画面上叠加透明 AR 战术追踪框与动态数据指标（严格避开人脸）。" },
+  { id: "E03", name: "微信 / AI 高情商对话激光反杀", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "E", sceneName: "E 真人/界面", treatment: "Cover 全屏", desc: "真实聊天泡泡逐条弹出，激光划出关键反转回复。" },
+  { id: "E04", name: "真人丝滑缩屏画中画 + 能量步轨", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "E", sceneName: "E 真人/界面", treatment: "Overlay 叠层", desc: "口播真人丝滑缩放退居左侧画中画，右侧同步展开多步拆解清单。" },
+  { id: "E05", name: "爆款手机通知瀑布 + 实时监控屏", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "E", sceneName: "E 真人/界面", treatment: "Cover 全屏", desc: "手机成交/涨粉通知如瀑布倾泻，右侧实时大屏刷新业务数据。" },
+
+  { id: "F01", name: "300 粒子引力涡旋 → 真人品牌卡", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "F", sceneName: "F 品牌收尾", treatment: "Cover 全屏", desc: "300 颗粒子引力螺旋向中心坍缩，爆闪凝结成真人高质感品牌名片。" },
+  { id: "F04", name: "深空粒子星云 → 光标点赞关注爆", skin: "dark-cinema", skinName: "深色电影/科幻", scene: "F", sceneName: "F 品牌收尾", treatment: "Cover 全屏", desc: "深空粒子星云中，鼠标光标精准点击关注/点赞触发强引导光爆。" }
+];
+
+let curSkin = 'all', curScene = 'all', curRatio = '16x9', showSafe = false;
+const grid = document.getElementById('grid');
+
+function stageUrl(id) {
+  return `stage.html?id=${id}&ratio=${curRatio}${showSafe && curRatio === '9x16' ? '&safezone=1' : ''}`;
+}
+
+function render() {
+  grid.classList.toggle('mode-9x16', curRatio === '9x16');
+  const list = ITEMS.filter(x => (curSkin === 'all' || x.skin === curSkin) && (curScene === 'all' || x.scene === curScene));
+  grid.innerHTML = '';
+  list.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="chead">
+        <span class="cid skin-${item.skin}">${item.id}</span>
+        <span class="cname" title="${item.name}">${item.name}</span>
+        <div class="cbtns">
+          <button class="mbtn" data-act="replay">↻</button>
+          <button class="mbtn" data-act="full">⤢</button>
+          <button class="mbtn" data-act="copy">复制指令</button>
+        </div>
+      </div>
+      <div class="frame-box"><iframe loading="lazy" src="${stageUrl(item.id)}"></iframe></div>
+      <div class="cfoot">
+        <div class="tags">
+          <span class="tag">${item.skinName}</span>
+          <span class="tag">${item.sceneName}</span>
+          <span class="tag">${item.treatment}</span>
+        </div>
+        <div class="desc">${item.desc}</div>
+      </div>`;
+    const ifr = card.querySelector('iframe');
+    card.querySelector('[data-act="replay"]').onclick = () => {
+      try { ifr.contentWindow.replay(); } catch { ifr.src = stageUrl(item.id); }
+    };
+    card.querySelector('[data-act="full"]').onclick = () => openModal(item);
+    card.querySelector('[data-act="copy"]').onclick = (e) => {
+      const cmd = `调用小源统一动效母库 [${item.id} ${item.name}]（皮肤：${item.skinName}，比例：${curRatio === '9x16' ? '9:16 竖屏安全区' : '16:9 横屏'}）`;
+      navigator.clipboard?.writeText(cmd);
+      e.target.textContent = '已复制 ✓';
+      e.target.classList.add('copied');
+      setTimeout(() => { e.target.textContent = '复制指令'; e.target.classList.remove('copied'); }, 1500);
+    };
+    grid.appendChild(card);
+  });
+}
+
+const modal = document.getElementById('modal');
+const modalStage = document.getElementById('modalStage');
+const modalFrame = document.getElementById('modalFrame');
+function openModal(item) {
+  document.getElementById('modalTitle').textContent = `${item.id} · ${item.name}（${curRatio === '9x16' ? '9:16 竖屏' : '16:9 横屏'}）`;
+  modalStage.classList.toggle('v916', curRatio === '9x16');
+  modalFrame.src = stageUrl(item.id);
+  modal.classList.add('open');
+}
+document.getElementById('modalClose').onclick = () => { modal.classList.remove('open'); modalFrame.src = 'about:blank'; };
+document.getElementById('modalReplay').onclick = () => { try { modalFrame.contentWindow.replay(); } catch {} };
+
+document.querySelectorAll('#skinFilters .btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#skinFilters .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); curSkin = b.dataset.skin; render();
+});
+document.querySelectorAll('#sceneFilters .btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#sceneFilters .btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); curScene = b.dataset.scene; render();
+});
+const btn169 = document.getElementById('btn169'), btn916 = document.getElementById('btn916'), btnSafe = document.getElementById('btnSafe');
+btn169.onclick = () => { curRatio = '16x9'; btn169.classList.add('ratio-active'); btn916.classList.remove('ratio-active'); btnSafe.style.display = 'none'; render(); };
+btn916.onclick = () => { curRatio = '9x16'; btn916.classList.add('ratio-active'); btn169.classList.remove('ratio-active'); btnSafe.style.display = 'inline-block'; render(); };
+btnSafe.onclick = () => { showSafe = !showSafe; btnSafe.classList.toggle('safe-active', showSafe); render(); };
+
+render();
+</script>
+</body>
+</html>

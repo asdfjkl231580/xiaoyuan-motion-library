@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'AliHealth'; src: url('assets/AliHealth-Bold.ttf') format('truetype'); font-weight: 900; }
+  @font-face { font-family: 'HouDiHei';  src: url('assets/HouDiHei.ttf') format('truetype'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; -webkit-font-smoothing: antialiased; }
+  #vp {
+    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+    transform-origin: 0 0; overflow: hidden; background: #000;
+    font-family: 'AliHealth', 'PingFang SC', -apple-system, sans-serif;
+  }
+  #bgCanvas, #fxCanvas { position: absolute; inset: 0; pointer-events: none; }
+  #bgCanvas { z-index: 2; }
+  #stage    { position: absolute; inset: 0; z-index: 10; }
+  #fxCanvas { z-index: 80; }
+  .ab { position: absolute; }
+</style>
+</head>
+<body>
+<div id="vp">
+  <canvas id="bgCanvas" width="1920" height="1080"></canvas>
+  <div id="stage"></div>
+  <canvas id="fxCanvas" width="1920" height="1080"></canvas>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+  const VP = document.getElementById('vp');
+  const STAGE = document.getElementById('stage');
+  const BG_CTX = document.getElementById('bgCanvas').getContext('2d');
+  const CTX = document.getElementById('fxCanvas').getContext('2d');
+  const tl = gsap.timeline({ paused: true });
+
+  const fit = () => {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    VP.style.transform = `scale(${s})`;
+    VP.style.left = ((innerWidth - 1920 * s) / 2) + 'px';
+    VP.style.top = ((innerHeight - 1080 * s) / 2) + 'px';
+  };
+  fit(); addEventListener('resize', fit);
+
+  let _seed = 20261203;
+  function rnd() { _seed = (_seed * 16807) % 2147483647; return (_seed - 1) / 2147483646; }
+  function put(html, css = '', cls = '') {
+    const d = document.createElement('div');
+    d.className = 'ab ' + cls;
+    d.style.cssText = css;
+    d.innerHTML = html;
+    STAGE.appendChild(d);
+    return d;
+  }
+  function showFrom(el, fv, tv, t) {
+    tl.set(el, { opacity: 0 }, 0);
+    tl.fromTo(el, Object.assign({ opacity: 0 }, fv), Object.assign({ opacity: 1, immediateRender: false }, tv), t);
+    return el;
+  }
+  const BG_FNS = [], FX_FNS = [];
+  function renderCvs() {
+    BG_CTX.clearRect(0, 0, 1920, 1080);
+    CTX.clearRect(0, 0, 1920, 1080);
+    const t = tl.time();
+    for (let i = 0; i < BG_FNS.length; i++) BG_FNS[i](t);
+    for (let i = 0; i < FX_FNS.length; i++) FX_FNS[i](t);
+  }
+  tl.eventCallback('onUpdate', renderCvs);
+
+  window.GH_DEMOS = {};
+  window.__timelines = {};
+  window.seek = (sec) => { tl.seek(sec, false); tl.pause(); renderCvs(); };
+  window.__seekTo = window.seek;
+  window.replay = () => { tl.restart(); };
+</script>
+<script src="gh_skills_12.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const ID = q.get('id') || 'GH01';
+  try {
+    if (!GH_DEMOS[ID]) throw new Error('Unknown demo ID: ' + ID);
+    GH_DEMOS[ID]();
+    window.__timelines[ID] = tl;
+  } catch (e) {
+    put(`<pre style="color:#FF6B6B;background:#111;padding:40px;font-size:32px">${ID}: ${e.message}</pre>`, 'inset:0;z-index:999;');
+    console.error(e);
+  }
+  const END = Math.max(tl.duration(), 4.8) + 0.9;
+  tl.to({}, { duration: 0.01 }, END);
+  tl.eventCallback('onComplete', () => setTimeout(() => tl.restart(), 700));
+  const qt = q.get('t');
+  document.fonts.ready.then(() => {
+    window.__ready = true;
+    if (qt !== null) { tl.seek(+qt, false); tl.pause(); renderCvs(); } else tl.play(0);
+  });
+</script>
+</body>
+</html>

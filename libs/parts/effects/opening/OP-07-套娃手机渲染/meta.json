@@ -1,0 +1,28 @@
+{
+  "id": "OP-07",
+  "name": "套娃手机渲染",
+  "scene": "opening",
+  "description": "一部手机在画面中间，屏幕里正在渲染这一帧自己，进度跑满后弹出“✓ 渲染完成”。最能说清楚“这条是 AI 做的”。",
+  "fits": "前 3 秒抓住人的第一个画面",
+  "prompt": "用【套娃手机渲染】",
+  "duration": 3.17,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 H3",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

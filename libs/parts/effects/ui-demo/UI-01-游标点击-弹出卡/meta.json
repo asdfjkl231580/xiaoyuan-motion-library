@@ -1,0 +1,56 @@
+{
+  "id": "UI-01",
+  "name": "游标点击 + 弹出卡",
+  "scene": "ui-demo",
+  "description": "光标移到截图上的某一块点一下，涟漪扩散，那一块像卡片一样弹出截图、放大浮在前面，下面贴一句说明。",
+  "fits": "讲「这个页面要看哪里、点哪里」。给一张截图和要强调的位置就行。",
+  "prompt": "用【游标点击 + 弹出卡】，截图用「{image}」（宽高比 {ratio}），点的位置是「{rect}」，说明写「{label}」",
+  "duration": 4,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "screenshot",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "截图",
+    "光标",
+    "放大"
+  ],
+  "params": [
+    {
+      "id": "image",
+      "type": "string",
+      "label": "截图路径",
+      "default": "assets/placeholder/page.svg"
+    },
+    {
+      "id": "ratio",
+      "type": "string",
+      "label": "截图的宽除以高",
+      "default": "1.948"
+    },
+    {
+      "id": "rect",
+      "type": "string",
+      "label": "要强调的那一块：左,上,宽,高（占截图的百分比）",
+      "default": "76,18.2,6.5,4.4"
+    },
+    {
+      "id": "label",
+      "type": "string",
+      "label": "说明",
+      "default": "265k 人收藏 → 很受欢迎"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "教学选片 U4",
+  "tier": "free",
+  "license": "MIT"
+}

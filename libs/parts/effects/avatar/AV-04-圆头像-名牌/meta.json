@@ -1,0 +1,65 @@
+{
+  "id": "AV-04",
+  "name": "圆头像 + 名牌",
+  "scene": "avatar",
+  "description": "右下角一个带主色外圈的圆形头像，下面挂一个深色小名牌，第一次出现时弹出来。",
+  "fits": "口播视频里常驻的讲话人头像。可以放照片，也可以把圈留空、在同一个位置叠上讲话的视频。",
+  "prompt": "用【圆头像 + 名牌】，头像用「{avatar}」，名牌写「{name}」",
+  "duration": 4,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "常驻",
+    "头像",
+    "名牌"
+  ],
+  "params": [
+    {
+      "id": "avatar",
+      "type": "string",
+      "label": "头像图片路径；留空就只画圈（给叠视频用）",
+      "default": "assets/placeholder/avatar.svg"
+    },
+    {
+      "id": "name",
+      "type": "string",
+      "label": "名牌（可留空）",
+      "default": "名字"
+    },
+    {
+      "id": "size",
+      "type": "string",
+      "label": "直径（vmin）",
+      "default": "24",
+      "optional": true
+    },
+    {
+      "id": "right",
+      "type": "string",
+      "label": "离右边多远（vmin）",
+      "default": "5",
+      "optional": true
+    },
+    {
+      "id": "lift",
+      "type": "string",
+      "label": "离底边多高（vmin）",
+      "default": "62",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "light-mag",
+    "dark-glow"
+  ],
+  "origin": "视频号选片 A4",
+  "tier": "free",
+  "license": "MIT",
+  "overlay": true
+}

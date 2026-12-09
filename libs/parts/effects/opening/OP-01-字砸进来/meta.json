@@ -1,0 +1,44 @@
+{
+  "id": "OP-01",
+  "name": "字砸进来",
+  "scene": "opening",
+  "description": "标题每个字带着残影从镜头前砸进画面，砸完整片震一下、炸出粒子，第二行被色块一刀擦出来。",
+  "fits": "开场前 3 秒，用片子里最狠的一个词或一句话抓住人。",
+  "prompt": "用【字砸进来】开场，大字写「{title}」，第二行写「{subtitle}」",
+  "duration": 4,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [
+    "大字",
+    "震屏",
+    "粒子"
+  ],
+  "params": [
+    {
+      "id": "title",
+      "type": "string",
+      "label": "大字（建议 2–8 个字）",
+      "default": "GitHub"
+    },
+    {
+      "id": "subtitle",
+      "type": "string",
+      "label": "第二行",
+      "default": "不会用它 ＝ 十年前不会用智能手机"
+    }
+  ],
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "教学选片 H1",
+  "tier": "free",
+  "license": "MIT",
+  "level": "L2"
+}

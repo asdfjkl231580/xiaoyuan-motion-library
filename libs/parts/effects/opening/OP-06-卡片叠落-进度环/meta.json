@@ -1,0 +1,28 @@
+{
+  "id": "OP-06",
+  "name": "卡片叠落 + 进度环",
+  "scene": "opening",
+  "description": "三张白卡片 3D 翻落叠在一起，最上面写着“这条视频 AI 自己做的”，下方进度环跑到 100%。",
+  "fits": "前 3 秒抓住人的第一个画面",
+  "prompt": "用【卡片叠落 + 进度环】",
+  "duration": 3.0,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 H2",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

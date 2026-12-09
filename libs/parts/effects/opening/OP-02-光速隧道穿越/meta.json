@@ -1,0 +1,25 @@
+{
+  "id": "OP-02",
+  "name": "光速隧道穿越",
+  "scene": "opening",
+  "description": "一圈圈光环从画面中心往外冲，像穿越隧道，白光一闪，大标题“不会用 GitHub？”带着光晕停在中间。最有电影感。",
+  "fits": "前 3 秒抓住人",
+  "prompt": "用【光速隧道穿越】",
+  "duration": 3,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 H2",
+  "tier": "free",
+  "license": "MIT"
+}

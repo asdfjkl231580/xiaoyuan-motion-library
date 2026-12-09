@@ -1,0 +1,56 @@
+{
+  "id": "NM-01",
+  "name": "数字飙升 + 粒子",
+  "scene": "number",
+  "description": "数字从 0 一路飙到目标值，旁边粒子往上喷，最后数字一震定住。",
+  "fits": "讲一个要人记住的数字：收藏量、用户数、涨幅。",
+  "prompt": "用【数字飙升 + 粒子】，上面小字「{label}」，数字前面「{prefix}」，数字「{value}」，单位「{suffix}」",
+  "duration": 3.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [
+    "数字",
+    "粒子",
+    "震屏"
+  ],
+  "params": [
+    {
+      "id": "label",
+      "type": "string",
+      "label": "上面的小字",
+      "default": "这个项目的收藏量"
+    },
+    {
+      "id": "prefix",
+      "type": "string",
+      "label": "数字前面的符号（可留空）",
+      "default": "★"
+    },
+    {
+      "id": "value",
+      "type": "string",
+      "label": "目标数字",
+      "default": "265"
+    },
+    {
+      "id": "suffix",
+      "type": "string",
+      "label": "单位（可留空）",
+      "default": "k"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "教学选片 K4",
+  "tier": "free",
+  "license": "MIT"
+}

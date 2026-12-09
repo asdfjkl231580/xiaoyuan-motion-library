@@ -1,0 +1,56 @@
+{
+  "id": "DG-02",
+  "name": "环形占比",
+  "scene": "diagram",
+  "description": "一个粗圆环，主色的弧线从正上方顺时针画到指定的百分比，圆心的大数字跟着一路跳上去；画完弧线尽头迸出星火，旁边出一句说明。",
+  "fits": "一个占比、一个完成度：多少比例的人、完成了百分之几。",
+  "prompt": "用【环形占比】，画到「{value}」（0–100），数字后面是「{suffix}」，说明「{label}」，小字「{sub}」",
+  "duration": 4,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "高级"
+  ],
+  "tags": [
+    "图表",
+    "环形",
+    "百分比"
+  ],
+  "params": [
+    {
+      "id": "value",
+      "type": "string",
+      "label": "百分比，0–100",
+      "default": "73"
+    },
+    {
+      "id": "suffix",
+      "type": "string",
+      "label": "数字后面的符号",
+      "default": "%"
+    },
+    {
+      "id": "label",
+      "type": "string",
+      "label": "说明（一句）",
+      "default": "的人第一条就卡在剪辑"
+    },
+    {
+      "id": "sub",
+      "type": "string",
+      "label": "小字（可留空）",
+      "default": "不是不想做，是不会做"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 环形占比",
+  "tier": "free",
+  "license": "MIT"
+}

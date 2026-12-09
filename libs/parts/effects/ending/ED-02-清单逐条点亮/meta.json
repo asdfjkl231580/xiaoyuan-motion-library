@@ -1,0 +1,51 @@
+{
+  "id": "ED-02",
+  "name": "清单逐条点亮",
+  "scene": "ending",
+  "description": "这期讲过的几项列成清单，一条条打勾，每打一个勾一道光扫过那一行，最后弹出一句「你学会了」。",
+  "fits": "正文讲完后的收束，把学到的东西回顾一遍，给人完成感。",
+  "prompt": "用【清单逐条点亮】收束，清单是「{items}」，最后一句「{done}」",
+  "duration": 4.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "清单",
+    "打勾",
+    "完成感"
+  ],
+  "params": [
+    {
+      "id": "items",
+      "type": "string",
+      "label": "清单，用 | 隔开（最多 7 项）",
+      "default": "注册登录|搜索项目|看懂界面|判断项目|找热门|让 AI 安装"
+    },
+    {
+      "id": "done",
+      "type": "string",
+      "label": "最后弹出的一句",
+      "default": "你学会了！"
+    },
+    {
+      "id": "gap",
+      "type": "string",
+      "label": "每条间隔秒数",
+      "default": "0.3",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "教学选片 E1",
+  "tier": "free",
+  "license": "MIT"
+}

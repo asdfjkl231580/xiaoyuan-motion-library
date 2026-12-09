@@ -1,0 +1,25 @@
+{
+  "id": "ED-05",
+  "name": "收束成光点再盛开",
+  "scene": "ending",
+  "description": "画面上所有东西往中间收成一颗光点，光点“砰”一声盛开成你的照片和“名字”印章。像片尾 logo，最有仪式感。",
+  "fits": "内容讲完、接固定结尾之前",
+  "prompt": "用【收束成光点再盛开】",
+  "duration": 3.07,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 E4",
+  "tier": "free",
+  "license": "MIT"
+}

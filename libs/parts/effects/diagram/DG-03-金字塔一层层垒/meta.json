@@ -1,0 +1,52 @@
+{
+  "id": "DG-03",
+  "name": "金字塔一层层垒",
+  "scene": "diagram",
+  "description": "金字塔从最底层开始，一层一层往上垒，越往上颜色越浓；每垒一层，旁边伸出一条细线带出这一层的名字。垒到塔尖时迸出星火。",
+  "fits": "有高低层次的东西：基础 → 进阶 → 顶层；先打什么底、最后才是什么。2–5 层。",
+  "prompt": "用【金字塔一层层垒】，标题「{title}」，从底到顶是「{layers}」",
+  "duration": 4.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳",
+    "高级"
+  ],
+  "tags": [
+    "图解",
+    "金字塔",
+    "层级"
+  ],
+  "params": [
+    {
+      "id": "title",
+      "type": "string",
+      "label": "标题（可留空）",
+      "default": "做内容的三层功夫"
+    },
+    {
+      "id": "layers",
+      "type": "string",
+      "label": "每一层，用 | 隔开，从最底层写到塔尖",
+      "default": "每天都发|讲得清楚|让人记住你"
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "label": "每一项出现的秒数，用 | 隔开；不填就按固定间隔出",
+      "default": "",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 金字塔一层层垒",
+  "tier": "free",
+  "license": "MIT"
+}

@@ -1,0 +1,14 @@
+/* K08 毛玻璃立体 */
+.k08 { font-family: 'Noto Sans SC', sans-serif; color: #1b1f3b; background: #e6ebff; perspective: 1700px; }
+.k08 .blob { position: absolute; border-radius: 50%; filter: blur(110px); }
+.k08 .glass { position: absolute; background: rgba(255,255,255,.34); -webkit-backdrop-filter: blur(34px) saturate(170%); backdrop-filter: blur(34px) saturate(170%); border: 2px solid rgba(255,255,255,.75); box-shadow: 0 50px 90px rgba(60,70,150,.26), inset 0 2px 0 rgba(255,255,255,.8); }
+.k08 .gr { background: linear-gradient(160deg, #5b5bff, #c44dff 60%, #ff6fa3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.k08 .rd { font-family: 'Nunito', 'Noto Sans SC'; white-space: nowrap; }
+.k08 .w { font-weight: 600; white-space: nowrap; }
+.k08 .pill { display: inline-block; padding: 12px 34px; border-radius: 99px; background: #1b1f3b; color: #fff; font-size: 32px; font-weight: 600; white-space: nowrap; }
+.k08 .ball { position: absolute; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0%, #c9b8ff 30%, #7a5cff 70%, #4a2fd0 100%); box-shadow: 0 40px 60px rgba(80,60,200,.35); }
+.k08 .ball.p { background: radial-gradient(circle at 32% 28%, #fff 0%, #ffc4dc 30%, #ff6fa3 70%, #d83a78 100%); box-shadow: 0 40px 60px rgba(216,58,120,.3); }
+.k08 .ball.y { background: radial-gradient(circle at 32% 28%, #fff 0%, #ffeab0 30%, #ffc04a 70%, #e08a00 100%); box-shadow: 0 40px 60px rgba(224,138,0,.3); }
+.k08 b { font-weight: 800; background: linear-gradient(160deg, #5b5bff, #c44dff 60%, #ff6fa3); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
+.k08 .sub { width: fit-content; right: 0; margin: 0 auto; padding: 12px 44px; border-radius: 99px; font-size: 50px; font-weight: 600; background: rgba(255,255,255,.6); border: 2px solid #fff; box-shadow: 0 16px 30px rgba(60,70,150,.18); bottom: 50px; }
+.k08 .hl { position: absolute; border-radius: 16px; border: 6px solid #c44dff; box-shadow: 0 0 0 6px #ffffffcc, 0 12px 40px #5b5bff88; }

@@ -1,0 +1,28 @@
+{
+  "id": "TR-06",
+  "name": "卡片 3D 翻转",
+  "scene": "transition",
+  "description": "整个画面像一张卡片绕中线翻过去，背面就是下一镜。",
+  "fits": "从一个画面切到下一个画面的方式",
+  "prompt": "用【卡片 3D 翻转】",
+  "duration": 2.3,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 T2",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

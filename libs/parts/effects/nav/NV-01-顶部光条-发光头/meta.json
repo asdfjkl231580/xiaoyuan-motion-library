@@ -1,0 +1,25 @@
+{
+  "id": "NV-01",
+  "name": "顶部光条 + 发光头",
+  "scene": "nav",
+  "description": "顶部一条细长光条往前长，最前端有一颗发光的光点，经过章节时那一格亮起。",
+  "fits": "整支片子常驻，让人知道讲到第几章（共 6 章）",
+  "prompt": "用【顶部光条 + 发光头】",
+  "duration": 3.4,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 N1",
+  "tier": "free",
+  "license": "MIT"
+}

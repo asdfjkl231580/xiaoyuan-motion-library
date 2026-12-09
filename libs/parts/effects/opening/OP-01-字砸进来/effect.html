@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh" data-composition-variables='[
+  {"id":"title","type":"string","label":"大字（建议 2–8 个字）","default":"GitHub"},
+  {"id":"subtitle","type":"string","label":"第二行","default":"不会用它 ＝ 十年前不会用智能手机"},
+  {"id":"sBg","type":"color","label":"皮肤·底色","default":"#07090F"},
+  {"id":"sHalo1","type":"color","label":"皮肤·光晕一","default":"#3D8BFF38"},
+  {"id":"sHalo2","type":"color","label":"皮肤·光晕二","default":"#FF6B4A2E"},
+  {"id":"sGrid","type":"color","label":"皮肤·网格线","default":"#FFFFFF09"},
+  {"id":"sFg","type":"color","label":"皮肤·文字","default":"#F2F5FF"},
+  {"id":"sMuted","type":"color","label":"皮肤·次要文字","default":"#9AA6C0"},
+  {"id":"sAccent","type":"color","label":"皮肤·主色","default":"#FF6B4A"},
+  {"id":"sAccent2","type":"color","label":"皮肤·辅色","default":"#3D8BFF"},
+  {"id":"sPanel","type":"color","label":"皮肤·卡片","default":"#141925"},
+  {"id":"sGlow","type":"color","label":"皮肤·发光","default":"#3D8BFFE6"},
+  {"id":"sOnAccent","type":"color","label":"皮肤·主色上的字","default":"#FFFFFF"},
+  {"id":"sMark","type":"color","label":"皮肤·标记色","default":"#FFD33D"}
+]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>OP-01 字砸进来</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head>
+<body>
+<style>
+/* 颜色只准写在这里，而且只准用皮肤变量；下面这组是没有外部皮肤时的默认值（暗场光效） */
+:root { --sBg:#07090F; --sHalo1:#3D8BFF38; --sHalo2:#FF6B4A2E; --sGrid:#FFFFFF09; --sFg:#F2F5FF; --sMuted:#9AA6C0; --sAccent:#FF6B4A; --sAccent2:#3D8BFF; --sPanel:#141925; --sGlow:#3D8BFFE6; --sOnAccent:#FFFFFF; --sMark:#FFD33D; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Black.otf"); font-weight: 900; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Bold.otf"); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; background: var(--sBg); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "NSC"; color: var(--sFg); }
+#OP-01-bg { position: absolute; inset: 0; background:
+  radial-gradient(circle at 80% 15%, var(--sHalo1), transparent 45%),
+  radial-gradient(circle at 12% 90%, var(--sHalo2), transparent 42%),
+  var(--sBg); }
+#OP-01-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--sGrid) 2px, transparent 2px), linear-gradient(90deg, var(--sGrid) 2px, transparent 2px); background-size: 7.4vmin 7.4vmin; }
+#OP-01-stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4.5vmin; padding: 0 6vmin; }
+#OP-01-title { display: flex; flex-wrap: nowrap; justify-content: center; font-weight: 900; font-size: 17vmin; line-height: 1.05; letter-spacing: -0.02em; text-shadow: 0 0 0.22em var(--sGlow), 0 0 0.5em var(--sGlow); }
+#OP-01-title span { display: block; white-space: pre; }
+#OP-01-sub { position: relative; display: block; max-width: 100%; padding: 1.3vmin 3.4vmin; font-weight: 900; font-size: 4.6vmin; line-height: 1.3; text-align: center; color: var(--sOnAccent); }
+#OP-01-bar { position: absolute; inset: 0; background: var(--sAccent); border-radius: 1vmin; }
+#OP-01-subtext { position: relative; display: block; }
+#OP-01-dots { position: absolute; left: 50%; top: 46%; width: 0; height: 0; }
+#OP-01-dots i { position: absolute; left: -0.9vmin; top: -0.9vmin; display: block; width: 1.8vmin; height: 1.8vmin; border-radius: 50%; background: var(--sAccent2); opacity: 0; }
+#OP-01-dots i.c { background: var(--sAccent); }
+</style>
+
+<div id="root" data-composition-id="OP-01" data-start="0" data-width="1920" data-height="1080" data-duration="4">
+  <div id="OP-01-bg"></div>
+  <div id="OP-01-grid"></div>
+  <div id="OP-01-dots"></div>
+  <div id="OP-01-stage">
+    <div id="OP-01-title"></div>
+    <div id="OP-01-sub"><div id="OP-01-bar"></div><div id="OP-01-subtext" data-var-text="subtitle">不会用它 ＝ 十年前不会用智能手机</div></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ID = "OP-01";
+  const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+  const title = String(vars.title || "GitHub");
+  const $ = (s) => document.querySelector("#" + ID + "-" + s);
+  const vmin = Math.min(window.innerWidth, window.innerHeight) / 100;
+
+  // 标题拆成一个字一个字
+  const tEl = $("title");
+  [...title].forEach((ch) => { const s = document.createElement("span"); s.textContent = ch; tEl.appendChild(s); });
+  // 字多的时候自动缩小，保证一行放得下
+  const n = [...title].length;
+  if (n > 6) tEl.style.fontSize = Math.max(7, 17 * 6 / n) + "vmin";
+  // 字少的时候放大，撑住画面
+  if (n <= 3) tEl.style.fontSize = "26vmin";
+
+  // 粒子：位置按序号算，不用随机数，保证每次渲染一样
+  const dEl = $("dots"); const N = 30;
+  for (let i = 0; i < N; i++) { const d = document.createElement("i"); if (i % 3 === 0) d.className = "c"; dEl.appendChild(d); }
+
+  const tl = gsap.timeline({ paused: true });
+  const letters = tEl.children; const T0 = 0.3, STG = 0.07, DUR = 0.32;
+  const hit = T0 + (letters.length - 1) * STG + DUR;
+
+  // 一、字砸进来
+  tl.fromTo(letters, { scale: 6, opacity: 0, filter: "blur(18px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: DUR, stagger: STG, ease: "power4.in" }, T0);
+  // 二、整片震一下
+  tl.fromTo($("stage"), { x: 0, y: 0 }, { keyframes: [{ x: -1.4 * vmin, y: 0.8 * vmin, duration: 0.04 }, { x: 1.1 * vmin, y: -0.7 * vmin, duration: 0.04 }, { x: -0.6 * vmin, y: 0.3 * vmin, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }], immediateRender: false }, hit);
+  // 三、炸粒子
+  [...dEl.children].forEach((d, i) => {
+    const ang = i * 137.5 * Math.PI / 180; const dist = (26 + (i * 53) % 30) * vmin;
+    tl.fromTo(d, { x: 0, y: 0, opacity: 1, scale: 1 }, { x: Math.cos(ang) * dist, y: Math.sin(ang) * dist * 0.7, opacity: 0, scale: 0.3, duration: 0.7 + (i % 5) * 0.06, ease: "power3.out", immediateRender: false }, hit);
+  });
+  // 四、第二行被色块擦出来
+  tl.fromTo($("sub"), { opacity: 0 }, { opacity: 1, duration: 0.01 }, hit + 0.25);
+  tl.fromTo($("bar"), { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, hit + 0.25);
+  tl.fromTo($("subtext"), { opacity: 0, x: -3 * vmin }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, hit + 0.42);
+  tl.to({}, { duration: 0.01 }, 3.99);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines[ID] = tl;
+})();
+</script>
+</body>
+</html>

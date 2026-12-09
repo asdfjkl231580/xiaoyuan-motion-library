@@ -1,0 +1,28 @@
+{
+  "id": "NM-05",
+  "name": "对比长条",
+  "scene": "number",
+  "description": "两条横条比长短：“以前剪一条：4 小时”很长，“这条：20 分钟”很短但是珊瑚色。数字有对比才有冲击。",
+  "fits": "“不到 20 分钟”这种要人记住的数字",
+  "prompt": "用【对比长条】",
+  "duration": 2.4,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 D4",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

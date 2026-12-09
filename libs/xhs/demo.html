@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#07090F;overflow:hidden;font-family:"PingFang SC","PingFang TC",sans-serif}
+#vp{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#07090F}
+#stage{position:absolute;inset:0;color:#E9ECF3}
+.ab{position:absolute;white-space:nowrap}
+#glow1,#glow2{position:absolute;width:1400px;height:1400px;border-radius:50%}
+#glow1{left:900px;top:-700px;background:radial-gradient(circle,rgba(61,139,255,.30),transparent 60%)}
+#glow2{left:-500px;top:300px;background:radial-gradient(circle,rgba(255,107,74,.24),transparent 60%)}
+#grid{position:absolute;inset:-40px;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px}
+</style></head><body>
+<div id="vp"><div id="glow1"></div><div id="glow2"></div><div id="grid"></div><div id="stage"></div></div>
+<script src="gsap.min.js"></script>
+<script>
+const STAGE=document.getElementById("stage"),VP=document.getElementById("vp");
+function put(h,st,cls){const d=document.createElement("div");d.className="ab "+(cls||"");d.style.cssText=st||"";d.innerHTML=h;STAGE.appendChild(d);return d}
+const fit=()=>VP.style.transform=`scale(${innerWidth/1920})`;fit();addEventListener("resize",fit);
+const tl=gsap.timeline({paused:true});
+</script>
+<script src="fx.js"></script>
+<script src="fx2.js"></script>
+<script src="theme.js"></script>
+<script src="menu.js"></script>
+<script>
+// 示範頁：?id=動效編號&th=dark|warm|cool&t=秒數（停在那一秒）
+const q=new URLSearchParams(location.search),id=q.get("id");
+themeInit(q.get("th")||"dark");
+try{DEMOS[id]();relight()}catch(e){document.body.insertAdjacentHTML("beforeend",'<pre style="position:fixed;left:8px;top:8px;color:#f66;font-size:14px;z-index:999">'+id+": "+e.message+"</pre>");console.error(id,e)}
+const END=Math.max(tl.duration(),5)+1;tl.to({},{duration:.01},END);
+tl.eventCallback("onComplete",()=>setTimeout(()=>tl.restart(),700));
+const QT=q.get("t");if(QT!==null){tl.seek(+QT,false);tl.pause()}else tl.play(0);
+</script></body></html>

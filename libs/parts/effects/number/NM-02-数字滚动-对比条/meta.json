@@ -1,0 +1,55 @@
+{
+  "id": "NM-02",
+  "name": "数字滚动 + 对比条",
+  "scene": "number",
+  "description": "大数字从 0 滚上去、最后弹一下；下面两条横条比长短：旧做法很长、灰色，新做法很短、主色。",
+  "fits": "一个要人记住的数字，有对比才有冲击：用时、价格、步骤数。",
+  "prompt": "用【数字滚动 + 对比条】，小字「{label}」，数字「{value}」，单位「{unit}」，对比是「{compare}」",
+  "duration": 4,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [
+    "数字",
+    "对比",
+    "长条"
+  ],
+  "params": [
+    {
+      "id": "label",
+      "type": "string",
+      "label": "上面的小字",
+      "default": "从丢文稿到出片"
+    },
+    {
+      "id": "value",
+      "type": "string",
+      "label": "目标数字",
+      "default": "20"
+    },
+    {
+      "id": "unit",
+      "type": "string",
+      "label": "单位",
+      "default": "分钟"
+    },
+    {
+      "id": "compare",
+      "type": "string",
+      "label": "两条对比：名称:显示的字:数值，用 | 隔开（可留空）",
+      "default": "以前自己剪一条:4 小时:240|这条:20 分钟:20"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "light-mag",
+    "dark-glow"
+  ],
+  "origin": "视频号选片 D1",
+  "tier": "free",
+  "license": "MIT"
+}

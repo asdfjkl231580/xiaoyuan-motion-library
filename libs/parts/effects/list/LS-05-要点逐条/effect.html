@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh" data-composition-variables='[{"id": "heading", "type": "string", "label": "小标题", "default": "判断一个项目，看三样"}, {"id": "points", "type": "string", "label": "要点，用 | 隔开（2–4 条）", "default": "收藏量：受不受欢迎|说明书：写得认不认真|问题区：有没有人在维护"}, {"id": "gap", "type": "string", "label": "每条间隔秒数", "default": "1.1", "optional": true}, {"id": "cues", "type": "string", "label": "每条出现的秒数，用 | 隔开；填了就不看间隔", "default": "", "optional": true}, {"id": "sBg", "type": "color", "label": "皮肤·sBg", "default": "#07090F"}, {"id": "sHalo1", "type": "color", "label": "皮肤·sHalo1", "default": "#3D8BFF38"}, {"id": "sHalo2", "type": "color", "label": "皮肤·sHalo2", "default": "#FF6B4A2E"}, {"id": "sGrid", "type": "color", "label": "皮肤·sGrid", "default": "#FFFFFF09"}, {"id": "sFg", "type": "color", "label": "皮肤·sFg", "default": "#F2F5FF"}, {"id": "sMuted", "type": "color", "label": "皮肤·sMuted", "default": "#9AA6C0"}, {"id": "sAccent", "type": "color", "label": "皮肤·sAccent", "default": "#FF6B4A"}, {"id": "sAccent2", "type": "color", "label": "皮肤·sAccent2", "default": "#3D8BFF"}, {"id": "sPanel", "type": "color", "label": "皮肤·sPanel", "default": "#141925"}, {"id": "sGlow", "type": "color", "label": "皮肤·sGlow", "default": "#3D8BFFE6"}, {"id": "sOnAccent", "type": "color", "label": "皮肤·sOnAccent", "default": "#FFFFFF"}, {"id": "sMark", "type": "color", "label": "皮肤·sMark", "default": "#FFD33D"}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>LS-05 要点逐条</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head>
+<body>
+<style>
+/* 颜色只来自皮肤变量；下面是没有外部皮肤时的默认值 */
+:root { --sBg:#07090F; --sHalo1:#3D8BFF38; --sHalo2:#FF6B4A2E; --sGrid:#FFFFFF09; --sFg:#F2F5FF; --sMuted:#9AA6C0; --sAccent:#FF6B4A; --sAccent2:#3D8BFF; --sPanel:#141925; --sGlow:#3D8BFFE6; --sOnAccent:#FFFFFF; --sMark:#FFD33D; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Black.otf"); font-weight: 900; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Bold.otf"); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; background: var(--sBg); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "NSC", sans-serif; color: var(--sFg); }
+.fx-bg { position: absolute; inset: 0; background: radial-gradient(circle at 80% 15%, var(--sHalo1), transparent 45%), radial-gradient(circle at 12% 90%, var(--sHalo2), transparent 42%), var(--sBg); }
+.fx-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--sGrid) 2px, transparent 2px), linear-gradient(90deg, var(--sGrid) 2px, transparent 2px); background-size: 7.4vmin 7.4vmin; }
+.fx-dot { position: absolute; left: -0.6vmin; top: -0.6vmin; width: 1.2vmin; height: 1.2vmin; border-radius: 50%; background: var(--sAccent2); box-shadow: 0 0 1.6vmin var(--sAccent2); opacity: 0; }
+.fx-dot.c { background: var(--sAccent); box-shadow: 0 0 1.6vmin var(--sAccent); }
+#LS-05-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 3vmin; padding: 6vmin max(8vmin, 9vw) 22vmin; }
+#LS-05-h { position: relative; padding-left: 4vmin; font-size: 9vmin; line-height: 1.2; font-weight: 900; margin-bottom: 1.6vmin; }
+#LS-05-bar { position: absolute; left: 0; top: 12%; bottom: 12%; width: 1.3vmin; border-radius: 0.65vmin; background: var(--sAccent); box-shadow: 0 0 2.4vmin var(--sAccent); }
+.LS-05-it { position: relative; display: flex; align-items: center; gap: 2.6vmin; padding: 2vmin 3vmin 2vmin 2vmin; border-radius: 2vmin; overflow: hidden; background: color-mix(in srgb, var(--sFg) 7%, transparent); box-shadow: inset 0 0 0 0.2vmin color-mix(in srgb, var(--sFg) 15%, transparent); }
+.LS-05-no { flex: none; width: 8.6vmin; height: 8.6vmin; border-radius: 1.8vmin; background: var(--sAccent); color: var(--sOnAccent); font-size: 5.2vmin; line-height: 8.6vmin; font-weight: 900; text-align: center; }
+.LS-05-tx { font-size: 6vmin; line-height: 1.3; font-weight: 900; }
+.LS-05-beam { position: absolute; left: 0; top: -40%; width: 9vmin; height: 180%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sFg) 70%, transparent), transparent); filter: blur(0.8vmin); opacity: 0; }
+</style>
+
+<div id="root" data-composition-id="LS-05" data-start="0" data-width="1920" data-height="1080" data-duration="5">
+  <div class="fx-bg"></div><div class="fx-grid"></div>
+  <div id="LS-05-r" style="position:absolute;inset:0 0 var(--safeB, 0px) 0">
+  <div id="LS-05-wrap"><div id="LS-05-h"><div id="LS-05-bar"></div><span id="LS-05-ht"></span></div></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ID = "LS-05";
+  const DEF = {"heading": "判断一个项目，看三样", "points": "收藏量：受不受欢迎|说明书：写得认不认真|问题区：有没有人在维护", "gap": "1.1", "cues": ""}; /*DEF*/
+  const hv = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+  const V = Object.assign({}, DEF); Object.keys(DEF).forEach((k) => { if (hv[k] != null && hv[k] !== "") V[k] = hv[k]; });
+  const R = document.getElementById(ID + "-r");
+
+  // 画面底部可以留一段不放内容（配方用 --safeB 指定），H 是实际能用的高度
+  const W = window.innerWidth, H = R.clientHeight || window.innerHeight, vmin = Math.min(W, window.innerHeight) / 100, P = window.innerHeight > W;
+  const $ = (s) => document.getElementById(ID + "-" + s);
+  const mk = (cls, parent, html) => { const d = document.createElement("div"); if (cls) d.className = cls; if (html != null) d.innerHTML = html; parent.appendChild(d); return d; };
+  const list = (s) => String(s).split("|").map((x) => x.trim()).filter(Boolean);
+  const nums = (s) => String(s || "").split("|").map(Number).filter((x) => !isNaN(x));
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  // 按序号算出来的「随机数」，每次渲染都一样
+  const rnd = (i, k) => { const x = Math.sin(i * 127.1 + (k || 0) * 311.7) * 43758.5453; return x - Math.floor(x); };
+  function burst(tl, x, y, t, n, spread, alt) {
+    for (let i = 0; i < n; i++) {
+      const d = mk("fx-dot" + (alt && i % 2 ? " c" : alt ? "" : " c"), R), ang = rnd(i, x + y) * Math.PI * 2, dist = spread * (0.4 + rnd(i, 9));
+      tl.fromTo(d, { x: x, y: y, opacity: 1, scale: 1.4 }, { x: x + Math.cos(ang) * dist, y: y + Math.sin(ang) * dist, opacity: 0, scale: 0.3, duration: 0.8 + rnd(i, 5) * 0.4, ease: "power2.out", immediateRender: false }, t);
+    }
+  }
+  function shake(tl, el, t) { tl.fromTo(el, { x: 0, y: 0 }, { keyframes: [{ x: -1.4 * vmin, y: 0.8 * vmin, duration: 0.04 }, { x: 1.1 * vmin, y: -0.7 * vmin, duration: 0.04 }, { x: -0.6 * vmin, y: 0.3 * vmin, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }], immediateRender: false }, t); }
+  function build() {
+    const tl = gsap.timeline({ paused: true });
+
+    const pts = list(V.points).slice(0, 5), gap = parseFloat(V.gap) || 1.1, wrap = $("wrap"), cues = nums(V.cues);
+    $("ht").textContent = V.heading;
+    if (pts.length > 3 || P) wrap.style.gap = "2.2vmin";
+    tl.fromTo($("h"), { opacity: 0, x: -4 * vmin }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.03);
+    tl.fromTo($("bar"), { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.35, ease: "power2.out" }, 0.03);
+    pts.forEach((p, i) => {
+      const d = mk("LS-05-it", wrap, '<div class="LS-05-no">' + (i + 1) + '</div><div class="LS-05-tx">' + esc(p) + '</div><div class="LS-05-beam"></div>'), t = cues.length === pts.length ? cues[i] : 0.6 + i * gap;
+      if (pts.length > 3) d.children[1].style.fontSize = "4.8vmin";
+      tl.fromTo(d, { opacity: 0, x: -6 * vmin }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, t);
+      tl.fromTo(d.children[0], { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.5)" }, t + 0.1);
+      tl.fromTo(d.children[2], { x: -10 * vmin, opacity: 0.9 }, { x: W, opacity: 0.9, duration: 0.6, ease: "power2.inOut", immediateRender: false }, t + 0.15);
+      tl.set(d.children[2], { opacity: 0 }, t + 0.76);
+    });
+    tl.to({}, { duration: 0.01 }, 5 - 0.01);
+    window.__timelines = window.__timelines || {};
+    window.__timelines[ID] = tl;
+  }
+  // 等字体到位再排版，量出来的位置才准
+  const ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 16px "NSC"'), document.fonts.load('700 16px "NSC"')]) : Promise.resolve();
+  ready.then(build, build);
+})();
+</script>
+</body>
+</html>

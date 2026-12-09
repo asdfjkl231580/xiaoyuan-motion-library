@@ -1,0 +1,19 @@
+/* K07 终端机 */
+.k07 { font-family: 'JetBrains Mono', 'Noto Sans SC', monospace; color: #39ff88; background: #020a04; }
+.k07 .scr { position: absolute; left: 110px; top: 110px; width: 1700px; text-shadow: 0 0 10px #39ff88aa, 0 0 2px #39ff88; }
+.k07 .ln { font-size: 46px; line-height: 68px; min-height: 68px; white-space: pre; }
+.k07 .dim { color: #1f9b55; }
+.k07 .pale { color: #d8ffe8; }
+.k07 .err { color: #ff5f56; text-shadow: 0 0 10px #ff5f56aa; }
+.k07 .amb { color: #ffbd2e; text-shadow: 0 0 10px #ffbd2eaa; }
+.k07 .inv, .k07 b { background: #39ff88; color: #020a04; padding: 0 16px; text-shadow: none; font-weight: 700; }
+.k07 .px { position: relative; }
+.k07 .px i { position: absolute; background: #39ff88; box-shadow: 0 0 14px #39ff88; }
+.k07 .cur { display: inline-block; width: .6em; height: 1.1em; background: #39ff88; vertical-align: -.18em; margin-left: 6px; }
+.k07 .fx { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 60; }
+.k07 .bar { position: absolute; left: 0; top: 0; width: 1920px; height: 60px; background: #0c2414; font-size: 28px; line-height: 60px; padding: 0 40px; display: flex; justify-content: space-between; white-space: pre; }
+.k07 .pb { display: inline-block; width: 560px; height: 46px; border: 4px solid #39ff88; margin: 0 30px; position: relative; vertical-align: middle; }
+.k07 .pb u { position: absolute; left: 4px; top: 4px; width: 544px; height: 30px; background: repeating-linear-gradient(90deg, #39ff88 0 22px, transparent 22px 27.2px); transform-origin: 0 50%; display: block; }
+.k07 .sub { font-size: 56px; color: #d8ffe8; text-shadow: 0 0 10px #39ff88aa; bottom: 56px; }
+.k07 .sub::before { content: "> "; color: #1f9b55; }
+.k07 .hl { position: absolute; border: 5px solid #39ff88; box-shadow: 0 0 20px #39ff88, inset 0 0 14px #39ff8888; }

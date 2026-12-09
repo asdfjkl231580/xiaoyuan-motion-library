@@ -1,0 +1,57 @@
+{
+  "id": "LS-03",
+  "name": "时间轴点亮",
+  "scene": "list",
+  "description": "小标题下面一条竖线往下长，线上的节点念到哪个亮哪个，旁边的字跟着从淡变实。",
+  "fits": "按先后顺序的几件事：流程、步骤里的小项、它自己做了哪些事。",
+  "prompt": "用【时间轴点亮】，小标题「{heading}」，节点是「{points}」",
+  "duration": 5,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "流程",
+    "时间轴",
+    "节点"
+  ],
+  "params": [
+    {
+      "id": "heading",
+      "type": "string",
+      "label": "小标题",
+      "default": "它自己做完这些"
+    },
+    {
+      "id": "points",
+      "type": "string",
+      "label": "节点，用 | 隔开（2–5 个）",
+      "default": "拆分镜|写画面|做动画|渲染成片"
+    },
+    {
+      "id": "gap",
+      "type": "string",
+      "label": "每个节点间隔秒数",
+      "default": "0.8",
+      "optional": true
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "label": "每个节点点亮的秒数，用 | 隔开；填了就不看间隔",
+      "default": "",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "light-mag",
+    "dark-glow"
+  ],
+  "origin": "视频号选片 L3",
+  "tier": "free",
+  "license": "MIT"
+}

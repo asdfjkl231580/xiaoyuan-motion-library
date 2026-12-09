@@ -1,0 +1,12 @@
+/* K10 漫画波普 */
+.k10 { font-family: 'ZCOOL KuaiLe', sans-serif; color: #000; background: #ffd60a; }
+.k10 .dots { position: absolute; inset: 0; background-image: radial-gradient(#00000030 24%, transparent 26%); background-size: 26px 26px; }
+.k10 .spd { position: absolute; left: -540px; top: -960px; width: 3000px; height: 3000px; background: repeating-conic-gradient(from 0deg, #ffffff00 0 6deg, #ffffffb0 6deg 8deg); border-radius: 50%; }
+.k10 .imp { font-family: 'Anton', 'ZCOOL KuaiLe', sans-serif; color: #fff; -webkit-text-stroke: 14px #000; paint-order: stroke fill; text-shadow: 16px 16px 0 #000; white-space: nowrap; line-height: 1; }
+.k10 .cnb { color: #fff; -webkit-text-stroke: 12px #000; paint-order: stroke fill; text-shadow: 12px 12px 0 #000; white-space: nowrap; line-height: 1.1; font-weight: 700; }
+.k10 .sfx { font-family: 'Anton', 'ZCOOL KuaiLe'; -webkit-text-stroke: 8px #000; paint-order: stroke fill; text-shadow: 9px 9px 0 #000; white-space: nowrap; line-height: 1; }
+.k10 .bub { position: absolute; background: #fff; border: 10px solid #000; border-radius: 70px; box-shadow: 14px 14px 0 #000; white-space: nowrap; }
+.k10 .lab { position: absolute; background: #000; color: #ffd60a; white-space: nowrap; box-shadow: 10px 10px 0 #ff2d2d; }
+.k10 .pn { position: absolute; background: #fff; border: 12px solid #000; box-shadow: 18px 18px 0 #000; overflow: hidden; }
+.k10 b { color: #ff2d2d; }
+.k10 .sub { font-size: 62px; font-weight: 700; color: #fff; -webkit-text-stroke: 9px #000; paint-order: stroke fill; bottom: 50px; }

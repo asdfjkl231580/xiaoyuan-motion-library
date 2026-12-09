@@ -1,0 +1,25 @@
+{
+  "id": "UI-03",
+  "name": "聚光灯 + 放大镜",
+  "scene": "ui-demo",
+  "description": "整张截图变暗，聚光灯移到 Star 上，接着一个放大镜圆框把那一块放大 3 倍给你看。",
+  "fits": "教学最核心",
+  "prompt": "用【聚光灯 + 放大镜】",
+  "duration": 2.6,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "screenshot",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 U1",
+  "tier": "free",
+  "license": "MIT"
+}

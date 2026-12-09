@@ -1,0 +1,28 @@
+{
+  "id": "TR-08",
+  "name": "整版往上推",
+  "scene": "transition",
+  "description": "像翻杂志下一页：整个画面往上推出去，下一镜从下面推上来，中间一条粗黑线跟着走。",
+  "fits": "从一个画面切到下一个画面的方式",
+  "prompt": "用【整版往上推】",
+  "duration": 2.17,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 T4",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

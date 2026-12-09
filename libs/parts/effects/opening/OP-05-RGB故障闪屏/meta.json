@@ -1,0 +1,28 @@
+{
+  "id": "OP-05",
+  "name": "RGB 故障闪屏",
+  "scene": "opening",
+  "description": "大字“不会用 GitHub？”红蓝分离、横向切片错位、闪烁几下才定住，像讯号被干扰。最潮、最抓眼。",
+  "fits": "前 3 秒抓住人",
+  "prompt": "用【RGB 故障闪屏】",
+  "duration": 2.3,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 H4",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

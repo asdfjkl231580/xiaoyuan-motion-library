@@ -1,0 +1,25 @@
+{
+  "id": "TR-03",
+  "name": "方块溶解",
+  "scene": "transition",
+  "description": "旧画面裂成一格一格的发光方块，方块依序翻面缩掉，露出新章节。科技感重。",
+  "fits": "从上一章切到下一章的那一下",
+  "prompt": "用【方块溶解】",
+  "duration": 2.1,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 T3",
+  "tier": "free",
+  "license": "MIT"
+}

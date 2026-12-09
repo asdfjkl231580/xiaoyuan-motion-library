@@ -1,0 +1,28 @@
+{
+  "id": "NM-04",
+  "name": "进度环 + 数字",
+  "scene": "number",
+  "description": "一个圆环转到底，中间数字跟着涨到 20 分钟。像计时器。",
+  "fits": "“不到 20 分钟”这种要人记住的数字",
+  "prompt": "用【进度环 + 数字】",
+  "duration": 2.4,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 D3",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

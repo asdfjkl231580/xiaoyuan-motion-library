@@ -1,0 +1,49 @@
+{
+  "id": "OP-03",
+  "name": "两边冲撞 + 色块擦出",
+  "scene": "opening",
+  "description": "两行大字分别从左右两边猛冲进来，撞在一起整片震一下，接着一块主色色块一刀擦出重点句。",
+  "fits": "竖版口播的第一秒，把最想让人记住的一句话拆成「两行大字 + 一句重点」。",
+  "prompt": "用【两边冲撞 + 色块擦出】开场，第一行「{a}」，第二行「{b}」，色块里写「{punch}」",
+  "duration": 3,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [
+    "大字",
+    "震屏",
+    "色块"
+  ],
+  "params": [
+    {
+      "id": "a",
+      "type": "string",
+      "label": "第一行大字（1–4 个字）",
+      "default": "这条"
+    },
+    {
+      "id": "b",
+      "type": "string",
+      "label": "第二行大字（1–4 个字）",
+      "default": "视频"
+    },
+    {
+      "id": "punch",
+      "type": "string",
+      "label": "色块里的重点句",
+      "default": "AI 自己做的"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "light-mag",
+    "dark-glow"
+  ],
+  "origin": "视频号选片 H1",
+  "tier": "free",
+  "license": "MIT"
+}

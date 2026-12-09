@@ -1,0 +1,28 @@
+{
+  "id": "NV-05",
+  "name": "杂志页码 + 粗横线",
+  "scene": "nav",
+  "description": "左上章节名、右上“01 / 05”，下面一条粗黑线。换章时页码像翻页一样跳号。最干净。",
+  "fits": "整支片子常驻，让人知道讲到哪了",
+  "prompt": "用【杂志页码 + 粗横线】",
+  "duration": 3.67,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 N1",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

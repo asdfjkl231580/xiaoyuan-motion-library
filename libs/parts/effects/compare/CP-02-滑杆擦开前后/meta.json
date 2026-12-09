@@ -1,0 +1,56 @@
+{
+  "id": "CP-02",
+  "name": "滑杆擦开前后",
+  "scene": "compare",
+  "description": "一块圆角大画框，先是灰色的「之前」。一根带圆钮的竖杆从左边拉过来，拉到哪里，哪里就换成主色的「之后」；来回试探一下，最后一把拉到底。",
+  "fits": "同一件事的前后变化：改之前什么样、改之后什么样。两边各一句短话。",
+  "prompt": "用【滑杆擦开前后】，之前是「{before}」（标签「{before_label}」），之后是「{after}」（标签「{after_label}」）",
+  "duration": 4.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "高级"
+  ],
+  "tags": [
+    "对比",
+    "滑杆",
+    "擦除"
+  ],
+  "params": [
+    {
+      "id": "before",
+      "type": "string",
+      "label": "之前的那句话",
+      "default": "一条视频剪三小时"
+    },
+    {
+      "id": "after",
+      "type": "string",
+      "label": "之后的那句话",
+      "default": "十分钟出一条"
+    },
+    {
+      "id": "before_label",
+      "type": "string",
+      "label": "之前的小标签",
+      "default": "之前"
+    },
+    {
+      "id": "after_label",
+      "type": "string",
+      "label": "之后的小标签",
+      "default": "现在"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 滑杆擦开前后",
+  "tier": "free",
+  "license": "MIT"
+}

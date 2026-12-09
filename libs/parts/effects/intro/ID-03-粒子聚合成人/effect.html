@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh" data-composition-variables='[{"id": "avatar", "type": "string", "label": "头像图片路径", "default": "assets/placeholder/avatar.svg"}, {"id": "greeting", "type": "string", "label": "招呼语", "default": "你们好，我是"}, {"id": "name", "type": "string", "label": "名字（2–4 个字最好看）", "default": "名字"}, {"id": "slogan", "type": "string", "label": "标语", "default": "这里只讲普通人用得上的 AI"}, {"id": "sBg", "type": "color", "label": "皮肤·sBg", "default": "#07090F"}, {"id": "sHalo1", "type": "color", "label": "皮肤·sHalo1", "default": "#3D8BFF38"}, {"id": "sHalo2", "type": "color", "label": "皮肤·sHalo2", "default": "#FF6B4A2E"}, {"id": "sGrid", "type": "color", "label": "皮肤·sGrid", "default": "#FFFFFF09"}, {"id": "sFg", "type": "color", "label": "皮肤·sFg", "default": "#F2F5FF"}, {"id": "sMuted", "type": "color", "label": "皮肤·sMuted", "default": "#9AA6C0"}, {"id": "sAccent", "type": "color", "label": "皮肤·sAccent", "default": "#FF6B4A"}, {"id": "sAccent2", "type": "color", "label": "皮肤·sAccent2", "default": "#3D8BFF"}, {"id": "sPanel", "type": "color", "label": "皮肤·sPanel", "default": "#141925"}, {"id": "sGlow", "type": "color", "label": "皮肤·sGlow", "default": "#3D8BFFE6"}, {"id": "sOnAccent", "type": "color", "label": "皮肤·sOnAccent", "default": "#FFFFFF"}, {"id": "sMark", "type": "color", "label": "皮肤·sMark", "default": "#FFD33D"}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>ID-03 粒子聚合成人</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head>
+<body>
+<style>
+/* 颜色只来自皮肤变量；下面是没有外部皮肤时的默认值 */
+:root { --sBg:#07090F; --sHalo1:#3D8BFF38; --sHalo2:#FF6B4A2E; --sGrid:#FFFFFF09; --sFg:#F2F5FF; --sMuted:#9AA6C0; --sAccent:#FF6B4A; --sAccent2:#3D8BFF; --sPanel:#141925; --sGlow:#3D8BFFE6; --sOnAccent:#FFFFFF; --sMark:#FFD33D; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Black.otf"); font-weight: 900; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Bold.otf"); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; background: var(--sBg); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "NSC", sans-serif; color: var(--sFg); }
+.fx-bg { position: absolute; inset: 0; background: radial-gradient(circle at 80% 15%, var(--sHalo1), transparent 45%), radial-gradient(circle at 12% 90%, var(--sHalo2), transparent 42%), var(--sBg); }
+.fx-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--sGrid) 2px, transparent 2px), linear-gradient(90deg, var(--sGrid) 2px, transparent 2px); background-size: 7.4vmin 7.4vmin; }
+.fx-dot { position: absolute; left: -0.6vmin; top: -0.6vmin; width: 1.2vmin; height: 1.2vmin; border-radius: 50%; background: var(--sAccent2); box-shadow: 0 0 1.6vmin var(--sAccent2); opacity: 0; }
+.fx-dot.c { background: var(--sAccent); box-shadow: 0 0 1.6vmin var(--sAccent); }
+#ID-03-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8vmin; padding-bottom: 10vmin; }
+#ID-03-ph { width: 42vmin; height: 42vmin; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 6vmin var(--sGlow); }
+#ID-03-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#ID-03-txt { width: 60vmin; display: flex; flex-direction: column; gap: 1.6vmin; }
+#ID-03-hi { height: 6vmin; font-size: 4.2vmin; line-height: 6vmin; font-weight: 700; color: var(--sMuted); white-space: nowrap; }
+#ID-03-name { height: 21vmin; font-size: 19vmin; line-height: 21vmin; font-weight: 900; white-space: nowrap; text-shadow: 0 0 0.22em var(--sGlow); }
+#ID-03-slogan { height: 6.4vmin; font-size: 4.4vmin; line-height: 6.4vmin; font-weight: 900; white-space: nowrap; }
+@media (orientation: portrait) { #ID-03-wrap { flex-direction: column; gap: 6vmin; } #ID-03-txt { align-items: center; text-align: center; width: 92vmin; } }
+</style>
+
+<div id="root" data-composition-id="ID-03" data-start="0" data-width="1920" data-height="1080" data-duration="4">
+  <div class="fx-bg"></div><div class="fx-grid"></div>
+  <div id="ID-03-r" style="position:absolute;inset:0 0 var(--safeB, 0px) 0">
+  <div id="ID-03-wrap"><div id="ID-03-ph"><img id="ID-03-img" alt="" /></div><div id="ID-03-txt"><div id="ID-03-hi"></div><div id="ID-03-name"></div><div id="ID-03-slogan"></div></div></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ID = "ID-03";
+  const DEF = {"avatar": "assets/placeholder/avatar.svg", "greeting": "你们好，我是", "name": "名字", "slogan": "这里只讲普通人用得上的 AI"}; /*DEF*/
+  const hv = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+  const V = Object.assign({}, DEF); Object.keys(DEF).forEach((k) => { if (hv[k] != null && hv[k] !== "") V[k] = hv[k]; });
+  const R = document.getElementById(ID + "-r");
+
+  // 画面底部可以留一段不放内容（配方用 --safeB 指定），H 是实际能用的高度
+  const W = window.innerWidth, H = R.clientHeight || window.innerHeight, vmin = Math.min(W, window.innerHeight) / 100, P = window.innerHeight > W;
+  const $ = (s) => document.getElementById(ID + "-" + s);
+  const mk = (cls, parent, html) => { const d = document.createElement("div"); if (cls) d.className = cls; if (html != null) d.innerHTML = html; parent.appendChild(d); return d; };
+  const list = (s) => String(s).split("|").map((x) => x.trim()).filter(Boolean);
+  const nums = (s) => String(s || "").split("|").map(Number).filter((x) => !isNaN(x));
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  // 按序号算出来的「随机数」，每次渲染都一样
+  const rnd = (i, k) => { const x = Math.sin(i * 127.1 + (k || 0) * 311.7) * 43758.5453; return x - Math.floor(x); };
+  function burst(tl, x, y, t, n, spread, alt) {
+    for (let i = 0; i < n; i++) {
+      const d = mk("fx-dot" + (alt && i % 2 ? " c" : alt ? "" : " c"), R), ang = rnd(i, x + y) * Math.PI * 2, dist = spread * (0.4 + rnd(i, 9));
+      tl.fromTo(d, { x: x, y: y, opacity: 1, scale: 1.4 }, { x: x + Math.cos(ang) * dist, y: y + Math.sin(ang) * dist, opacity: 0, scale: 0.3, duration: 0.8 + rnd(i, 5) * 0.4, ease: "power2.out", immediateRender: false }, t);
+    }
+  }
+  function shake(tl, el, t) { tl.fromTo(el, { x: 0, y: 0 }, { keyframes: [{ x: -1.4 * vmin, y: 0.8 * vmin, duration: 0.04 }, { x: 1.1 * vmin, y: -0.7 * vmin, duration: 0.04 }, { x: -0.6 * vmin, y: 0.3 * vmin, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }], immediateRender: false }, t); }
+  function build() {
+    const tl = gsap.timeline({ paused: true });
+
+    $("img").src = V.avatar; $("hi").textContent = V.greeting; $("name").textContent = V.name; $("slogan").textContent = V.slogan;
+    const n = [...String(V.name)].length; if (n > 3) $("name").style.fontSize = Math.max(8, 19 * 3.4 / n) + "vmin";
+    const sl = [...String(V.slogan)].length; if (sl > 16) $("slogan").style.fontSize = Math.max(2.6, 4.4 * 16 / sl) + "vmin";
+    const pr = $("ph").getBoundingClientRect(), cx = pr.left + pr.width / 2, cy = pr.top + pr.height / 2, rad = pr.width / 2 * 1.05;
+    for (let i = 0; i < 90; i++) {
+      const d = mk("fx-dot", R), ang = (i / 90) * Math.PI * 2;
+      tl.fromTo(d, { x: rnd(i, 1) * W, y: rnd(i, 2) * H, opacity: 0 }, { x: cx + Math.cos(ang) * rad, y: cy + Math.sin(ang) * rad, opacity: 1, duration: 0.9, ease: "power3.inOut" }, rnd(i, 3) * 0.3);
+      tl.to(d, { opacity: 0, duration: 0.3 }, 1.4);
+    }
+    tl.fromTo($("ph"), { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6 }, 1.0);
+    tl.fromTo($("hi"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.2);
+    tl.fromTo($("name"), { opacity: 0, scale: 1.4, filter: "blur(14px)", transformOrigin: P ? "50% 50%" : "0% 50%" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 1.4);
+    const nr = $("name").getBoundingClientRect();
+    burst(tl, P ? nr.left + nr.width / 2 : nr.left + Math.min(nr.width, 40 * vmin) / 2, nr.top + nr.height / 2, 1.5, 20, 30 * vmin);
+    tl.fromTo($("slogan"), { opacity: 0, y: 2 * vmin }, { opacity: 1, y: 0, duration: 0.4 }, 1.9);
+    tl.to({}, { duration: 0.01 }, 4 - 0.01);
+    window.__timelines = window.__timelines || {};
+    window.__timelines[ID] = tl;
+  }
+  // 等字体到位再排版，量出来的位置才准
+  const ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 16px "NSC"'), document.fonts.load('700 16px "NSC"')]) : Promise.resolve();
+  ready.then(build, build);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>motion-kits · 十个套组</title>
+<style>
+body{margin:0;background:#15161a;color:#e8e8ea;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;background:#15161af2;padding:18px 28px 12px;z-index:5;border-bottom:1px solid #2a2c33}
+h1{font-size:22px;margin:0 0 4px} header p{margin:0 0 12px;color:#9a9ca6;font-size:14px}
+nav button{background:#23252c;color:#cfd0d6;border:1px solid #33363f;border-radius:8px;padding:8px 14px;margin:0 6px 6px 0;font-size:14px;cursor:pointer}
+nav button.on{background:#e8e8ea;color:#15161a}
+main{padding:22px 28px 60px} .desc{color:#9a9ca6;margin:0 0 6px} code{background:#23252c;padding:2px 8px;border-radius:5px;color:#ffd24a}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.card{background:#1d1f25;border:1px solid #2a2c33;border-radius:10px;overflow:hidden}
+.card video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+.card div{padding:9px 12px;font-size:14px} .card b{color:#ffd24a;margin-right:8px;font-family:Menlo,Consolas,monospace}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><h1>motion-kits · 十个套组，每套 16 个动画</h1><p>同一份文稿，换套组号，画面完全不同。鼠标移到小片上会播放。编号可以直接点名混搭。</p><nav id="nav"></nav></header>
+<main id="main"></main>
+<script>
+const KITS = {"K01": {"name": "流光线描", "desc": "深色场、霓虹线描、光环放射线、宋体发光字，每章换一个颜色", "items": ["线描人像光环", "光环绕字", "四角星清单", "星轨三站", "光环头像", "光环数字", "光线串光球", "霓虹框截图", "光线脑图", "光环计数", "光圈打勾", "发光按钮", "发光模糊字幕", "白光闪切", "罗马数字角标", "星空渐层"], "fit": "认知、观点、「你不知道的事」这类开场要抓人的内容", "unfit": "步骤很多的实操（黑底看久了累）"}, "K02": {"name": "彩窗玻璃", "desc": "黑墙、铅条、一块块彩色玻璃点亮，每个位置换一种窗形", "items": ["拱窗绽放", "玫瑰圆窗", "菱形玻璃清单", "扇形窗三分", "圆窗剪影", "整墙玻璃", "三扇小窗", "玻璃画框截图", "圆窗脑图", "环形窗计数", "菱窗打勾", "玻璃按钮点亮", "菱点字幕", "玻璃碎开", "彩点角标", "砖墙暗纹"], "fit": "盘点、清单、「N 个 XX」，每项一个颜色好记", "unfit": "严肃的数据分析"}, "K03": {"name": "杂志排版", "desc": "米白纸、超大衬线字、细线、红点，字从遮罩里升起", "items": ["巨字遮罩升起", "大引号金句", "编号条目", "目录页", "作者栏", "红页章节", "三栏填色数字", "图注式截图", "四栏解剖图", "巨号数字", "红勾回顾", "黑白反转按钮", "红方块字幕", "翻页横移", "页眉章节", "页眉细线"], "fit": "深度讲解、方法论、行业分析、读书", "unfit": "想要热闹感的短平快内容"}, "K04": {"name": "手绘笔记", "desc": "方格纸、马克笔一笔一笔写、红笔圈、荧光笔划、涂鸦小图", "items": ["马克笔写字红圈", "灯泡荧光笔", "打叉清单", "路线图插旗", "火柴人挥手", "大井号章节", "便利贴打勾", "贴照片红圈", "云朵脑图", "手写数字画正字", "打勾清单 A+", "手画按钮爱心", "写出来的字幕", "往上翻页", "胶带角标", "方格纸抖动"], "fit": "零基础教学、保姆教程，看着亲切不怕难", "unfit": "高端、商务调性的内容"}, "K05": {"name": "纸张拼贴", "desc": "牛皮纸底、撕纸边、剪报字、网点圆，定格动画的一卡一卡", "items": ["剪报字标题", "剪报关键词", "撕纸条打叉", "编号纸卡", "剪纸人像", "大数字纸块", "图钉红线", "钉照片箭头", "图钉脑图", "剪报数字", "圆章打勾", "黄纸拍上", "撕纸字幕", "整张纸扫过", "撕纸角标", "牛皮纸噪点"], "fit": "吐槽、故事、反差观点", "unfit": "需要显得专业可信的教程"}, "K06": {"name": "瑞士大字", "desc": "白黑红三色、无衬线巨字出血、网格、硬切", "items": ["巨字横移反相", "直排巨字", "粗线条目", "三色横带", "巨名红圆", "红底巨数字", "巨数字红条", "十字准星截图", "四象限", "黑底巨数", "黑条 DONE", "红黑硬切按钮", "黑底字幕", "红块放大", "红方块角标", "竖网格"], "fit": "强观点、数字冲击、产品发布", "unfit": "温和、陪伴感的内容"}, "K07": {"name": "终端机", "desc": "绿色荧光、扫描线、一个字一个字打出来、像素块拼字", "items": ["像素字开机", "grep 高亮", "报错日志", "ls 目录", "profile 像素脸", "载入关卡", "进度条", "绿屏定位", "tree 结构", "像素数字", "测试通过", "回车订阅", "命令行字幕", "屏幕收线", "状态栏", "扫描线"], "fit": "编程、AI 工具、命令行教学", "unfit": "非技术受众（会觉得难）"}, "K08": {"name": "毛玻璃立体", "desc": "粉彩渐层光斑、半透明玻璃卡、圆球，从深处翻上来", "items": ["玻璃卡翻入", "关键词翻转卡", "玻璃条开门", "玻璃柱升起", "硬币翻转头像", "立体数字", "卡片轮转", "倾斜玻璃截图", "圆球脑图", "玻璃计数条", "扇形卡片", "按压玻璃按钮", "玻璃胶囊字幕", "玻璃片飞过", "胶囊角标", "光斑漂移"], "fit": "AI 产品介绍、App 演示、年轻受众", "unfit": "一段话字很多的内容（玻璃卡装不下）"}, "K09": {"name": "水墨国风", "desc": "宣纸、粗糙的毛笔笔触、直排行楷、红印章、墨漫开", "items": ["一笔圆直排", "墨带关键词", "条幅垂落", "三圆墨环", "墨竹名章", "夜月章节", "卷轴展开", "立轴截图", "梅枝脑图", "行楷数字", "四字印回顾", "盖印关注", "晕开字幕", "墨漫开", "卷次角标", "远山宣纸"], "fit": "国学、命理、文化、慢节奏叙述", "unfit": "快节奏的科技教程（节奏会慢半拍）"}, "K10": {"name": "漫画波普", "desc": "纯色底加网点、速度线、爆炸星、黑描边大字砸下来、拟声词", "items": ["爆炸星砸字", "爆炸关键词", "斜条打叉", "弹跳圆章", "漫画头像格", "爆炸数字", "三格漫画", "漫画格截图", "对话泡脑图", "砸数字", "星星通关", "立体按钮", "描边字幕", "斜刀切过", "黑标签角标", "网点速度线"], "fit": "娱乐化科普、挑战、对比", "unfit": "一分钟以上的长片（一直很吵，看久了累）"}}, SLOTS = ["开场", "关键词", "要点", "预告", "自我介绍", "章节卡", "流程", "截图标注", "脑图", "数字", "回顾", "关注", "字幕", "转场", "进度角标", "背景"];
+const nav = document.getElementById("nav"), main = document.getElementById("main");
+function show(k) {
+  const d = KITS[k]; Array.from(nav.children).forEach((b) => b.classList.toggle("on", b.dataset.k === k));
+  main.innerHTML = '<p class="desc">' + d.desc + '</p><p class="desc">适合：' + d.fit + '　｜　不适合：' + d.unfit + '</p><p class="desc">整支用这一套：<code>python3 build.py 你的文稿.json --kit ' + k + '</code></p><div class="grid">' + d.items.map((n, i) => { const no = String(i + 1).padStart(2, "0");
+    return '<div class="card"><video src="clips/' + k + "/" + no + '.mp4#t=1.2" muted loop playsinline preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause()"></video><div><b>' + k + "-" + no + "</b>" + SLOTS[i] + " · " + n + "</div></div>"; }).join("") + "</div>";
+}
+Object.keys(KITS).forEach((k) => { const b = document.createElement("button"); b.dataset.k = k; b.textContent = k.slice(1) + " " + KITS[k].name; b.onclick = () => show(k); nav.appendChild(b); });
+show("K01");
+</script></body></html>

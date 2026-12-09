@@ -1,0 +1,28 @@
+{
+  "id": "NG-03",
+  "name": "色块盖住换新字",
+  "scene": "negate",
+  "description": "黑色块盖住“代码”，再擦开时变成“你就说”。直接把旧答案换成新答案。",
+  "fits": "“不用懂代码”“剪辑交给它”这种推翻旧观念的句子",
+  "prompt": "用【色块盖住换新字】",
+  "duration": 1.97,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 X3",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

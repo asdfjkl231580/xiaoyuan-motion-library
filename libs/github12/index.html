@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>GitHub 顶流开源动效 Skills · 12 大全新实战流派展厅（0% 重复旧作）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #080A10; color: #F1F5F9;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    padding: 28px 34px 120px;
+  }
+  .wrap { max-width: 1520px; margin: 0 auto; }
+  .hero { border-bottom: 1px solid rgba(255,255,255,0.09); padding-bottom: 22px; margin-bottom: 28px; }
+  .hero h1 { font-size: 32px; font-weight: 900; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .badge { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #34D399; border: 1px solid rgba(16,185,129,0.38); font-weight: 800; }
+  .hero p { margin-top: 10px; color: #94A3B8; font-size: 15px; line-height: 1.65; max-width: 1080px; }
+
+  .sec { margin-bottom: 36px; background: #0E131E; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 22px; }
+  .sec-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .sec-title { font-size: 21px; font-weight: 900; color: #F8FAFC; }
+  .repo-pill { font-family: Menlo, monospace; font-size: 13px; padding: 5px 12px; border-radius: 8px; background: rgba(59,130,246,0.15); color: #93C5FD; border: 1px solid rgba(59,130,246,0.3); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 18px; }
+  .card { background: #131A29; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .chead { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .cid { font-family: Menlo, monospace; font-size: 12px; font-weight: 900; padding: 3px 8px; border-radius: 6px; background: #F59E0B; color: #09090B; }
+  .cname { font-size: 15px; font-weight: 800; color: #FFF; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sbtn { border: 1px solid rgba(255,255,255,0.15); background: #1C263B; color: #E2E8F0; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .sbtn:hover { background: #2B3B5C; }
+
+  .stage-box { width: 100%; aspect-ratio: 16/9; background: #000; overflow: hidden; }
+  .stage-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .cbody { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .src-line { font-family: Menlo, monospace; font-size: 12px; color: #38BDF8; }
+  .desc { font-size: 13px; color: #94A3B8; line-height: 1.5; }
+  .votes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .vbtn { border: 1px solid rgba(255,255,255,0.12); background: #1A2336; color: #CBD5E1; padding: 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .vbtn.on-yes { background: #10B981; color: #052E16; border-color: #34D399; }
+  .vbtn.on-mid { background: #F59E0B; color: #09090B; border-color: #FBBF24; }
+  .vbtn.on-no  { background: #EF4444; color: #FFF; border-color: #F87171; }
+
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: rgba(10,14,22,0.95); backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.12); padding: 14px 34px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .copy-btn { padding: 12px 24px; border-radius: 12px; border: 0; background: #F59E0B; color: #09090B; font-size: 15px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+  .copy-btn:hover { background: #FBBF24; }
+  .summary { flex: 1; font-size: 13px; color: #94A3B8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: Menlo, monospace; }
+
+  #modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 999; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; }
+  #modal.open { display: flex; }
+  #modalBox { width: min(92vw, 1380px); aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2); }
+  #modalBox iframe { width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>GitHub 顶流开源动效 Skills · 12 大全新流派实战展厅 <span class="badge">100% 全新创作 · 0% 重复前面 24 招</span></h1>
+    <p>这 12 招全部直接拆解自刚刚从 GitHub 拉回来的 4 个高星开源动效 Skill 仓库（<b>claude-animation-skills ★1.8k</b>、<b>HeyGen HyperFrames ★95k</b>、<b>iart-ai/motion-skills ★2.5k</b>、<b>GSAP 官方 ★19k</b>），并全部用你的真实业务话题做成了可交互实时动画。你挑中哪些，我们立刻合并进你的统一动效母库！</p>
+  </div>
+  <div id="sections"></div>
+</div>
+
+<div class="dock">
+  <button class="copy-btn" id="copyAll">📋 复制我的 GitHub 新招式选择</button>
+  <span id="stat" style="font-size:14px;font-weight:800;color:#E2E8F0;flex-shrink:0;">已选入母库 0 / 12</span>
+  <div class="summary" id="summary">点击每张卡片下方的「收入母库 / 备选 / 不要」即可自动汇总...</div>
+</div>
+
+<div id="modal">
+  <div style="display:flex;align-items:center;gap:14px;">
+    <span id="mTitle" style="font-size:18px;font-weight:900;"></span>
+    <button class="sbtn" id="mReplay">↻ 重播</button>
+    <button class="sbtn" id="mClose">✕ 关闭</button>
+  </div>
+  <div id="modalBox"><iframe id="mFrame"></iframe></div>
+</div>
+
+<script>
+const GROUPS = [
+  {
+    title: '第一组 · 海外 Reels 百万播放 6 大爆款视觉流派',
+    repo: 'github.com/artemnovitckii/claude-animation-skills (★1,869)',
+    items: [
+      { id: 'GH01', skill: '/dan-koe', name: 'Dan Koe 极简黑白复利分形树', desc: '纯黑底 + 1.5px 极细白线：1 个白点长出 8 层二进制分形树 + 末梢光点呼吸，海外认知哲学号顶流画风。' },
+      { id: 'GH02', skill: '/breakdown', name: '3D 立体分层爆炸结构拆解', desc: '如拆 iPhone 般把爆款切片在 3D 空间分层拉升拆解成 5 层，并自动拉出工程引线标注每一层。' },
+      { id: 'GH03', skill: '/kurzgesagt', name: 'Kurzgesagt 科普星球体量比例尺', desc: '深紫星海 + 四角闪烁星光 + 明暗二分面光晕星球依次落下对比流量体量，弹出亮色胶囊结论。' },
+      { id: 'GH04', skill: '/map-route', name: '3D 等高线地形航线追踪地图', desc: '矢量等高线地形地图 + 虚拟相机跟随金色航线一路飞跃三个里程碑坐标，讲成长/商业路线绝杀。' },
+      { id: 'GH05', skill: '/minimalistic-graphics', name: '极简几何点阵磁力瞬间对齐', desc: '96 个乱窜内耗的灰点在磁场瞬间对齐成一支笔直箭头，纯白极简风演绎“方向大于努力”。' },
+      { id: 'GH06', skill: '/zach-3d-films', name: '3D 金属核心 + 红色等高冲击波', desc: '金属质感球体表面扩散出高频红色同心冲击波纹，搭配巨字砸屏，把痛点一击穿透。' }
+    ]
+  },
+  {
+    title: '第二组 · 178 条顶级科技发布会提炼的 4 套金奖大片蓝图',
+    repo: 'github.com/heygen-com/hyperframes (★95,113)',
+    items: [
+      { id: 'GH07', skill: 'prompt-type-submit-generate', name: 'AI 命令框实时输入 → 流式生成卡片', desc: '苹果风悬浮输入框逐字打字提交，自动上滑并流式展开 3 张执行结果卡，AI 主题最强代入感。' },
+      { id: 'GH08', skill: 'agent-progress-theater', name: 'AI 特工后台任务逐项打勾剧场', desc: '真实终端任务面板自动跑完 4 步流水线、逐项变绿打勾 ✓ 并弹出 38 秒交付战果条。' },
+      { id: 'GH09', skill: 'spatial-pan-stations', name: '超大无限白板一镜到底镜头穿梭', desc: '4200px 宽无限画布，虚拟摄影机零硬切丝滑推拉穿梭 3 个站点，把整套商业闭环一镜讲透。' },
+      { id: 'GH10', skill: 'panel-edit-live-sync', name: '左侧参数滑块实时驱动右侧数据飙升', desc: '双栏联动控制台：拖动滑块把废话砍到 0 秒、节奏拉到 3×，右侧完播率曲线同步暴涨。' }
+    ]
+  },
+  {
+    title: '第三组 · 零发光高定动态排版 & GSAP 物理形态变形',
+    repo: 'iart-ai/motion-skills (★2,573) & greensock/gsap-skills (★19,478)',
+    items: [
+      { id: 'GH11', skill: 'kinetic-typography', name: '高定遮罩上推 + 弧形路径字 + 瞬间反色', desc: '0% 荧光发光！SVG 弧形流动字 + 底线精准裁切抬升 + 瞬间黑白反色切换，对标 Nike/Apple 广告。' },
+      { id: 'GH12', skill: 'gsap-morph + elastic-deck', name: 'SVG 混沌尖刺变形精准靶心 + 弹性色卡', desc: '左侧混乱锯齿多边形实时平滑变形为绿色精准瞄准环，右侧 4 张高对比色卡真实弹簧弹性展开。' }
+    ]
+  }
+];
+
+const votes = {};
+const container = document.getElementById('sections');
+
+function updateSummary() {
+  const all = GROUPS.flatMap(g => g.items);
+  const yes = all.filter(x => votes[x.id] === 'yes');
+  const mid = all.filter(x => votes[x.id] === 'mid');
+  document.getElementById('stat').textContent = `已选入母库 ${yes.length} / ${all.length}`;
+  const lines = [
+    'GitHub 顶流技能 12 招新流派选择：',
+    '【收入母库】：' + (yes.length ? yes.map(x => `${x.id}(${x.name})`).join('、') : '无'),
+    '【备选】：' + (mid.length ? mid.map(x => `${x.id}(${x.name})`).join('、') : '无')
+  ];
+  const txt = lines.join('\n');
+  document.getElementById('summary').textContent = txt.replace(/\n/g, ' | ');
+  document.getElementById('copyAll').dataset.text = txt;
+}
+
+GROUPS.forEach(g => {
+  const sec = document.createElement('div');
+  sec.className = 'sec';
+  sec.innerHTML = `<div class="sec-hd"><div class="sec-title">${g.title}</div><div class="repo-pill">${g.repo}</div></div><div class="grid"></div>`;
+  const grid = sec.querySelector('.grid');
+  g.items.forEach(it => {
+    const c = document.createElement('div');
+    c.className = 'card';
+    c.innerHTML = `
+      <div class="chead">
+        <span class="cid">${it.id}</span>
+        <span class="cname">${it.name}</span>
+        <button class="sbtn" data-a="rep">↻</button>
+        <button class="sbtn" data-a="full">⤢</button>
+      </div>
+      <div class="stage-box"><iframe loading="lazy" src="stage.html?id=${it.id}"></iframe></div>
+      <div class="cbody">
+        <div class="src-line">来源 Skill：${it.skill}</div>
+        <div class="desc">${it.desc}</div>
+        <div class="votes">
+          <button class="vbtn" data-v="yes">收入母库</button>
+          <button class="vbtn" data-v="mid">备选</button>
+          <button class="vbtn" data-v="no">不要</button>
+        </div>
+      </div>`;
+    const ifr = c.querySelector('iframe');
+    c.querySelector('[data-a="rep"]').onclick = () => { try { ifr.contentWindow.replay(); } catch { ifr.src = `stage.html?id=${it.id}`; } };
+    c.querySelector('[data-a="full"]').onclick = () => {
+      document.getElementById('mTitle').textContent = `${it.id} · ${it.name}（${it.skill}）`;
+      document.getElementById('mFrame').src = `stage.html?id=${it.id}`;
+      document.getElementById('modal').classList.add('open');
+    };
+    c.querySelectorAll('.vbtn').forEach(b => b.onclick = () => {
+      const v = b.dataset.v;
+      votes[it.id] = votes[it.id] === v ? null : v;
+      c.querySelectorAll('.vbtn').forEach(x => x.className = 'vbtn');
+      if (votes[it.id]) b.classList.add('on-' + votes[it.id]);
+      updateSummary();
+    });
+    grid.appendChild(c);
+  });
+  container.appendChild(sec);
+});
+
+document.getElementById('mClose').onclick = () => { document.getElementById('modal').classList.remove('open'); document.getElementById('mFrame').src = 'about:blank'; };
+document.getElementById('mReplay').onclick = () => { try { document.getElementById('mFrame').contentWindow.replay(); } catch {} };
+document.getElementById('copyAll').onclick = (e) => {
+  navigator.clipboard?.writeText(e.target.dataset.text || '');
+  e.target.textContent = '✓ 已复制！直接粘贴发给我';
+  setTimeout(() => e.target.textContent = '📋 复制我的 GitHub 新招式选择', 1800);
+};
+updateSummary();
+</script>
+</body>
+</html>

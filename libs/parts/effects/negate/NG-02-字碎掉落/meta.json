@@ -1,0 +1,28 @@
+{
+  "id": "NG-02",
+  "name": "字碎掉落",
+  "scene": "negate",
+  "description": "“代码”两个字一个个掉下去、转着淡出，原地留下空位。最有戏剧感。",
+  "fits": "“不用懂代码”“剪辑交给它”这种推翻旧观念的句子",
+  "prompt": "用【字碎掉落】",
+  "duration": 2.23,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 X2",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

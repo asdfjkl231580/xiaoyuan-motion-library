@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh" data-composition-variables='[{"id":"sBg","type":"color","label":"皮肤·sBg","default":"#F6F7FB"},{"id":"sHalo1","type":"color","label":"皮肤·sHalo1","default":"#4C6FFF29"},{"id":"sHalo2","type":"color","label":"皮肤·sHalo2","default":"#FF5A3621"},{"id":"sGrid","type":"color","label":"皮肤·sGrid","default":"#00000000"},{"id":"sFg","type":"color","label":"皮肤·sFg","default":"#161A24"},{"id":"sMuted","type":"color","label":"皮肤·sMuted","default":"#687087"},{"id":"sAccent","type":"color","label":"皮肤·sAccent","default":"#FF5A36"},{"id":"sAccent2","type":"color","label":"皮肤·sAccent2","default":"#4C6FFF"},{"id":"sPanel","type":"color","label":"皮肤·sPanel","default":"#FFFFFF"},{"id":"sGlow","type":"color","label":"皮肤·sGlow","default":"#00000000"},{"id":"sOnAccent","type":"color","label":"皮肤·sOnAccent","default":"#FFFFFF"},{"id":"sMark","type":"color","label":"皮肤·sMark","default":"#FFC629"}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>LS-02 一条进度条走完</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head>
+<body>
+<style>
+/* 颜色只来自皮肤变量；下面是没有外部皮肤时的默认值 */
+:root { --sBg:#F6F7FB; --sHalo1:#4C6FFF29; --sHalo2:#FF5A3621; --sGrid:#00000000; --sFg:#161A24; --sMuted:#687087; --sAccent:#FF5A36; --sAccent2:#4C6FFF; --sPanel:#FFFFFF; --sGlow:#00000000; --sOnAccent:#FFFFFF; --sMark:#FFC629; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Black.otf"); font-weight: 900; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Bold.otf"); font-weight: 500; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; background: var(--sBg); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--sBg); }
+/* 舞台按 540×960 设计稿做，整体缩放铺到画面 */
+#LS-02-fit { position: absolute; left: 0; top: 0; width: 540px; height: 960px; transform-origin: 0 0; }
+/* ===== 小样片内部（固定浅色，代表视频画面）===== */
+.st { position: absolute; left: 0; top: 0; width: 540px; height: 960px; transform-origin: 0 0; overflow: hidden; font-family: "NSC", sans-serif; color: var(--sFg);
+      background: radial-gradient(circle at 85% 12%, color-mix(in srgb, var(--sAccent2) 16%, transparent), transparent 42%), radial-gradient(circle at 10% 88%, color-mix(in srgb, var(--sAccent) 13%, transparent), transparent 40%), var(--sBg); }
+.st * { box-sizing: border-box; }
+.st .a { position: absolute; white-space: nowrap; }
+.st .k9 { font-weight: 900; letter-spacing: -1px; line-height: 1.05; }
+.st .card { position: absolute; background: var(--sPanel); border-radius: 20px; box-shadow: 0 16px 34px rgba(0,0,0,0.13); }
+.st .blk { position: absolute; background: var(--sAccent); transform-origin: 0 50%; }
+.st .grad { background: linear-gradient(90deg, var(--sAccent2), var(--sAccent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.st .hd { position: absolute; left: 398px; top: 564px; width: 122px; height: 122px; border-radius: 50%; overflow: hidden; border: 5px solid var(--sPanel); box-shadow: 0 0 0 4px var(--sAccent), 0 10px 22px rgba(0,0,0,.18); z-index: 20; background: var(--sAccent); }
+.st .hd img, .st .rn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.st .rn { position: absolute; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; border: 4px solid var(--sPanel); box-shadow: 0 0 0 3px var(--sAccent); z-index: 5; }
+.st .cur { position: absolute; width: 34px; height: 42px; z-index: 30; }
+.st .rip { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 4px solid var(--sAccent2); opacity: 0; z-index: 29; }
+.st .btn { position: absolute; height: 52px; padding: 0 24px; border-radius: 26px; font-size: 24px; font-weight: 900; line-height: 52px; white-space: nowrap; }
+.st .chip { position: absolute; padding: 6px 18px; border-radius: 999px; font-size: 22px; font-weight: 900; white-space: nowrap; }
+.st .flap { display: inline-block; background: var(--sFg); color: var(--sOnAccent); border-radius: 6px; text-align: center; font-weight: 900; margin-right: 4px; }
+.st .cap { position: absolute; left: 0; right: 0; width: fit-content; margin: 0 auto; top: 718px; font-size: 27px; font-weight: 900; white-space: nowrap; }
+.st .cap em { font-style: normal; color: var(--sAccent); }
+</style>
+
+<div id="root" data-composition-id="LS-02" data-start="0" data-width="1080" data-height="1920" data-duration="3.4">
+  <div id="LS-02-fit"><div class="st" id="LS-02-st"><div class="a k9" id="nm" style="left:30px;top:150px;font-size:64px">拆分镜</div><div class="a k9" id="pc" style="left:380px;top:160px;font-size:52px;color:var(--sAccent)">0%</div><div class="a" style="left:30px;top:250px;width:480px;height:28px;border-radius:14px;background:color-mix(in srgb, var(--sMuted) 30%, transparent);overflow:hidden"><i id="pb" style="position:absolute;left:0;top:0;bottom:0;width:0;border-radius:14px;background:linear-gradient(90deg,var(--sAccent2),var(--sAccent))"></i></div></div></div>
+</div>
+
+<script>
+(function () {
+  const ID = "LS-02";
+  const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+  // 取皮肤颜色的具体值（动画要在两个颜色之间过渡时用）
+  function C(name, a) {
+    let v = String(vars[name] || getComputedStyle(document.documentElement).getPropertyValue("--" + name)).trim().replace("#", "");
+    if (v.length === 3) v = [...v].map((c) => c + c).join("");
+    const n = (i) => parseInt(v.slice(i, i + 2), 16), al = (v.length === 8 ? n(6) / 255 : 1) * (a == null ? 1 : a);
+    return "rgba(" + n(0) + "," + n(2) + "," + n(4) + "," + +al.toFixed(3) + ")";
+  }
+  const FACE = "assets/placeholder/avatar.svg", BRAND = "assets/placeholder/avatar.svg", GH = "assets/placeholder/page.svg";
+const HEAD = `<div class="hd"><img src="${FACE}" alt=""></div>`;
+const RUN = (id, x, y) => `<div class="rn" id="${id}" style="left:${x}px;top:${y}px"><img src="${BRAND}" alt=""></div>`;
+const CUR = (id) => `<svg class="cur" id="${id}" viewBox="0 0 70 84"><path d="M6 4 L6 66 L22 52 L34 78 L46 72 L34 48 L56 46 Z" fill="${C("sFg")}" stroke="${C("sPanel")}" stroke-width="6" stroke-linejoin="round"/></svg>`;
+const T01 = `<div class="a k9" style="left:28px;top:70px;font-size:120px">01</div><div class="a k9" style="left:200px;top:86px;font-size:62px">装上技能</div><div class="a" style="left:202px;top:160px;font-size:22px;font-weight:700;color:${C("sMuted")}">AI 工具 · 技能库</div>`;
+
+// 工具
+function draw(tl, el, t, d) { const L = el.getTotalLength(); el.style.strokeDasharray = L + " " + L; tl.fromTo(el, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d || 0.5, ease: "power1.inOut" }, t); }
+function typeOn(tl, el, text, t, cps) { el.textContent = ""; [...text].forEach((c, i) => { const s = document.createElement("span"); s.textContent = c; s.style.opacity = 0; el.appendChild(s); tl.set(s, { opacity: 1 }, t + i / (cps || 14)); }); }
+function shake(tl, st, t) { tl.fromTo(st, { x: 0, y: 0 }, { keyframes: [{ x: -6, y: 4, duration: 0.04 }, { x: 5, y: -3, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }], immediateRender: false }, t); }
+function count(tl, el, a, b, t, d, suf) { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v) + (suf || ""); } }, t); }
+function click(tl, cur, rip, x, y, t, from) { tl.fromTo(cur, from || { x: 560, y: 900 }, { x: x - 6, y: y - 4, duration: 0.5, ease: "power2.inOut" }, t); tl.fromTo(rip, { left: x, top: y, scale: 0.3, opacity: 1 }, { scale: 2.4, opacity: 0, duration: 0.4, immediateRender: false }, t + 0.55); tl.to(cur, { scale: 0.85, duration: 0.07, yoyo: true, repeat: 1 }, t + 0.5); }
+function capAnim(tl, $) { tl.fromTo($("#cp"), { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 0.3); tl.to({}, { duration: 1.2 }); }
+function headAnim(tl, $) { tl.fromTo($("#h"), { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 0.1); tl.to($("#h"), { y: -6, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.6); }
+
+  const fit = document.getElementById(ID + "-fit"), st = document.getElementById(ID + "-st"), $ = (s) => st.querySelector(s);
+  const k = Math.min(window.innerWidth / 540, window.innerHeight / 960);
+  fit.style.transform = "translate(" + (window.innerWidth - 540 * k) / 2 + "px," + (window.innerHeight - 960 * k) / 2 + "px) scale(" + k + ")";
+  // SVG 属性里不能直接用变量，挪到 style 上
+  st.querySelectorAll("[fill],[stroke],[stop-color]").forEach((el) => ["fill", "stroke", "stop-color"].forEach((p) => { const v = el.getAttribute(p); if (v && /var\(|color-mix\(/.test(v)) { el.style.setProperty(p, v); el.removeAttribute(p); } }));
+
+  const tl = gsap.timeline({ paused: true });
+  ((tl, $) => { const o = { v: 0 }, n = ["拆分镜", "写画面", "做动画", "渲染"]; tl.fromTo(o, { v: 0 }, { v: 100, duration: 2.4, ease: "none", onUpdate: () => { $("#pc").textContent = Math.round(o.v) + "%"; $("#pb").style.width = o.v + "%"; $("#nm").textContent = n[Math.min(3, Math.floor(o.v / 25))]; } }, 0.2); })(tl, $, st);
+  tl.to({}, { duration: 0.8 });
+  window.__timelines = window.__timelines || {};
+  window.__timelines[ID] = tl;
+  window.__effectDuration = tl.duration();
+})();
+</script>
+</body>
+</html>

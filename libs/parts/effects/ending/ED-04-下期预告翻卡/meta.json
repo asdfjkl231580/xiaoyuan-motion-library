@@ -1,0 +1,25 @@
+{
+  "id": "ED-04",
+  "name": "下期预告翻卡",
+  "scene": "ending",
+  "description": "一张发光卡片翻过来，背面写着下一期的题目，卡面有一道反光扫过。适合系列片。",
+  "fits": "内容讲完、接固定结尾之前",
+  "prompt": "用【下期预告翻卡】",
+  "duration": 3.0,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 E3",
+  "tier": "free",
+  "license": "MIT"
+}

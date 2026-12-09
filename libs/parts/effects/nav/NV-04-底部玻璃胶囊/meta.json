@@ -1,0 +1,45 @@
+{
+  "id": "NV-04",
+  "name": "底部玻璃胶囊",
+  "scene": "nav",
+  "description": "底部一排玻璃小胶囊，讲到哪一章，那一个就撑开变长、亮起光、写出章节名；其他只剩小点。",
+  "fits": "整支片子常驻的章节导航，叠在正文画面上面用。",
+  "prompt": "用【底部玻璃胶囊】做常驻导航，章节是「{chapters}」，各章开始的秒数是「{times}」",
+  "duration": 4.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "常驻",
+    "进度",
+    "胶囊"
+  ],
+  "params": [
+    {
+      "id": "chapters",
+      "type": "string",
+      "label": "章节名，用 | 隔开",
+      "default": "注册登录|搜索项目|看懂界面|判断项目|找热门|让 AI 安装"
+    },
+    {
+      "id": "times",
+      "type": "string",
+      "label": "每章开始的秒数，用 | 隔开；不填就每 0.6 秒换一个做演示",
+      "default": ""
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "教学选片 N4",
+  "tier": "free",
+  "license": "MIT",
+  "overlay": true
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'AliHealth'; src: url('assets/AliHealth-Bold.ttf') format('truetype'); font-weight: 900; }
+  @font-face { font-family: 'HouDiHei';  src: url('assets/HouDiHei.ttf') format('truetype'); }
+  @font-face { font-family: 'HandWrite'; src: url('assets/HandWrite.otf') format('opentype'); }
+  @font-face { font-family: 'JianHao';   src: url('assets/JianHao.ttf') format('truetype'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #04060C;
+    font-family: 'AliHealth', 'PingFang SC', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #frame {
+    position: absolute; left: 0; top: 0;
+    transform-origin: 0 0; overflow: hidden;
+  }
+  #vp {
+    position: absolute; left: 0; top: 0;
+    width: 1920px; height: 1080px;
+    transform-origin: 0 0; overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #0F172A 0%, #060912 68%, #03050A 100%);
+    color: #FFFFFF;
+  }
+  #glow1, #glow2 { position: absolute; border-radius: 50%; pointer-events: none; }
+  #glow1 { width: 1400px; height: 1400px; left: 820px; top: -680px; background: radial-gradient(circle, rgba(61,139,255,0.32), transparent 62%); }
+  #glow2 { width: 1300px; height: 1300px; left: -460px; top: 280px; background: radial-gradient(circle, rgba(255,107,74,0.26), transparent 62%); }
+  #grid {
+    position: absolute; inset: -40px; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,0.042) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.042) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  #bgCanvas { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+  #stage { position: absolute; inset: 0; z-index: 10; }
+  #fxCanvas { position: absolute; inset: 0; pointer-events: none; z-index: 88; }
+  .ab { position: absolute; }
+
+  /* 9:16 竖屏口播适配层（上标题区 + 中央 16:9 高冲击主视窗 + 下字幕/安全避让区） */
+  #vTopBanner, #vBotCaption, #safeZoneOverlay { display: none; position: absolute; pointer-events: none; }
+  body.ratio-9x16 #vTopBanner {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    left: 45px; right: 125px; top: 135px; height: 320px; text-align: center; z-index: 30;
+  }
+  body.ratio-9x16 #vBotCaption {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    left: 45px; right: 125px; top: 1125px; height: 340px; text-align: center; z-index: 30;
+  }
+  body.ratio-9x16.show-safezone #safeZoneOverlay {
+    display: block; inset: 0; z-index: 99;
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="wobble1"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+    <filter id="wobble2"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+    <filter id="paperGrain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+</svg>
+
+<div id="frame">
+  <div id="vTopBanner"></div>
+  <div id="vp">
+    <div id="glow1"></div>
+    <div id="glow2"></div>
+    <div id="grid"></div>
+    <canvas id="bgCanvas" width="1920" height="1080"></canvas>
+    <div id="stage"></div>
+    <canvas id="fxCanvas" width="1920" height="1080"></canvas>
+  </div>
+  <div id="vBotCaption"></div>
+  <!-- 9:16 平台通用安全区辅助线（依据 short-form-video: 顶120 / 底320 / 右120 / 中心900×1400） -->
+  <div id="safeZoneOverlay">
+    <div style="position:absolute;left:0;right:0;top:0;height:120px;background:rgba(239,68,68,0.16);border-bottom:2px dashed #EF4444;display:flex;align-items:center;justify-content:center;color:#FCA5A5;font-size:24px;font-family:Menlo,monospace;">TOP UI AVOID · 120px</div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:320px;background:rgba(239,68,68,0.16);border-top:2px dashed #EF4444;display:flex;align-items:center;justify-content:center;color:#FCA5A5;font-size:24px;font-family:Menlo,monospace;">BOTTOM CAPTION / CTA AVOID · 320px</div>
+    <div style="position:absolute;top:120px;bottom:320px;right:0;width:120px;background:rgba(239,68,68,0.14);border-left:2px dashed #EF4444;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;color:#FCA5A5;font-size:22px;font-family:Menlo,monospace;">ACTION RAIL 120px</div>
+    <div style="position:absolute;left:45px;top:120px;width:915px;height:1480px;border:2px dashed rgba(74,222,128,0.65);"></div>
+  </div>
+</div>
+
+<script src="gsap.min.js"></script>
+<script src="engine.js"></script>
+<script src="fx_dark_21.js"></script>
+<script src="fx_breakthrough_3.js"></script>
+<script src="fx_github_8.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const ID = q.get('id') || 'A01';
+  const RATIO = q.get('ratio') === '9x16' ? '9x16' : '16x9';
+  const SHOW_SAFE = q.get('safezone') === '1';
+
+  const SKIN_META = {
+    W3_1: { light: true,  frameBg: '#F4F4F0', badgeBg: '#000', badgeFg: '#D9FF00', titleCol: '#000', subCol: '#18181B', border: '6px solid #000', shadow: '0 22px 0 #000', tag: 'SWISS BRUTALIST // 9:16' },
+    W4_2: { light: false, frameBg: '#005F5F', badgeBg: '#CCFF00', badgeFg: '#09090B', titleCol: '#FFFFFF', subCol: '#CCFF00', border: '5px solid #CCFF00', shadow: '0 18px 0 #FF00AA', tag: 'Y2K GLITCH OVERRIDE // 9:16' },
+    W5_1: { light: true,  frameBg: '#F5F5F7', badgeBg: '#1D1D1F', badgeFg: '#FFFFFF', titleCol: '#1D1D1F', subCol: '#6E6E73', border: '1px solid rgba(0,0,0,0.08)', shadow: '0 30px 80px rgba(0,0,0,0.10)', tag: 'APPLE KEYNOTE // 9:16' },
+    GH01: { light: false, frameBg: '#000000', badgeBg: '#18181B', badgeFg: '#FFFFFF', titleCol: '#FFFFFF', subCol: '#A1A1AA', border: '1px solid rgba(255,255,255,0.22)', shadow: '0 20px 60px rgba(255,255,255,0.06)', tag: 'DAN KOE MINIMAL // 9:16' },
+    GH02: { light: false, frameBg: '#090B10', badgeBg: 'rgba(240,138,93,0.2)', badgeFg: '#F08A5D', titleCol: '#FFFFFF', subCol: '#94A3B8', border: '1px solid rgba(255,255,255,0.16)', shadow: '0 26px 80px rgba(0,0,0,0.7)', tag: '3D EXPLODED VIEW // 9:16' },
+    GH04: { light: false, frameBg: '#0E1722', badgeBg: 'rgba(251,191,36,0.18)', badgeFg: '#FBBF24', titleCol: '#FFFFFF', subCol: '#CBD5E1', border: '2px solid rgba(251,191,36,0.35)', shadow: '0 26px 80px rgba(0,0,0,0.7)', tag: '3D MAP ROUTE // 9:16' },
+    GH05: { light: true,  frameBg: '#FAFAFA', badgeBg: '#111827', badgeFg: '#FFFFFF', titleCol: '#111827', subCol: '#4B5563', border: '2px solid #E5E7EB', shadow: '0 24px 60px rgba(0,0,0,0.08)', tag: 'MINIMAL ALIGNMENT // 9:16' },
+    GH07: { light: true,  frameBg: '#E2E8F0', badgeBg: '#2563EB', badgeFg: '#FFFFFF', titleCol: '#0F172A', subCol: '#334155', border: '2px solid rgba(15,23,42,0.08)', shadow: '0 26px 70px rgba(15,23,42,0.12)', tag: 'AI PROMPT STREAM // 9:16' },
+    GH09: { light: true,  frameBg: '#F8FAFC', badgeBg: '#0F172A', badgeFg: '#FEF08A', titleCol: '#0F172A', subCol: '#334155', border: '4px solid #0F172A', shadow: '0 18px 0 #0F172A', tag: 'SPATIAL ONE-TAKE // 9:16' },
+    GH10: { light: false, frameBg: '#0F1117', badgeBg: 'rgba(56,189,248,0.18)', badgeFg: '#38BDF8', titleCol: '#FFFFFF', subCol: '#94A3B8', border: '2px solid rgba(255,255,255,0.12)', shadow: '0 26px 80px rgba(0,0,0,0.7)', tag: 'LIVE SYNC CONSOLE // 9:16' },
+    GH11: { light: false, frameBg: '#09090B', badgeBg: '#D9FF00', badgeFg: '#09090B', titleCol: '#FFFFFF', subCol: '#D4D4D8', border: '2px solid rgba(255,255,255,0.2)', shadow: '0 26px 80px rgba(0,0,0,0.7)', tag: 'KINETIC EDITORIAL // 9:16' }
+  };
+
+  const isCustomWorld = ID.startsWith('W') || ID.startsWith('GH');
+  if (isCustomWorld) {
+    document.getElementById('glow1').style.display = 'none';
+    document.getElementById('glow2').style.display = 'none';
+    document.getElementById('grid').style.display = 'none';
+  }
+
+  const FRAME = document.getElementById('frame');
+  const FW = RATIO === '9x16' ? 1080 : 1920;
+  const FH = RATIO === '9x16' ? 1920 : 1080;
+  FRAME.style.width = FW + 'px';
+  FRAME.style.height = FH + 'px';
+
+  if (RATIO === '9x16') {
+    document.body.classList.add('ratio-9x16');
+    if (SHOW_SAFE) document.body.classList.add('show-safezone');
+    const sm = SKIN_META[ID] || {
+      light: false,
+      frameBg: 'radial-gradient(circle at 50% 35%, #111D38 0%, #060912 65%, #03050A 100%)',
+      badgeBg: 'rgba(61,139,255,0.2)', badgeFg: '#60A5FA', titleCol: '#FFFFFF', subCol: '#94A3B8',
+      border: '2px solid rgba(255,255,255,0.16)', shadow: '0 28px 90px rgba(0,0,0,0.75)', tag: '小源高密短刀 · 9:16 安全区舞台'
+    };
+    FRAME.style.background = sm.frameBg;
+    document.body.style.background = isCustomWorld ? sm.frameBg : '#04060C';
+
+    // 1920×1080 核心舞台等比缩入 900×506，100% 严守 9:16 平台安全区（避开顶120 / 底320 / 右120 互动栏）
+    const innerScale = 900 / 1920;
+    VP.style.transform = `scale(${innerScale})`;
+    VP.style.left = '52px';
+    VP.style.top = '520px';
+    VP.style.borderRadius = ID === 'W3_1' || ID === 'W4_2' ? '0px' : '24px';
+    VP.style.border = sm.border;
+    VP.style.boxShadow = sm.shadow;
+
+    const customHook = q.get('hook') || '前 2 秒抓不住，后面全白讲';
+    const customSub  = q.get('sub')  || '9:16 竖屏口播字幕与金句安全槽（避开底部 320px 平台栏）';
+    document.getElementById('vTopBanner').innerHTML = `
+      <div style="padding:10px 26px;border-radius:${ID==='W3_1'?'0':'999px'};background:${sm.badgeBg};color:${sm.badgeFg};font-size:24px;font-weight:900;letter-spacing:2px;margin-bottom:22px;">${sm.tag} · ${ID}</div>
+      <div style="font-size:60px;font-weight:900;color:${sm.titleCol};line-height:1.18;letter-spacing:1px;">${customHook}</div>
+    `;
+    document.getElementById('vBotCaption').innerHTML = `
+      <div style="font-size:38px;font-weight:800;color:${sm.subCol};line-height:1.45;padding:24px 32px;border-radius:20px;background:${sm.light?'rgba(0,0,0,0.06)':'rgba(255,255,255,0.06)'};border:1px solid ${sm.light?'rgba(0,0,0,0.12)':'rgba(255,255,255,0.12)'};">${customSub}</div>
+    `;
+  }
+
+  const fit = () => {
+    const s = Math.min(innerWidth / FW, innerHeight / FH);
+    FRAME.style.transform = `scale(${s})`;
+    FRAME.style.left = ((innerWidth - FW * s) / 2) + 'px';
+    FRAME.style.top = ((innerHeight - FH * s) / 2) + 'px';
+  };
+  fit();
+  addEventListener('resize', fit);
+
+  try {
+    if (!ALL_DEMOS[ID]) throw new Error('未知招式 ID: ' + ID);
+    ALL_DEMOS[ID]();
+    window.__timelines[ID] = tl;
+  } catch (e) {
+    put(`<pre style="color:#FF6B6B;padding:40px;font-size:32px">${ID}: ${e.message}</pre>`, 'inset:0;background:#111;z-index:999;');
+    console.error(e);
+  }
+
+  const END = Math.max(tl.duration(), 4.6) + 0.9;
+  tl.to({}, { duration: 0.01 }, END);
+  tl.eventCallback('onComplete', () => setTimeout(() => tl.restart(), 700));
+
+  const qt = q.get('t');
+  document.fonts.ready.then(() => {
+    window.__ready = true;
+    if (qt !== null) { tl.seek(+qt, false); tl.pause(); renderAllCanvas(); }
+    else tl.play(0);
+  });
+</script>
+</body>
+</html>

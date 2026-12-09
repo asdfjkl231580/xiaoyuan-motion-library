@@ -1,0 +1,25 @@
+{
+  "id": "UI-05",
+  "name": "分层爆开",
+  "scene": "ui-demo",
+  "description": "截图拆成三层（顶栏、左边文件、右边资讯栏）往前后拉开成立体，再把右边那层推到最前面放大、发光。适合讲“这一区是什么”。",
+  "fits": "教学最核心",
+  "prompt": "用【分层爆开】",
+  "duration": 2.4,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "screenshot",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 U3",
+  "tier": "free",
+  "license": "MIT"
+}

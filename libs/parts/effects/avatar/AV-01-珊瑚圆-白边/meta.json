@@ -1,0 +1,28 @@
+{
+  "id": "AV-01",
+  "name": "珊瑚圆 + 白边",
+  "scene": "avatar",
+  "description": "圆形头像、白色内边、珊瑚色外圈。第二版用的就是这个。",
+  "fits": "数字人头像全程固定在右下角",
+  "prompt": "用【珊瑚圆 + 白边】",
+  "duration": 3.8,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 A1",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

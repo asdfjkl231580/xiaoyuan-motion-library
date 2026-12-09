@@ -1,0 +1,32 @@
+{
+  "library_name": "小源超级动效库（深色电影/超级科幻包）",
+  "approved_at": "2026-12-03",
+  "approved_count": 21,
+  "total_candidates": 30,
+  "scenes": {
+    "A_爆点开场": {
+      "approved": ["A01", "A02", "A03"],
+      "rejected": ["A04", "A05"]
+    },
+    "B_观点反转与痛点重击": {
+      "approved": ["B01", "B03", "B04"],
+      "rejected": ["B02", "B05"]
+    },
+    "C_数据核爆与商业实证": {
+      "approved": ["C01", "C02", "C03", "C04", "C05"],
+      "rejected": []
+    },
+    "D_逻辑拆解与结构推进": {
+      "approved": ["D02", "D03", "D05"],
+      "rejected": ["D01", "D04"]
+    },
+    "E_真人实拍与界面联动": {
+      "approved": ["E01", "E02", "E03", "E04", "E05"],
+      "rejected": []
+    },
+    "F_品牌卡与电影级收尾转化": {
+      "approved": ["F01", "F04"],
+      "rejected": ["F02", "F03", "F05"]
+    }
+  }
+}

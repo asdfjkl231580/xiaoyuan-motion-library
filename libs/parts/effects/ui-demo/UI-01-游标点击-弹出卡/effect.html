@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh" data-composition-variables='[{"id": "image", "type": "string", "label": "截图路径", "default": "assets/placeholder/page.svg"}, {"id": "ratio", "type": "string", "label": "截图的宽除以高", "default": "1.948"}, {"id": "rect", "type": "string", "label": "要强调的那一块：左,上,宽,高（占截图的百分比）", "default": "76,18.2,6.5,4.4"}, {"id": "label", "type": "string", "label": "说明", "default": "265k 人收藏 → 很受欢迎"}, {"id": "sBg", "type": "color", "label": "皮肤·sBg", "default": "#07090F"}, {"id": "sHalo1", "type": "color", "label": "皮肤·sHalo1", "default": "#3D8BFF38"}, {"id": "sHalo2", "type": "color", "label": "皮肤·sHalo2", "default": "#FF6B4A2E"}, {"id": "sGrid", "type": "color", "label": "皮肤·sGrid", "default": "#FFFFFF09"}, {"id": "sFg", "type": "color", "label": "皮肤·sFg", "default": "#F2F5FF"}, {"id": "sMuted", "type": "color", "label": "皮肤·sMuted", "default": "#9AA6C0"}, {"id": "sAccent", "type": "color", "label": "皮肤·sAccent", "default": "#FF6B4A"}, {"id": "sAccent2", "type": "color", "label": "皮肤·sAccent2", "default": "#3D8BFF"}, {"id": "sPanel", "type": "color", "label": "皮肤·sPanel", "default": "#141925"}, {"id": "sGlow", "type": "color", "label": "皮肤·sGlow", "default": "#3D8BFFE6"}, {"id": "sOnAccent", "type": "color", "label": "皮肤·sOnAccent", "default": "#FFFFFF"}, {"id": "sMark", "type": "color", "label": "皮肤·sMark", "default": "#FFD33D"}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>UI-01 游标点击 + 弹出卡</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head>
+<body>
+<style>
+/* 颜色只来自皮肤变量；下面是没有外部皮肤时的默认值 */
+:root { --sBg:#07090F; --sHalo1:#3D8BFF38; --sHalo2:#FF6B4A2E; --sGrid:#FFFFFF09; --sFg:#F2F5FF; --sMuted:#9AA6C0; --sAccent:#FF6B4A; --sAccent2:#3D8BFF; --sPanel:#141925; --sGlow:#3D8BFFE6; --sOnAccent:#FFFFFF; --sMark:#FFD33D; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Black.otf"); font-weight: 900; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Bold.otf"); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; background: var(--sBg); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "NSC", sans-serif; color: var(--sFg); }
+.fx-bg { position: absolute; inset: 0; background: radial-gradient(circle at 80% 15%, var(--sHalo1), transparent 45%), radial-gradient(circle at 12% 90%, var(--sHalo2), transparent 42%), var(--sBg); }
+.fx-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--sGrid) 2px, transparent 2px), linear-gradient(90deg, var(--sGrid) 2px, transparent 2px); background-size: 7.4vmin 7.4vmin; }
+.fx-dot { position: absolute; left: -0.6vmin; top: -0.6vmin; width: 1.2vmin; height: 1.2vmin; border-radius: 50%; background: var(--sAccent2); box-shadow: 0 0 1.6vmin var(--sAccent2); opacity: 0; }
+.fx-dot.c { background: var(--sAccent); box-shadow: 0 0 1.6vmin var(--sAccent); }
+#UI-01-shot { position: absolute; overflow: hidden; border-radius: 1.6vmin; box-shadow: 0 5vmin 14vmin rgba(0,0,0,.6); }
+#UI-01-shot img, #UI-01-pop img { display: block; position: absolute; }
+#UI-01-dim { position: absolute; inset: 0; background: rgba(0,0,0,.5); opacity: 0; }
+#UI-01-pop { position: absolute; overflow: hidden; border-radius: 1.2vmin; box-shadow: 0 0 0 0.6vmin var(--sMark), 0 0 5vmin var(--sMark), 0 2vmin 6vmin rgba(0,0,0,.5); opacity: 0; }
+#UI-01-lab { position: absolute; left: 0; top: 0; padding: 1vmin 2.6vmin; border-radius: 1.4vmin; background: var(--sMark); color: rgba(0,0,0,.88); font-size: 4.4vmin; line-height: 1.4; font-weight: 900; white-space: nowrap; opacity: 0; }
+#UI-01-rip { position: absolute; left: -3vmin; top: -3vmin; width: 6vmin; height: 6vmin; border-radius: 50%; border: 0.6vmin solid var(--sAccent2); opacity: 0; }
+#UI-01-cur { position: absolute; left: 0; top: 0; width: 4.6vmin; height: 5.6vmin; }
+#UI-01-cur path { fill: var(--sOnAccent); stroke: rgba(0,0,0,.9); stroke-width: 6; stroke-linejoin: round; }
+</style>
+
+<div id="root" data-composition-id="UI-01" data-start="0" data-width="1920" data-height="1080" data-duration="4">
+  <div class="fx-bg"></div><div class="fx-grid"></div>
+  <div id="UI-01-r" style="position:absolute;inset:0 0 var(--safeB, 0px) 0">
+  <div id="UI-01-shot"><img id="UI-01-img" alt="" /><div id="UI-01-dim"></div></div>
+  <div id="UI-01-pop"><img id="UI-01-img2" alt="" /></div>
+  <div id="UI-01-lab"></div><div id="UI-01-rip"></div>
+  <svg id="UI-01-cur" viewBox="0 0 70 84"><path d="M6 4 L6 66 L22 52 L34 78 L46 72 L34 48 L56 46 Z" /></svg>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ID = "UI-01";
+  const DEF = {"image": "assets/placeholder/page.svg", "ratio": "1.948", "rect": "76,18.2,6.5,4.4", "label": "265k 人收藏 → 很受欢迎"}; /*DEF*/
+  const hv = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+  const V = Object.assign({}, DEF); Object.keys(DEF).forEach((k) => { if (hv[k] != null && hv[k] !== "") V[k] = hv[k]; });
+  const R = document.getElementById(ID + "-r");
+
+  // 画面底部可以留一段不放内容（配方用 --safeB 指定），H 是实际能用的高度
+  const W = window.innerWidth, H = R.clientHeight || window.innerHeight, vmin = Math.min(W, window.innerHeight) / 100, P = window.innerHeight > W;
+  const $ = (s) => document.getElementById(ID + "-" + s);
+  const mk = (cls, parent, html) => { const d = document.createElement("div"); if (cls) d.className = cls; if (html != null) d.innerHTML = html; parent.appendChild(d); return d; };
+  const list = (s) => String(s).split("|").map((x) => x.trim()).filter(Boolean);
+  const nums = (s) => String(s || "").split("|").map(Number).filter((x) => !isNaN(x));
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  // 按序号算出来的「随机数」，每次渲染都一样
+  const rnd = (i, k) => { const x = Math.sin(i * 127.1 + (k || 0) * 311.7) * 43758.5453; return x - Math.floor(x); };
+  function burst(tl, x, y, t, n, spread, alt) {
+    for (let i = 0; i < n; i++) {
+      const d = mk("fx-dot" + (alt && i % 2 ? " c" : alt ? "" : " c"), R), ang = rnd(i, x + y) * Math.PI * 2, dist = spread * (0.4 + rnd(i, 9));
+      tl.fromTo(d, { x: x, y: y, opacity: 1, scale: 1.4 }, { x: x + Math.cos(ang) * dist, y: y + Math.sin(ang) * dist, opacity: 0, scale: 0.3, duration: 0.8 + rnd(i, 5) * 0.4, ease: "power2.out", immediateRender: false }, t);
+    }
+  }
+  function shake(tl, el, t) { tl.fromTo(el, { x: 0, y: 0 }, { keyframes: [{ x: -1.4 * vmin, y: 0.8 * vmin, duration: 0.04 }, { x: 1.1 * vmin, y: -0.7 * vmin, duration: 0.04 }, { x: -0.6 * vmin, y: 0.3 * vmin, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }], immediateRender: false }, t); }
+  function build() {
+    const tl = gsap.timeline({ paused: true });
+
+    const ar = parseFloat(V.ratio) || 1.948, sw = Math.min(W * 0.92, H * 0.74 * ar), sh = sw / ar, sx = (W - sw) / 2, sy = Math.max(3 * vmin, (H - sh) / 2 - 8 * vmin);
+    const rc = String(V.rect).split(",").map(Number), tx = sw * rc[0] / 100, ty = sh * rc[1] / 100, tw = sw * rc[2] / 100, th = sh * rc[3] / 100, pad = 0.8 * vmin;
+    const S = $("shot"); S.style.cssText += "left:" + sx + "px;top:" + sy + "px;width:" + sw + "px;height:" + sh + "px";
+    [$("img"), $("img2")].forEach((im) => { im.src = V.image; im.style.width = sw + "px"; im.style.height = sh + "px"; });
+    const pw = tw + pad * 2, ph = th + pad * 2, Pp = $("pop");
+    Pp.style.cssText += "left:" + (sx + tx - pad) + "px;top:" + (sy + ty - pad) + "px;width:" + pw + "px;height:" + ph + "px";
+    $("img2").style.left = -(tx - pad) + "px"; $("img2").style.top = -(ty - pad) + "px";
+    const cx = sx + tx + tw / 2, cy = sy + ty + th / 2, z = Math.max(1.6, Math.min(4, sw * 0.3 / pw, sh * 0.3 / ph));
+    const below = cy < sy + sh * 0.55, fx = cx + (sx + sw / 2 - cx) * 0.4, fy = cy + (below ? 1 : -1) * (ph * z / 2 + 6 * vmin);
+    $("lab").textContent = V.label;
+    const lw = $("lab").getBoundingClientRect().width, lx = Math.max(2 * vmin, Math.min(W - lw - 2 * vmin, fx - lw / 2)), ly = fy + ph * z / 2 + 2.4 * vmin;
+    tl.fromTo(S, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, 0.02);
+    // 讲解时间长的时候，整张图慢慢推近一点，不让画面死住
+    const total = parseFloat(R.parentNode.getAttribute("data-duration")) || 4;
+    if (total > 3.2) tl.fromTo(R, { scale: 1 }, { scale: 1.045, duration: total - 2.6, ease: "none", transformOrigin: (cx / W * 100) + "% " + (cy / H * 100) + "%", immediateRender: false }, 2.5);
+    tl.fromTo($("cur"), { x: W * 0.8, y: H * 0.9, opacity: 0 }, { x: cx - 0.4 * vmin, y: cy - 0.3 * vmin, opacity: 1, duration: 0.7, ease: "power2.inOut" }, 0.5);
+    tl.to($("cur"), { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, 1.22);
+    tl.fromTo($("rip"), { x: cx, y: cy, scale: 0.3, opacity: 1 }, { scale: 3, opacity: 0, duration: 0.5, immediateRender: false }, 1.27);
+    tl.to($("dim"), { opacity: 1, duration: 0.3 }, 1.35);
+    tl.set(Pp, { opacity: 1 }, 1.35);
+    tl.fromTo(Pp, { x: 0, y: 0, scale: 1 }, { x: fx - cx, y: fy - cy, scale: z, duration: 0.55, ease: "back.out(1.5)", immediateRender: false }, 1.35);
+    tl.fromTo($("lab"), { x: lx, y: ly + 2 * vmin, opacity: 0 }, { x: lx, y: ly, opacity: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 1.85);
+    tl.to({}, { duration: 0.01 }, 4 - 0.01);
+    window.__timelines = window.__timelines || {};
+    window.__timelines[ID] = tl;
+  }
+  // 等字体到位再排版，量出来的位置才准
+  const ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 16px "NSC"'), document.fonts.load('700 16px "NSC"')]) : Promise.resolve();
+  ready.then(build, build);
+})();
+</script>
+</body>
+</html>

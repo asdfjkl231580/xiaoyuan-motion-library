@@ -1,0 +1,62 @@
+{
+  "id": "CP-01",
+  "name": "左右对撞 VS",
+  "scene": "compare",
+  "description": "两张卡片从左右两边冲进来撞在一起，整片震一下，中间砸下一个圆形的 VS；接着左边的缺点一条条打叉，右边的优点一条条打勾，右边那张最后鼓一下。",
+  "fits": "两种做法、两个工具、以前和现在的正面对比，各列 2–4 条。",
+  "prompt": "用【左右对撞 VS】，左边「{left_title}」有「{left_points}」，右边「{right_title}」有「{right_points}」，中间写「{vs}」",
+  "duration": 4.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [
+    "对比",
+    "VS",
+    "震屏"
+  ],
+  "params": [
+    {
+      "id": "left_title",
+      "type": "string",
+      "label": "左边的标题",
+      "default": "自己剪"
+    },
+    {
+      "id": "left_points",
+      "type": "string",
+      "label": "左边几条，用 | 隔开",
+      "default": "一条剪三小时|动画不会做|做完不想再做"
+    },
+    {
+      "id": "right_title",
+      "type": "string",
+      "label": "右边的标题",
+      "default": "让 AI 做"
+    },
+    {
+      "id": "right_points",
+      "type": "string",
+      "label": "右边几条，用 | 隔开",
+      "default": "十分钟出一条|动画自己配好|每天都能更新"
+    },
+    {
+      "id": "vs",
+      "type": "string",
+      "label": "中间圆里的字",
+      "default": "VS"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 左右对撞 VS",
+  "tier": "free",
+  "license": "MIT"
+}

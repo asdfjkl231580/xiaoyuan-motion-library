@@ -1,0 +1,28 @@
+{
+  "id": "NV-07",
+  "name": "左侧刻度尺",
+  "scene": "nav",
+  "description": "画面左边一条竖向刻度，5 格，当前章节从上往下填珊瑚色，讲完变深色。第二版用的就是这个。",
+  "fits": "整支片子常驻，让人知道讲到哪了",
+  "prompt": "用【左侧刻度尺】",
+  "duration": 3.97,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 N3",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

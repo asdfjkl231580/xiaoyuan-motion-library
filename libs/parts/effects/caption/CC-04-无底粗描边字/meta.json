@@ -1,0 +1,28 @@
+{
+  "id": "CC-04",
+  "name": "无底粗描边字",
+  "scene": "caption",
+  "description": "没有底，黑字外面一圈粗白边，关键词珊瑚色。画面最通透，但背景复杂时没那么好读。",
+  "fits": "全片跟着口播走的字幕，关键词会变色",
+  "prompt": "用【无底粗描边字】",
+  "duration": 2.57,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 C4",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

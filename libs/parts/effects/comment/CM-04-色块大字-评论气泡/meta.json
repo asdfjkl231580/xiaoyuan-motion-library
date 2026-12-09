@@ -1,0 +1,28 @@
+{
+  "id": "CM-04",
+  "name": "色块大字 + 评论气泡",
+  "scene": "comment",
+  "description": "“出片”压在珊瑚色块上，旁边冒出三个评论气泡“出片”“出片！”“出片 求步骤”，营造很多人在留言的感觉。",
+  "fits": "“评论区留言出片，我把提示词整理给你”",
+  "prompt": "用【色块大字 + 评论气泡】",
+  "duration": 2.6,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 Q4",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

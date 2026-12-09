@@ -1,0 +1,28 @@
+{
+  "id": "ST-04",
+  "name": "渐层数字 + 卡片弹出",
+  "scene": "step",
+  "description": "蓝到珊瑚渐层的“01”弹出，旁边一张白卡片带出标题和副标，科技感最重。",
+  "fits": "每一步开头出现的大编号",
+  "prompt": "用【渐层数字 + 卡片弹出】",
+  "duration": 1.8,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 S4",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

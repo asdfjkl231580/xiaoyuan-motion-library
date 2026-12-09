@@ -1,0 +1,28 @@
+{
+  "id": "TR-07",
+  "name": "从头像圆形擦开",
+  "scene": "transition",
+  "description": "下一镜从右下角头像的位置像一个圆一样扩散开来。把头像变成每次换镜的起点，是第二版用的。",
+  "fits": "从一个画面切到下一个画面的方式",
+  "prompt": "用【从头像圆形擦开】",
+  "duration": 2.2,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 T3",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

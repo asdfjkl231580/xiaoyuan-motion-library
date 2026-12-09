@@ -1,0 +1,51 @@
+{
+  "id": "DG-04",
+  "name": "中心发散",
+  "scene": "diagram",
+  "description": "正中间一个发光的主色圆，写着核心词；一条条细线从圆心射向四周，线头弹出一个个小标签，围成一圈。",
+  "fits": "一个核心带出几个方面：一个工具能做的几件事、一个问题的几个原因。3–6 个分支。",
+  "prompt": "用【中心发散】，中间写「{center}」，四周是「{branches}」",
+  "duration": 4.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "图解",
+    "脑图",
+    "发散"
+  ],
+  "params": [
+    {
+      "id": "center",
+      "type": "string",
+      "label": "中间的核心词（2–4 个字）",
+      "default": "一个 AI"
+    },
+    {
+      "id": "branches",
+      "type": "string",
+      "label": "四周的分支，用 | 隔开",
+      "default": "写文案|配声音|做动画|剪成片|出封面"
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "label": "每一项出现的秒数，用 | 隔开；不填就按固定间隔出",
+      "default": "",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 中心发散",
+  "tier": "free",
+  "license": "MIT"
+}

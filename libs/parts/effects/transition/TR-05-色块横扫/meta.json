@@ -1,0 +1,28 @@
+{
+  "id": "TR-05",
+  "name": "色块横扫",
+  "scene": "transition",
+  "description": "一整块珊瑚色从左扫到右盖住画面，再扫出去时已经换成下一镜。",
+  "fits": "从一个画面切到下一个画面的方式",
+  "prompt": "用【色块横扫】",
+  "duration": 2.27,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 T1",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

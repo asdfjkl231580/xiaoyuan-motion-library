@@ -1,0 +1,57 @@
+{
+  "id": "CC-06",
+  "name": "白卡片字幕",
+  "scene": "caption",
+  "description": "一张带轻阴影的圆角卡片托着字幕，一句一句换，跟卡片风格的画面最搭。",
+  "fits": "全片跟着口播走的字幕，叠在正文画面上面用。",
+  "prompt": "用【白卡片字幕】，字幕是「{lines}」，每句开始的秒数是「{times}」，最后在第「{end}」秒收掉",
+  "duration": 5,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "常驻",
+    "字幕",
+    "卡片"
+  ],
+  "params": [
+    {
+      "id": "lines",
+      "type": "string",
+      "label": "字幕，一句一段，用 | 隔开",
+      "default": "第一步|装上 HyperFrames 技能|然后把文稿丢进去"
+    },
+    {
+      "id": "times",
+      "type": "string",
+      "label": "每句开始的秒数，用 | 隔开；不填就每 1.4 秒一句做演示",
+      "default": ""
+    },
+    {
+      "id": "end",
+      "type": "string",
+      "label": "最后一句收掉的秒数；不填就停在最后",
+      "default": ""
+    },
+    {
+      "id": "lift",
+      "type": "string",
+      "label": "离底边多高（vmin）",
+      "default": "50",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "light-mag",
+    "dark-glow"
+  ],
+  "origin": "新做 2026-11-20 白卡片字幕",
+  "tier": "free",
+  "license": "MIT",
+  "overlay": true
+}

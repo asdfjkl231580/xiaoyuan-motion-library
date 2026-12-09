@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>扩充库 · 单个动效</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#st{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:#000;overflow:hidden}#st canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}</style></head><body>
+<div id="st"><canvas id="c3" width="1920" height="1080"></canvas><canvas id="c2" width="1920" height="1080"></canvas></div>
+<script src="three.min.js"></script><script src="engine.js"></script>
+<script>window.__err=[];window.onerror=(m,s,l)=>{window.__err.push(m+" @"+l)};
+const q=new URLSearchParams(location.search),ID=q.get("id"),QT=q.get("t");
+const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080),e=document.getElementById("st");e.style.transform="scale("+s+") translate(-50%,-50%)"};fit();onresize=fit;
+document.write('<script src="'+({A:"fx_a",B:"fx_b",C:"fx_c",D:"fx_d",E:"fx_e",G:"fx_g",H:"fx_h",I:"fx_i",J:"fx_j",K:"fx_k",L:"fx_l",M:"fx_m",N:"fx_n",O:"fx_o",Q:"fx_q",R:"fx_r",S:"fx_s",T:"fx_t",U:"fx_u",V:"fx_v",X:"fx_x",Y:"fx_y",Z:"fx_z"}[ID[1]]||"fx_a")+'.js"><\/script>');
+</script>
+<script>
+const fx=FXS[ID],c=document.getElementById("c2").getContext("2d");let up=null;
+if(!fx){window.__err.push("没有这个动效 "+ID)}else{
+ if(fx.setup){const ren=new THREE.WebGLRenderer({canvas:document.getElementById("c3"),antialias:true,preserveDrawingBuffer:true});ren.setSize(1920,1080,false);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,16/9,.1,2000);cam.position.set(0,2,12);cam.lookAt(0,0,0);
+  scene.add(new THREE.AmbientLight(0xffffff,.65));const dl=new THREE.DirectionalLight(0xffffff,.95);dl.position.set(5,9,7);scene.add(dl);
+  const mat=(col,o)=>new THREE.MeshStandardMaterial(Object.assign({color:col,roughness:.55,metalness:.15},o||{}));
+  const T={THREE,scene,cam,ren,mat,
+   box:(w,h,d,col,o)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(col,o)),sph:(r,col,o)=>new THREE.Mesh(new THREE.SphereGeometry(r,32,20),mat(col,o)),
+   cyl:(r1,r2,h,col,n,o)=>new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,n||32),mat(col,o)),
+   lab:(s,col,sz)=>{const k=document.createElement("canvas");k.width=512;k.height=128;const x=k.getContext("2d");x.font="900 84px "+FT;x.fillStyle=col||"#fff";x.textAlign="center";x.textBaseline="middle";x.fillText(s,256,66);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(k),transparent:true}));sp.scale.set((sz||2)*4,sz||2,1);return sp},
+   pts:(arr,col,size)=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(arr,3));return new THREE.Points(g,new THREE.PointsMaterial({color:col,size:size||.08}))},
+   add:(...m)=>{m.forEach(x=>scene.add(x));return m[0]}};
+  try{up=fx.setup(T)}catch(e){window.__err.push("setup "+e.message)}
+  var REN=ren,SC=scene,CAM=cam}
+ const frame=(t)=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.shadowBlur=0;c.globalCompositeOperation="source-over";c.clearRect(0,0,1920,1080);
+  try{if(up){up(t);REN.render(SC,CAM)}if(fx.draw)fx.draw(c,t)}catch(e){if(window.__err.length<3)window.__err.push(e.message)}};
+ window.__seek=frame;window.__dur=fx.dur;
+ if(QT!==null)frame(+QT);else{const t0=performance.now();(function loop(){const t=((performance.now()-t0)/1000)%(fx.dur+.9);frame(Math.min(t,fx.dur));requestAnimationFrame(loop)})()}}
+</script></body></html>

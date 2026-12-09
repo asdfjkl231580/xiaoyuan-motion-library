@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh" data-composition-variables='[{"id": "center", "type": "string", "label": "圆中间的字", "default": "越做越好"}, {"id": "steps", "type": "string", "label": "环节，用 | 隔开，从正上方开始顺时针排", "default": "发布|看数据|找问题|改一版"}, {"id": "cues", "type": "string", "label": "每一项出现的秒数，用 | 隔开；不填就按固定间隔出", "default": "", "optional": true}, {"id": "sBg", "type": "color", "label": "皮肤·sBg", "default": "#07090F"}, {"id": "sHalo1", "type": "color", "label": "皮肤·sHalo1", "default": "#3D8BFF38"}, {"id": "sHalo2", "type": "color", "label": "皮肤·sHalo2", "default": "#FF6B4A2E"}, {"id": "sGrid", "type": "color", "label": "皮肤·sGrid", "default": "#FFFFFF09"}, {"id": "sFg", "type": "color", "label": "皮肤·sFg", "default": "#F2F5FF"}, {"id": "sMuted", "type": "color", "label": "皮肤·sMuted", "default": "#9AA6C0"}, {"id": "sAccent", "type": "color", "label": "皮肤·sAccent", "default": "#FF6B4A"}, {"id": "sAccent2", "type": "color", "label": "皮肤·sAccent2", "default": "#3D8BFF"}, {"id": "sPanel", "type": "color", "label": "皮肤·sPanel", "default": "#141925"}, {"id": "sGlow", "type": "color", "label": "皮肤·sGlow", "default": "#3D8BFFE6"}, {"id": "sOnAccent", "type": "color", "label": "皮肤·sOnAccent", "default": "#FFFFFF"}, {"id": "sMark", "type": "color", "label": "皮肤·sMark", "default": "#FFD33D"}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>FL-03 循环圆环</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head>
+<body>
+<style>
+/* 颜色只来自皮肤变量；下面是没有外部皮肤时的默认值 */
+:root { --sBg:#07090F; --sHalo1:#3D8BFF38; --sHalo2:#FF6B4A2E; --sGrid:#FFFFFF09; --sFg:#F2F5FF; --sMuted:#9AA6C0; --sAccent:#FF6B4A; --sAccent2:#3D8BFF; --sPanel:#141925; --sGlow:#3D8BFFE6; --sOnAccent:#FFFFFF; --sMark:#FFD33D; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Black.otf"); font-weight: 900; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Bold.otf"); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; background: var(--sBg); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "NSC", sans-serif; color: var(--sFg); }
+.fx-bg { position: absolute; inset: 0; background: radial-gradient(circle at 80% 15%, var(--sHalo1), transparent 45%), radial-gradient(circle at 12% 90%, var(--sHalo2), transparent 42%), var(--sBg); }
+.fx-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--sGrid) 2px, transparent 2px), linear-gradient(90deg, var(--sGrid) 2px, transparent 2px); background-size: 7.4vmin 7.4vmin; }
+.fx-dot { position: absolute; left: -0.6vmin; top: -0.6vmin; width: 1.2vmin; height: 1.2vmin; border-radius: 50%; background: var(--sAccent2); box-shadow: 0 0 1.6vmin var(--sAccent2); opacity: 0; }
+.fx-dot.c { background: var(--sAccent); box-shadow: 0 0 1.6vmin var(--sAccent); }
+#FL-03-ring, #FL-03-arc { position: absolute; border-radius: 50%; }
+#FL-03-ring { box-shadow: inset 0 0 0 0.5vmin color-mix(in srgb, var(--sFg) 20%, transparent); }
+#FL-03-arc { -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 0.9vmin), rgba(0,0,0,1) calc(100% - 0.8vmin)); mask: radial-gradient(farthest-side, transparent calc(100% - 0.9vmin), rgba(0,0,0,1) calc(100% - 0.8vmin)); }
+#FL-03-orb { position: absolute; width: 0; height: 0; }
+#FL-03-dot { position: absolute; left: 0; width: 3vmin; height: 3vmin; margin: -1.5vmin; border-radius: 50%; background: var(--sAccent); box-shadow: 0 0 3vmin var(--sAccent); }
+#FL-03-c { position: absolute; width: 34vmin; font-size: 7vmin; line-height: 1.2; font-weight: 900; text-align: center; text-shadow: 0 0 0.3em var(--sGlow); }
+.FL-03-n { position: absolute; padding: 1.8vmin 3.4vmin; border-radius: 10vmin; background: var(--sBg); font-size: 4.6vmin; font-weight: 900; white-space: nowrap; box-shadow: inset 0 0 0 0.3vmin color-mix(in srgb, var(--sFg) 30%, transparent); }
+.FL-03-on { position: absolute; inset: 0; border-radius: 10vmin; background: var(--sAccent); color: var(--sOnAccent); display: flex; align-items: center; justify-content: center; opacity: 0; }
+</style>
+
+<div id="root" data-composition-id="FL-03" data-start="0" data-width="1920" data-height="1080" data-duration="5">
+  <div class="fx-bg"></div><div class="fx-grid"></div>
+  <div id="FL-03-r" style="position:absolute;inset:0 0 var(--safeB, 0px) 0">
+  <div id="FL-03-ring"></div><div id="FL-03-arc"></div><div id="FL-03-orb"><div id="FL-03-dot"></div></div><div id="FL-03-c"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ID = "FL-03";
+  const DEF = {"center": "越做越好", "steps": "发布|看数据|找问题|改一版", "cues": ""}; /*DEF*/
+  const hv = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+  const V = Object.assign({}, DEF); Object.keys(DEF).forEach((k) => { if (hv[k] != null && hv[k] !== "") V[k] = hv[k]; });
+  const R = document.getElementById(ID + "-r");
+
+  // 画面底部可以留一段不放内容（配方用 --safeB 指定），H 是实际能用的高度
+  const W = window.innerWidth, H = R.clientHeight || window.innerHeight, vmin = Math.min(W, window.innerHeight) / 100, P = window.innerHeight > W;
+  const $ = (s) => document.getElementById(ID + "-" + s);
+  const mk = (cls, parent, html) => { const d = document.createElement("div"); if (cls) d.className = cls; if (html != null) d.innerHTML = html; parent.appendChild(d); return d; };
+  const list = (s) => String(s).split("|").map((x) => x.trim()).filter(Boolean);
+  const nums = (s) => String(s || "").split("|").map(Number).filter((x) => !isNaN(x));
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  // 按序号算出来的「随机数」，每次渲染都一样
+  const rnd = (i, k) => { const x = Math.sin(i * 127.1 + (k || 0) * 311.7) * 43758.5453; return x - Math.floor(x); };
+  function burst(tl, x, y, t, n, spread, alt) {
+    for (let i = 0; i < n; i++) {
+      const d = mk("fx-dot" + (alt && i % 2 ? " c" : alt ? "" : " c"), R), ang = rnd(i, x + y) * Math.PI * 2, dist = spread * (0.4 + rnd(i, 9));
+      tl.fromTo(d, { x: x, y: y, opacity: 1, scale: 1.4 }, { x: x + Math.cos(ang) * dist, y: y + Math.sin(ang) * dist, opacity: 0, scale: 0.3, duration: 0.8 + rnd(i, 5) * 0.4, ease: "power2.out", immediateRender: false }, t);
+    }
+  }
+  function shake(tl, el, t) { tl.fromTo(el, { x: 0, y: 0 }, { keyframes: [{ x: -1.4 * vmin, y: 0.8 * vmin, duration: 0.04 }, { x: 1.1 * vmin, y: -0.7 * vmin, duration: 0.04 }, { x: -0.6 * vmin, y: 0.3 * vmin, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }], immediateRender: false }, t); }
+  function build() {
+    const tl = gsap.timeline({ paused: true });
+
+    const st = list(V.steps).slice(0, 6), n = st.length, cu = nums(V.cues), at = (i) => (cu.length === n ? cu[i] : 0.7 + i * 0.75);
+    const HB = H - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--padB")) || 13) * vmin, cx = W / 2, cy = HB / 2 + vmin, rad = Math.min(W / 2 - 20 * vmin, HB / 2 - 8 * vmin), pr = { a: 0 };
+    [$("ring"), $("arc")].forEach((e) => { e.style.left = cx - rad + "px"; e.style.top = cy - rad + "px"; e.style.width = e.style.height = rad * 2 + "px"; });
+    $("orb").style.left = cx + "px"; $("orb").style.top = cy + "px"; $("dot").style.top = -rad + "px";
+    $("c").textContent = V.center; $("c").style.left = cx + "px"; $("c").style.top = cy + "px"; gsap.set($("c"), { xPercent: -50, yPercent: -50 });
+    const cn = [...String(V.center)].length; if (cn > 4) $("c").style.fontSize = Math.max(3.6, 7 * 4.4 / cn) + "vmin";
+    const upd = () => { gsap.set($("orb"), { rotation: pr.a }); $("arc").style.background = "conic-gradient(var(--sAccent) " + pr.a + "deg, transparent " + pr.a + "deg)"; };
+    upd();
+    const els = st.map((s, i) => {
+      const a = (i / n) * Math.PI * 2 - Math.PI / 2, d = mk("FL-03-n", R, "<span>" + esc(s) + '</span><div class="FL-03-on">' + esc(s) + "</div>");
+      d.style.left = cx + Math.cos(a) * rad + "px"; d.style.top = cy + Math.sin(a) * rad + "px"; gsap.set(d, { xPercent: -50, yPercent: -50 });
+      return d;
+    });
+    tl.fromTo([$("ring"), $("c")], { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 0.03);
+    tl.fromTo($("orb"), { opacity: 0 }, { opacity: 1, duration: 0.2 }, Math.max(0.05, at(0) - 0.15));
+    els.forEach((d, i) => {
+      tl.fromTo(d, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.2 + i * 0.08);
+      tl.to(d.lastChild, { opacity: 1, duration: 0.2 }, at(i));
+      tl.fromTo(d, { scale: 1 }, { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, at(i));
+      if (i > 0) { const dd = Math.min(0.6, Math.max(0.15, at(i) - at(i - 1) - 0.1)); tl.to(pr, { a: (i * 360) / n, duration: dd, ease: "power2.inOut", onUpdate: upd }, at(i) - dd); }
+    });
+    const te = at(n - 1) + 0.5;
+    tl.to(pr, { a: 360, duration: 0.6, ease: "power2.inOut", onUpdate: upd }, te);
+    tl.fromTo(els[0], { scale: 1 }, { scale: 1.15, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, te + 0.6);
+    tl.fromTo($("c"), { scale: 1 }, { scale: 1.14, duration: 0.14, yoyo: true, repeat: 1, immediateRender: false }, te + 0.62);
+    tl.to({}, { duration: 0.01 }, 5 - 0.01);
+    window.__timelines = window.__timelines || {};
+    window.__timelines[ID] = tl;
+  }
+  // 等字体到位再排版，量出来的位置才准
+  const ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 16px "NSC"'), document.fonts.load('700 16px "NSC"')]) : Promise.resolve();
+  ready.then(build, build);
+})();
+</script>
+</body>
+</html>

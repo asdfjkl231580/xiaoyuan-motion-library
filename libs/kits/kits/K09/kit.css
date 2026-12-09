@@ -1,0 +1,11 @@
+/* K09 水墨国风 */
+.k09 { font-family: 'LXGW WenKai', serif; color: #1a1612; background: #efe6d2; }
+.k09.night { background: #14110e; color: #efe6d2; }
+.k09 .tex { position: absolute; left: 0; top: 0; mix-blend-mode: multiply; z-index: 40; pointer-events: none; }
+.k09 .xk { font-family: 'Ma Shan Zheng', 'LXGW WenKai'; white-space: nowrap; line-height: 1.1; }
+.k09 .v { position: absolute; white-space: nowrap; writing-mode: vertical-rl; letter-spacing: .1em; line-height: 1; }
+.k09 .seal { position: absolute; background: #b3261e; color: #f3e6d0; font-family: 'ZCOOL XiaoWei', 'LXGW WenKai'; display: grid; align-items: center; justify-items: center; border-radius: 10px; line-height: 1; }
+.k09 b { color: #b3261e; font-weight: 400; }
+.k09 .sub { font-size: 60px; font-weight: 700; bottom: 46px; width: fit-content; right: 0; margin: 0 auto; padding: 4px 50px; background: linear-gradient(90deg, #efe6d200, #f6efdfee 14%, #f6efdfee 86%, #efe6d200); }
+.k09.night .sub { color: #efe6d2; background: none; }
+.k09 .rod { position: absolute; background: linear-gradient(90deg, #3a2413, #7a4d28 45%, #2a180b); border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,.3); }

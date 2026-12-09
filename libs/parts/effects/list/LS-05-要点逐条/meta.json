@@ -1,0 +1,58 @@
+{
+  "id": "LS-05",
+  "name": "要点逐条",
+  "scene": "list",
+  "description": "左上先出小标题，下面的要点一条条滑进来，每条前面一个编号色块，进来时一道光扫过去。",
+  "fits": "没有截图、纯讲道理的段落：把一段话拆成 2–4 个要点。",
+  "prompt": "用【要点逐条】，小标题「{heading}」，要点是「{points}」",
+  "duration": 5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "要点",
+    "编号",
+    "扫光"
+  ],
+  "params": [
+    {
+      "id": "heading",
+      "type": "string",
+      "label": "小标题",
+      "default": "判断一个项目，看三样"
+    },
+    {
+      "id": "points",
+      "type": "string",
+      "label": "要点，用 | 隔开（2–4 条）",
+      "default": "收藏量：受不受欢迎|说明书：写得认不认真|问题区：有没有人在维护"
+    },
+    {
+      "id": "gap",
+      "type": "string",
+      "label": "每条间隔秒数",
+      "default": "1.1",
+      "optional": true
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "label": "每条出现的秒数，用 | 隔开；填了就不看间隔",
+      "default": "",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 要点逐条",
+  "tier": "free",
+  "license": "MIT"
+}

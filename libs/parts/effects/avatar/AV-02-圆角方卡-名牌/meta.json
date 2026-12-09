@@ -1,0 +1,28 @@
+{
+  "id": "AV-02",
+  "name": "圆角方卡 + 名牌",
+  "scene": "avatar",
+  "description": "像视频通话的小窗：圆角方形白卡，下面一条“名字”名牌。",
+  "fits": "数字人头像全程固定在右下角",
+  "prompt": "用【圆角方卡 + 名牌】",
+  "duration": 3.8,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 A2",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

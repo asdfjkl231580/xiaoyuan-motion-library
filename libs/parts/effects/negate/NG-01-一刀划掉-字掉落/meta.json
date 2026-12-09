@@ -1,0 +1,49 @@
+{
+  "id": "NG-01",
+  "name": "一刀划掉 + 字掉落",
+  "scene": "negate",
+  "description": "一句话里要否定的那个词，被一条主色粗线一刀划过，然后那几个字一个个转着掉下去；下面弹出一句新的说法。",
+  "fits": "推翻旧观念的句子：「不用懂代码」「不用剪辑」。",
+  "prompt": "用【一刀划掉 + 字掉落】，句子是「{text}」（要划掉的词用方括号括起来），在第「{at}」秒划掉，下面换成「{fix}」",
+  "duration": 3.5,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [
+    "否定",
+    "划掉",
+    "掉落"
+  ],
+  "params": [
+    {
+      "id": "text",
+      "type": "string",
+      "label": "句子，要划掉的词用 [ ] 括起来",
+      "default": "不用懂[代码]"
+    },
+    {
+      "id": "fix",
+      "type": "string",
+      "label": "下面弹出的新说法（可留空）",
+      "default": "你就说：标题再大点"
+    },
+    {
+      "id": "at",
+      "type": "string",
+      "label": "划掉的秒数",
+      "default": "0.8"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "light-mag",
+    "dark-glow"
+  ],
+  "origin": "视频号选片 X1",
+  "tier": "free",
+  "license": "MIT"
+}

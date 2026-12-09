@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antigravity 30 种视频动效展示菜单（竖屏 9:16）</title>
+<style>
+  :root {
+    --bg: #080B12; --card: #111624; --line: #232B3F; --tx: #F1F5F9; --mut: #94A3B8;
+    --gold: #FFB800; --co: #FF5E52; --ok: #22C55E; --bl: #3D8BFF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--tx);
+    font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  header, .toolbar, section, footer { max-width: 1520px; margin: auto; padding: 16px 22px; }
+  header { padding-top: 28px; }
+  h1 { margin: 0 0 8px; font-size: 28px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .pill-badge {
+    font-size: 13px; padding: 4px 12px; border-radius: 999px;
+    background: rgba(255,184,0,0.14); border: 1px solid rgba(255,184,0,0.45); color: var(--gold);
+  }
+  header p { color: var(--mut); line-height: 1.7; font-size: 14.5px; margin: 4px 0; }
+
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(8, 11, 18, 0.94); backdrop-filter: blur(12px);
+  }
+  .tabs, .theme-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab, .tbtn {
+    background: #161C2E; color: var(--mut); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 15px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab.active, .tbtn.active {
+    background: var(--gold); color: #0B0F1A; border-color: var(--gold);
+  }
+
+  h2 {
+    margin: 26px 0 6px; font-size: 21px; border-left: 5px solid var(--gold);
+    padding-left: 12px; display: flex; align-items: center; gap: 10px;
+  }
+  .sec-sub { color: var(--mut); font-size: 14px; margin: 0 0 14px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 12px;
+    display: flex; flex-direction: column; transition: border-color 0.2s, opacity 0.2s;
+  }
+  .card[data-v="ok"]  { border-color: var(--ok); }
+  .card[data-v="alt"] { border-color: var(--bl); }
+  .card[data-v="no"]  { opacity: 0.42; }
+
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px;
+  }
+  .card-head h3 { margin: 0; font-size: 14.5px; line-height: 1.3; }
+  .card-head h3 b { color: var(--gold); margin-right: 6px; }
+  .mini-acts { display: flex; gap: 5px; flex-shrink: 0; }
+  .mini-acts button {
+    background: #1B2338; color: var(--mut); border: 1px solid #2D3854;
+    border-radius: 6px; padding: 3px 8px; font-size: 12px; cursor: pointer;
+  }
+  .mini-acts button:hover { color: #FFF; border-color: var(--gold); }
+
+  .frame-wrap {
+    width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden;
+    background: #060910; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .desc {
+    margin: 10px 2px; font-size: 12.8px; line-height: 1.55; color: var(--mut); min-height: 40px; flex: 1;
+  }
+  .btns { display: flex; gap: 7px; }
+  .btns button {
+    flex: 1; background: #1B2235; color: var(--tx); border: 1px solid #2E3A58;
+    border-radius: 8px; padding: 7px 4px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .card[data-v="ok"]  .ok  { background: var(--ok); border-color: var(--ok); color: #052E16; }
+  .card[data-v="alt"] .alt { background: var(--bl); border-color: var(--bl); color: #FFF; }
+  .card[data-v="no"]  .no  { background: #882626; border-color: #882626; color: #FFF; }
+
+  footer {
+    position: sticky; bottom: 0; z-index: 40;
+    background: rgba(8, 11, 18, 0.96); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  footer button#cp {
+    background: linear-gradient(135deg, #FFB800, #FF7A33); color: #0B0F1A;
+    border: 0; border-radius: 10px; padding: 11px 22px; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  footer textarea {
+    flex: 1; min-width: 220px; height: 42px; background: #0C101B; color: var(--tx);
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 12.5px;
+  }
+
+  /* Fullscreen Modal */
+  #modal {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    background: rgba(4, 6, 12, 0.9); backdrop-filter: blur(10px);
+    align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 20px;
+  }
+  #modal.open { display: flex; }
+  #modal .m-box {
+    height: min(84vh, 880px); aspect-ratio: 9 / 16;
+    border-radius: 20px; overflow: hidden; border: 2px solid var(--gold);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.8); background: #070A12;
+  }
+  #modal iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #modal .m-bar { display: flex; align-items: center; gap: 14px; font-size: 15px; }
+  #modal .m-bar button {
+    background: #1D253B; color: #FFF; border: 1px solid #38466B;
+    border-radius: 8px; padding: 8px 16px; cursor: pointer; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Antigravity · 30 种视频动效能力展示 <span class="pill-badge">9:16 竖屏 · GSAP + SVG + 3D + Canvas</span></h1>
+  <p>全部 30 个都是<strong>完全不同的视觉机制</strong>（覆盖爆点排版、动态数据、认知模型、真实交互微情境、动态隐喻、真人实拍画中画与粒子收尾），底层与 Claude 动效库同样走 <code>GSAP tl.seek(t)</code>，网页预览和导出 MP4 像素级一致。</p>
+  <p>滑到哪一格会自动循环播放；可点右上角「放大」看大屏效果，点底部 <b style="color:#4ADE80">核准</b> / <b style="color:#60A5FA">备选</b> / <b style="color:#F87171">不要</b>，挑完点最下面「复制我的选择」发回对话，我们就把选中的直接合并进与 Claude 共享的动效库。</p>
+</header>
+
+<div class="toolbar">
+  <div class="tabs" id="tabs"></div>
+  <div class="theme-bar">
+    <button class="tbtn active" data-th="dark">🌙 暗夜影院（默认）</button>
+    <button class="tbtn" data-th="warm">📜 暖白纸感</button>
+  </div>
+</div>
+
+<main id="main"></main>
+
+<footer>
+  <button id="cp">复制我的选择</button>
+  <span id="st" style="color:var(--mut);font-size:13.5px;"></span>
+  <textarea id="out" readonly placeholder="点击卡片上的按钮后，选择结果会汇总在这里"></textarea>
+</footer>
+
+<div id="modal">
+  <div class="m-bar">
+    <span id="mTitle" style="font-weight:700;color:var(--gold);"></span>
+    <button id="mReplay">↻ 重播</button>
+    <button id="mClose">✕ 关闭</button>
+  </div>
+  <div class="m-box"><iframe id="mFrame"></iframe></div>
+</div>
+
+<script>
+const GROUPS = [
+  ["G1", "一、爆点开场 & 情绪重击", "专打前 2–3 秒留存：用强反差排版、光影、物理与破坏感瞬间停住手指。", [
+    ["AG01", "电影级聚光扫字", "光束从左到右扫亮烫金大字 + 底部发光横条，适合定调开场。"],
+    ["AG02", "撕纸揭示反常识", "纸面从中间撕裂飞开，露出底下隐藏的残酷真相，极强情绪反转。"],
+    ["AG03", "物理弹簧字块砸落", "三块高对比色块带重力挤压弹性依次砸落微震屏幕，节奏极爽。"],
+    ["AG04", "荧光笔实时划重点", "暖黄荧光笔 + 珊瑚下划线沿文字手绘扫过，适合金句摘录。"],
+    ["AG05", "故障切片冲击", "RGB 错位故障闪切 + 扫描线瞬间定格反常识判断，冲击力强。"],
+  ]],
+  ["G2", "二、动态数据 & 商业洞察", "把枯燥数字变成一眼看懂的视觉震撼，适合复盘、对标、商业拆解。", [
+    ["AG06", "立体柱状图 + 倍数爆标", "两根柱子先后弹性拔起，同步跳数并弹出「2.5倍」红标。"],
+    ["AG07", "仪表盘指针飙红警戒", "半圆弧表盘扫亮，指针从安全绿区一路飙进红区报警。"],
+    ["AG08", "双环占比进度环", "内外双圆环同时描绘，直观对比 90% vs 10% 的严重失衡。"],
+    ["AG09", "折线拐点复利曲线", "灰色线性苦干 vs 金色指数起飞曲线，精准标注「破局拐点」。"],
+    ["AG10", "3D 翻页机械里程表", "机场翻牌式 3D 数字滚停定格，适合爆款播放、成交份数。"],
+  ]],
+  ["G3", "三、认知模型 & 关系推演", "把抽象道理具象成物理/几何模型，帮观众 3 秒秒懂底层逻辑。", [
+    ["AG11", "认知权重天平翻转", "重物砸落触发杠杆弹性倾斜，直观表现「什么才是决定性因素」。"],
+    ["AG12", "冰山模型下潜揭示", "镜头穿过水面平滑下潜，从 10% 表象揭开水下 90% 底层壁垒。"],
+    ["AG13", "飞轮正循环加速旋转", "四节点闭环依次亮起并持续加速旋转，适合讲商业/增长飞轮。"],
+    ["AG14", "流量漏斗逐层透视", "三层半透明漏斗逐级落下，标出流失卡点，适合讲转化率。"],
+    ["AG15", "思维盲区扫描雷达", "金色雷达光束旋转扫描已知圈之外，逐个点亮隐藏盲区节点。"],
+  ]],
+  ["G4", "四、真实场景 & 交互微情境", "把听众熟悉的生活/工作界面搬上屏幕，代入感远胜说教。", [
+    ["AG16", "微信真实对话推演", "聊天气泡依次弹出：先划掉新手错回，再弹出高情商顾问式话术。"],
+    ["AG17", "手机通知连环弹窗", "四条苹果风毛玻璃通知依次滑落，表现爆款发酵或任务轰炸。"],
+    ["AG18", "搜索框实时打字命中", "模拟真实逐字输入 + 光标闪烁 + 弹出高赞洞察结果行。"],
+    ["AG19", "3D 透视卡片翻转", "大卡在 3D 空间翻转 180°，一面旧误区、一面新认知。"],
+    ["AG20", "人性开关瞬间变阵", "红灰禁用开关在转折句瞬间绿光翻转 ON，喜剧反差感极强。"],
+  ]],
+  ["G5", "五、矢量隐喻 & 动态过程故事", "不靠文字堆砌，用图形状态变化“演”出因果关系（对标 Vox / 小Lin）。", [
+    ["AG21", "轨迹偏离与外部纠偏", "红线越跑越偏，金色教练箭头介入后把轨迹重新拉回绿色正轨。"],
+    ["AG22", "磁铁引力吸附精准客", "中心定位磁铁释放引力波，把四周散落的精准需求标签吸向核心。"],
+    ["AG23", "三块拼图严丝合缝咬合", "流量 / 转化 / 交付从三方飞入精准咬合，组成独立赚钱闭环。"],
+    ["AG24", "齿轮咬合系统联动", "三枚矢量齿轮按精确齿比反向联动，表现「系统杠杆 > 蛮力」。"],
+    ["AG25", "迷宫寻路一束光通关", "红线摸索撞墙进死胡同，金色光束一笔直通出口，极具隐喻感。"],
+  ]],
+  ["G6", "六、真人实拍画中画 & 电影收尾", "直接叠加在你 4K 实拍原片之上，兼顾真人感染力与高级视觉质感。", [
+    ["AG26", "真人对焦框 + 身份条", "在真实实拍人脸上弹出电影取景对焦角标 + 左滑身份字幕条。"],
+    ["AG27", "悬浮声波毛玻璃金句条", "压在真人下方的半透明声波律动卡片，高能原话瞬间定睛。"],
+    ["AG28", "真人画中画 + 三步进度轨", "全屏真人丝滑缩小为圆角上窗，下方展开三步横向推进轨道。"],
+    ["AG29", "Canvas 星空粒子金句", "HTML5 Canvas 实时粒子连线星云背景 + 失焦拉清的金句凝结。"],
+    ["AG30", "电影感三段式转化片尾", "在真人末帧上柔暗铺底，金线展开 + 双行金句 + 评论互动胶囊。"],
+  ]]
+];
+
+const KEY = "ag30-picks-v1";
+let PICKS = {};
+try { PICKS = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+let CUR_TH = "dark";
+let CUR_CAT = "ALL";
+
+const tabsEl = document.getElementById("tabs");
+const mainEl = document.getElementById("main");
+const stEl = document.getElementById("st");
+const outEl = document.getElementById("out");
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const f = e.target;
+    if (e.isIntersecting) {
+      const target = `demo.html?id=${f.dataset.id}&th=${CUR_TH}`;
+      if (f.getAttribute("src") !== target) f.setAttribute("src", target);
+    } else if (f.getAttribute("src")) {
+      f.removeAttribute("src");
+    }
+  });
+}, { rootMargin: "220px" });
+
+function renderTabs() {
+  const all = [["ALL", "全部 30 个"], ...GROUPS.map(([k, t]) => [k, t.split("、")[1]])];
+  tabsEl.innerHTML = all.map(([k, label]) =>
+    `<button class="tab ${CUR_CAT === k ? "active" : ""}" data-cat="${k}">${label}</button>`
+  ).join("");
+  tabsEl.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+    CUR_CAT = b.dataset.cat;
+    renderTabs();
+    renderGrid();
+  });
+}
+
+function renderGrid() {
+  io.disconnect();
+  mainEl.innerHTML = "";
+  const list = CUR_CAT === "ALL" ? GROUPS : GROUPS.filter(g => g[0] === CUR_CAT);
+  list.forEach(([gk, title, sub, items]) => {
+    const sec = document.createElement("section");
+    sec.innerHTML = `<h2>${title}</h2><p class="sec-sub">${sub}</p><div class="grid"></div>`;
+    const grid = sec.querySelector(".grid");
+    items.forEach(([id, name, desc]) => {
+      const c = document.createElement("div");
+      c.className = "card";
+      c.dataset.id = id;
+      if (PICKS[id]) c.dataset.v = PICKS[id];
+      c.innerHTML = `
+        <div class="card-head">
+          <h3><b>${id}</b>${name}</h3>
+          <div class="mini-acts">
+            <button class="rp" title="重播">↻</button>
+            <button class="zm" title="放大预览">⤢</button>
+          </div>
+        </div>
+        <div class="frame-wrap"><iframe data-id="${id}"></iframe></div>
+        <div class="desc">${desc}</div>
+        <div class="btns">
+          <button class="ok">核准</button>
+          <button class="alt">备选</button>
+          <button class="no">不要</button>
+        </div>`;
+      const ifr = c.querySelector("iframe");
+      c.querySelector(".rp").onclick = () => {
+        if (ifr.contentWindow && ifr.contentWindow.replay) ifr.contentWindow.replay();
+        else ifr.src = `demo.html?id=${id}&th=${CUR_TH}&r=${Date.now()}`;
+      };
+      c.querySelector(".zm").onclick = () => openModal(id, name);
+      ["ok", "alt", "no"].forEach(v => {
+        c.querySelector("." + v).onclick = () => {
+          if (c.dataset.v === v) { delete c.dataset.v; delete PICKS[id]; }
+          else { c.dataset.v = v; PICKS[id] = v; }
+          try { localStorage.setItem(KEY, JSON.stringify(PICKS)); } catch (e) {}
+          updateSummary();
+        };
+      });
+      grid.appendChild(c);
+      io.observe(ifr);
+    });
+    mainEl.appendChild(sec);
+  });
+}
+
+function buildText() {
+  const L = { ok: "核准", alt: "备选", no: "不要" };
+  return "Antigravity 30种动效我的选择（主题：" + (CUR_TH === "dark" ? "暗夜影院" : "暖白纸感") + "）：\n" +
+    GROUPS.map(([_, title, __, items]) =>
+      title + "：" + items.map(([id, n]) => `${id}${n}(${PICKS[id] ? L[PICKS[id]] : "未选"})`).join("、")
+    ).join("\n");
+}
+
+function updateSummary() {
+  const picked = Object.keys(PICKS).length;
+  const okCount = Object.values(PICKS).filter(v => v === "ok").length;
+  stEl.textContent = `已选 ${picked} / 30（核准 ${okCount} 个）`;
+  outEl.value = buildText();
+}
+
+document.querySelectorAll(".tbtn").forEach(b => b.onclick = () => {
+  CUR_TH = b.dataset.th;
+  document.querySelectorAll(".tbtn").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".frame-wrap iframe").forEach(f => {
+    if (f.getAttribute("src")) f.setAttribute("src", `demo.html?id=${f.dataset.id}&th=${CUR_TH}`);
+  });
+  updateSummary();
+});
+
+document.getElementById("cp").onclick = async () => {
+  updateSummary();
+  outEl.select();
+  try {
+    await navigator.clipboard.writeText(outEl.value);
+    stEl.textContent = "✓ 已复制到剪贴板，直接粘贴回对话即可！";
+  } catch (e) {
+    document.execCommand("copy");
+    stEl.textContent = "✓ 已全选，请按 Cmd+C 复制";
+  }
+};
+
+// Modal preview
+const modal = document.getElementById("modal");
+const mFrame = document.getElementById("mFrame");
+const mTitle = document.getElementById("mTitle");
+let curModalId = null;
+function openModal(id, name) {
+  curModalId = id;
+  mTitle.textContent = `${id} · ${name}`;
+  mFrame.src = `demo.html?id=${id}&th=${CUR_TH}`;
+  modal.classList.add("open");
+}
+document.getElementById("mReplay").onclick = () => {
+  if (mFrame.contentWindow && mFrame.contentWindow.replay) mFrame.contentWindow.replay();
+};
+document.getElementById("mClose").onclick = () => {
+  modal.classList.remove("open");
+  mFrame.removeAttribute("src");
+};
+modal.onclick = (e) => { if (e.target === modal) document.getElementById("mClose").click(); };
+
+renderTabs();
+renderGrid();
+updateSummary();
+</script>
+</body>
+</html>

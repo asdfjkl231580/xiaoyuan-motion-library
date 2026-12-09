@@ -1,0 +1,25 @@
+{
+  "id": "UI-04",
+  "name": "3D 倾斜扫描",
+  "scene": "ui-demo",
+  "description": "截图先以 3D 斜角浮在空中，一道蓝色扫描线刷过整页，然后转正、推近到 Star，标签弹出。最有科技感。",
+  "fits": "教学最核心",
+  "prompt": "用【3D 倾斜扫描】",
+  "duration": 3.47,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "screenshot",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 U2",
+  "tier": "free",
+  "license": "MIT"
+}

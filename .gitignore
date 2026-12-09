@@ -1,0 +1,6 @@
+out/
+.frames/
+__pycache__/
+.DS_Store
+libs/kits/.build/
+libs/kits/fonts/

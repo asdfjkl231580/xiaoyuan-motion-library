@@ -1,0 +1,28 @@
+{
+  "id": "NV-06",
+  "name": "顶部分段进度条",
+  "scene": "nav",
+  "description": "最上方一条蓝到珊瑚的渐层进度条，分 5 段，跟着时间往前长，章节名小字跟在条尾。",
+  "fits": "整支片子常驻，让人知道讲到哪了",
+  "prompt": "用【顶部分段进度条】",
+  "duration": 3.9,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 N2",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

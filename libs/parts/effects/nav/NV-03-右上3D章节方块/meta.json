@@ -1,0 +1,25 @@
+{
+  "id": "NV-03",
+  "name": "右上 3D 章节方块",
+  "scene": "nav",
+  "description": "右上角一个发光小方块，换章时像骰子一样往下翻一面，露出下一章的名字。占画面最少。",
+  "fits": "整支片子常驻，让人知道讲到第几章（共 6 章）",
+  "prompt": "用【右上 3D 章节方块】",
+  "duration": 3.47,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 N3",
+  "tier": "free",
+  "license": "MIT"
+}

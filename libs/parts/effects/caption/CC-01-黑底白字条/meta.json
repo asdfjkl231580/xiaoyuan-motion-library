@@ -1,0 +1,28 @@
+{
+  "id": "CC-01",
+  "name": "黑底白字条",
+  "scene": "caption",
+  "description": "方角黑条、白字，关键词珊瑚色。最杂志、最好读。",
+  "fits": "全片跟着口播走的字幕，关键词会变色",
+  "prompt": "用【黑底白字条】",
+  "duration": 2.57,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 C1",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ID-03",
+  "name": "粒子聚合成人",
+  "scene": "intro",
+  "description": "上百颗光点从四面八方飞来聚成一个圆，头像在圆里浮现；名字从模糊里凝出来、迸出星火，最后出标语。",
+  "fits": "开场之后的自我介绍，让人记住你是谁。",
+  "prompt": "用【粒子聚合成人】做自我介绍，头像用「{avatar}」，招呼语「{greeting}」，名字「{name}」，标语「{slogan}」",
+  "duration": 4,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "高级"
+  ],
+  "tags": [
+    "粒子",
+    "头像",
+    "名字"
+  ],
+  "params": [
+    {
+      "id": "avatar",
+      "type": "string",
+      "label": "头像图片路径",
+      "default": "assets/placeholder/avatar.svg"
+    },
+    {
+      "id": "greeting",
+      "type": "string",
+      "label": "招呼语",
+      "default": "你们好，我是"
+    },
+    {
+      "id": "name",
+      "type": "string",
+      "label": "名字（2–4 个字最好看）",
+      "default": "名字"
+    },
+    {
+      "id": "slogan",
+      "type": "string",
+      "label": "标语",
+      "default": "这里只讲普通人用得上的 AI"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "教学选片 I3",
+  "tier": "free",
+  "license": "MIT"
+}

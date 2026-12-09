@@ -1,0 +1,63 @@
+{
+  "id": "DG-01",
+  "name": "柱子长出来",
+  "scene": "diagram",
+  "description": "几根柱子从底线一根接一根长出来，数字骑在柱子顶上一路往上跳；最高的（或你指定的）那根是主色、发着光，长完顶上迸出星火。",
+  "fits": "几个数字放在一起比大小：各平台的播放量、每个月的成绩。2–7 根。",
+  "prompt": "用【柱子长出来】，标题「{title}」，柱子是「{bars}」，单位「{unit}」，突出第「{highlight}」根",
+  "duration": 4.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "图表",
+    "柱状图",
+    "数字"
+  ],
+  "params": [
+    {
+      "id": "title",
+      "type": "string",
+      "label": "标题",
+      "default": "同一条视频，四个平台的播放量"
+    },
+    {
+      "id": "bars",
+      "type": "string",
+      "label": "每根写成 名称:数值，用 | 隔开",
+      "default": "甲平台:1200|乙平台:860|丙平台:3400|丁平台:540"
+    },
+    {
+      "id": "unit",
+      "type": "string",
+      "label": "数字后面的单位（可留空）",
+      "default": ""
+    },
+    {
+      "id": "highlight",
+      "type": "string",
+      "label": "突出第几根；不填就突出最高的",
+      "default": ""
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "label": "每一项出现的秒数，用 | 隔开；不填就按固定间隔出",
+      "default": "",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 柱子长出来",
+  "tier": "free",
+  "license": "MIT"
+}

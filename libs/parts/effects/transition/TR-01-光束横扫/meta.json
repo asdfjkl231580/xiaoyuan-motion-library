@@ -1,0 +1,25 @@
+{
+  "id": "TR-01",
+  "name": "光束横扫",
+  "scene": "transition",
+  "description": "一道白色光束斜著横扫过画面，扫过的地方旧画面消失、新章节标题出现。最干净俐落。",
+  "fits": "从上一章切到下一章的那一下",
+  "prompt": "用【光束横扫】",
+  "duration": 1.9,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 T1",
+  "tier": "free",
+  "license": "MIT"
+}

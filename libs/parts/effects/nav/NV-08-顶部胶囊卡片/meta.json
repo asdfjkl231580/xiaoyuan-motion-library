@@ -1,0 +1,28 @@
+{
+  "id": "NV-08",
+  "name": "顶部胶囊卡片",
+  "scene": "nav",
+  "description": "5 个白色小卡片排在顶部，当前那个变成珊瑚色并浮起来，像在切换分页。",
+  "fits": "整支片子常驻，让人知道讲到哪了",
+  "prompt": "用【顶部胶囊卡片】",
+  "duration": 4.17,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 N4",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

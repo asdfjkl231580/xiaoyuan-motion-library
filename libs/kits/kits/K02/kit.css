@@ -1,0 +1,12 @@
+/* K02 彩窗玻璃 */
+.k02 { font-family: 'Noto Serif SC', serif; color: #f6efe0; background: #060308; }
+.k02 .wall { position: absolute; inset: 0; background-image: linear-gradient(#ffffff06 2px, transparent 2px), linear-gradient(90deg, #ffffff05 2px, transparent 2px); background-size: 120px 60px; }
+.k02 .h { font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif; font-weight: 700; color: #ffe7a8; white-space: nowrap; text-shadow: 0 3px 0 #6b4a12, 0 0 30px #ffd98a66; }
+.k02 .lat { font-family: 'Playfair Display', serif; letter-spacing: .5em; color: #c9b891; white-space: nowrap; }
+.k02 .rom { font-family: 'Playfair Display', serif; color: #8a7d68; white-space: nowrap; }
+.k02 .cen { width: 1920px; text-align: center; }
+.k02 .rule { position: absolute; height: 2px; background: #6b5d44; transform-origin: 0 50%; }
+.k02 b { color: #ffd24a; font-weight: 900; display: inline-block; text-shadow: 0 0 30px #f5a623; }
+.k02 .sub { font-size: 58px; font-weight: 700; color: #f6efe0; text-shadow: 0 2px 0 #000, 0 0 12px #000; }
+.k02 .sub::before, .k02 .sub::after { content: "◆"; font-size: 18px; color: #c9a23a; margin: 0 22px; position: relative; top: -10px; }
+.k02 .hl { position: absolute; border: 5px solid #ffd24a; box-shadow: 0 0 0 4px #1a1210, 0 0 40px #f5a623; }

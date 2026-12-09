@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小源破圈 6 大全新视觉风格实验场（彻底跳出暗黑霓虹框架）</title>
+<style>
+  :root { --bg: #0B0D12; --card: #141824; --line: #262E42; --tx: #F8FAFC; --mut: #94A3B8; --ok: #22C55E; --bl: #3D8BFF; --gold: #FFB800; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font-family: "PingFang SC", -apple-system, sans-serif; }
+  header, main, footer { max-width: 1560px; margin: auto; padding: 18px 24px; }
+  header { padding-top: 30px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 8px; font-size: 28px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .badge { font-size: 13px; padding: 4px 14px; border-radius: 999px; background: rgba(255,184,0,0.16); border: 1px solid rgba(255,184,0,0.5); color: var(--gold); }
+  header p { color: var(--mut); font-size: 14.5px; line-height: 1.75; margin: 4px 0; }
+
+  section { margin-top: 28px; padding: 20px; border-radius: 20px; background: rgba(255,255,255,0.025); border: 1px solid var(--line); }
+  .shead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .shead h2 { margin: 0; font-size: 22px; }
+  .shead .meta { font-size: 13.5px; color: var(--gold); font-weight: 600; }
+  .sdesc { color: var(--mut); font-size: 14px; margin: 0 0 16px; line-height: 1.6; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 640px), 1fr)); gap: 20px; }
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .card[data-v="ok"]  { border-color: var(--ok); }
+  .card[data-v="alt"] { border-color: var(--bl); }
+  .card[data-v="no"]  { opacity: 0.42; }
+
+  .chead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .chead h3 { margin: 0; font-size: 16px; }
+  .chead h3 b { color: var(--gold); margin-right: 8px; }
+  .acts { display: flex; gap: 8px; }
+  .acts button { background: #1D2438; color: #E2E8F0; border: 1px solid #303C5C; border-radius: 7px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .acts button:hover { border-color: var(--gold); color: var(--gold); }
+
+  .sbox { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,0.1); }
+  .sbox iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .desc { font-size: 13px; color: var(--mut); line-height: 1.55; }
+  .btns { display: flex; gap: 8px; }
+  .btns button { flex: 1; background: #1A2135; color: var(--tx); border: 1px solid #2E3B5C; border-radius: 8px; padding: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .card[data-v="ok"]  .ok  { background: var(--ok); border-color: var(--ok); color: #052E16; }
+  .card[data-v="alt"] .alt { background: var(--bl); border-color: var(--bl); color: #FFF; }
+  .card[data-v="no"]  .no  { background: #882626; border-color: #882626; color: #FFF; }
+
+  footer {
+    position: sticky; bottom: 0; z-index: 40;
+    background: rgba(11, 13, 18, 0.96); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line); display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  footer button#cp { background: linear-gradient(135deg, #FFB800, #FF5E45); color: #090D16; border: 0; border-radius: 10px; padding: 11px 22px; font-size: 15px; font-weight: 900; cursor: pointer; }
+  footer textarea { flex: 1; min-width: 240px; height: 42px; background: #0A0D16; color: var(--tx); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 12.5px; }
+
+  #modal { position: fixed; inset: 0; z-index: 100; display: none; background: rgba(3,5,10,0.94); backdrop-filter: blur(12px); align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 20px; }
+  #modal.open { display: flex; }
+  #modal .mbox { width: min(92vw, 1440px); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 2px solid var(--gold); background: #000; }
+  #modal iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #modal .mbar { display: flex; align-items: center; gap: 14px; }
+  #modal .mbar button { background: #1D253D; color: #FFF; border: 1px solid #38466B; border-radius: 8px; padding: 8px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>小源破圈 · 6 大全新视觉世界实验场 <span class="badge">0% Claude 暗黑网格 · 对标小红书 & YouTube 2026 爆款审美</span></h1>
+  <p>完全抛开「黑底 + 蓝橙霓虹发光」套路，直接调研小红书 / YouTube / B站头部知识博主最火的 <strong>6 种截然不同视觉世界观</strong>（复古报纸拼贴定格、iPad 学霸手绘白板、瑞士新粗野杂志撞色、Y2K 酸性液态金属、Apple 纯白发布会 Bento、新中式水墨 + 35mm 电影胶片）。</p>
+  <p>你可以挑出最击中你的 1–2 个「世界观」，我们再把那个世界观扩成完整 30 招素材库，和前面核准的 21 招科技/电影款形成<strong>双品牌皮肤体系</strong>！</p>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <button id="cp">复制我的风格选择</button>
+  <span id="st" style="color:var(--mut);font-size:13.5px;"></span>
+  <textarea id="out" readonly placeholder="点选你喜欢的全新风格，结果会自动汇总在这里"></textarea>
+</footer>
+
+<div id="modal">
+  <div class="mbar">
+    <span id="mTitle" style="font-size:18px;font-weight:700;color:var(--gold);"></span>
+    <button id="mReplay">↻ 从头重播</button>
+    <button id="mClose">✕ 关闭大屏</button>
+  </div>
+  <div class="mbox"><iframe id="mFrame"></iframe></div>
+</div>
+
+<script>
+const WORLDS = [
+  ["W1", "世界 1 · 📰 Vox / 纽约时报 · 复古报纸拼贴定格风", "小红书 & YouTube 深度认知/商业拆解顶流",
+    "彻底放弃丝滑 60fps 塑料感，采用泛黄新闻纸纹理 + 12fps 复古定格卡顿节奏 + 撕纸毛边 + 粗红马克笔手绘圈词 + 牛皮纸胶带拍立得，自带「知识分子纪录片」高级感。", [
+    ["W1_1", "头版头条撕报拼贴 + 胶带拍立得", "旧报分栏定格推镜 → 撕边大标题黄笔高亮 → 红马克笔手绘圆圈 → 真人拍立得带胶带贴入。"],
+    ["W1_2", "牛皮纸档案袋抽纸证物对比", "黑白旧案卡盖「淘汰」红章 vs 彩色新解卡配红图钉与手写黄色便利贴。"]
+  ]],
+  ["W2", "世界 2 · ✏️ iPad 学霸手绘白板 · 手抖涂鸦解说风", "小红书高收藏率干货/认知觉醒神器",
+    "干净奶白笔记本网格纸 + 真实手写字体（PF频凡胡涂体）+ SVG 实时一笔一划火柴人与曲线箭头 + 帧级微颤手抖滤镜 + 宽头荧光笔涂抹，亲切感与收藏欲爆棚。", [
+    ["W2_1", "实时手绘火柴人痛点图解", "网格纸上手绘小人、混乱涂鸦、蓝色大弯箭头与粉色荧光结论框，带真实手绘抖动感。"],
+    ["W2_2", "学霸三色荧光笔私房笔记", "手写体逐行落笔，配荧光黄/绿/粉三色实时扫划重点，像直接借了学霸的笔记本。"]
+  ]],
+  ["W3", "世界 3 · 🧱 瑞士新粗野主义 · 杂志社论撞色风", "商业锐评 / 犀利观点号降维审美",
+    "零渐变、零模糊、零霓虹发光！用纯白/酸橙黄/荧光橙/克莱因蓝 + 7px 粗黑硬框 + 硬阴影 + 上下高速跑马灯（Ticker Tape）+ 90° 硬切翻折，极度犀利有态度。", [
+    ["W3_1", "黑黄双跑马灯 + 粗黑框网格硬切", "上下双条高速滚动跑马灯 + 四块不对称撞色网格与黑白人物照硬核切入 + 90° 旋转红标。"],
+    ["W3_2", "纯黑白撞荧光橙印刷机对比表", "左右粗框硬碰硬对比，旧观念被斜向粗黑「DEPRECATED」封条重压盖死。"]
+  ]],
+  ["W4", "世界 4 · 🧪 Y2K 酸性液态金属 · 复古故障艺术风", "小红书年轻人 & AI 先锋圈强吸睛",
+    "荧光酸性绿 #CCFF00 + 电子品红 #FF00AA + 液态铬金属反光字体 + 扭曲波浪网格 + 复古 Win98 弹窗级联轰炸，比传统科技风叛逆 10 倍，信息流里一眼炸裂。", [
+    ["W4_1", "扭曲酸性绿网格 + 液态铬金属巨字", "Canvas 扭曲荧光绿波浪线 + Y2K 八角尖刺星芒高速旋转 + 液态镜面金属字登场。"],
+    ["W4_2", "Win98 复古报错连环弹窗 → 酸性接管", "CRT 电视扫描线 + 经典蓝条报错框三连弹窗 → 黑底荧光绿酸性大卡轰然接管。"]
+  ]],
+  ["W5", "世界 5 · 🫧 Apple 纯白发布会 · 极简光影与 Bento 便当盒", "从暗黑信息流里跳出来的极致通透感",
+    "彻底抛弃黑底！苹果官网级纯白留白（#F5F5F7）+ 细腻柔影 + 极黑排版 + Keynote「神奇移动」丝滑换词与 3D 软糖 Bento 卡片，贵气、克制、零视觉疲劳。", [
+    ["W5_1", "Apple Keynote 纯白神奇移动换词", "极简纯白舞台上，「更长。」平滑虚化隐退，渐变虹彩「更准。」如发布会般推镜浮现。"],
+    ["W5_2", "纯白柔影 5 格 Bento 便当盒", "五张苹果级圆角柔影卡片带弹性弹簧依次展开，主数据卡平滑聚焦微浮。"]
+  ]],
+  ["W6", "世界 6 · 🏮 新中式水墨金箔 + 35mm 电影胶片风", "最贴合小源「八字/心法/商道」的文化辨识度",
+    "宣纸纹理 + Canvas 实时水墨晕染 + 苍劲毛笔书法（Aa剑豪体）+ 朱红篆刻印章；以及 2.39:1 宽银幕电影黑边 + 暖色胶片漏光 + 35mm 胶片颗粒独白。", [
+    ["W6_1", "宣纸水墨实时晕染 + 书法挥毫落印", "Canvas 18 处墨迹在宣纸上自然晕开 → 苍劲毛笔字逐字破雾挥毫 → 朱红「小源印记」重落。"],
+    ["W6_2", "35mm 电影宽银幕胶片独白", "2.39:1 宽银幕黑边缓缓合拢 + 暖橘胶片漏光扫过真人实拍 + 中英双语电影级台词。"]
+  ]]
+];
+
+const KEY = "xiaoyuan-6worlds-v1";
+let PICKS = {};
+try { PICKS = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+
+const mainEl = document.getElementById("main"), stEl = document.getElementById("st"), outEl = document.getElementById("out");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const f = e.target;
+  if (e.isIntersecting) { const u = `demo.html?id=${f.dataset.id}`; if (f.getAttribute("src") !== u) f.setAttribute("src", u); }
+  else if (f.getAttribute("src")) f.removeAttribute("src");
+}), { rootMargin: "220px" });
+
+WORLDS.forEach(([wk, title, meta, sdesc, items]) => {
+  const sec = document.createElement("section");
+  sec.innerHTML = `<div class="shead"><h2>${title}</h2><span class="meta">★ ${meta}</span></div><p class="sdesc">${sdesc}</p><div class="grid"></div>`;
+  const grid = sec.querySelector(".grid");
+  items.forEach(([id, name, desc]) => {
+    const c = document.createElement("div");
+    c.className = "card"; c.dataset.id = id; if (PICKS[id]) c.dataset.v = PICKS[id];
+    c.innerHTML = `
+      <div class="chead"><h3><b>${id}</b>${name}</h3><div class="acts"><button class="rp">↻ 重播</button><button class="zm">⤢ 大屏</button></div></div>
+      <div class="sbox"><iframe data-id="${id}"></iframe></div>
+      <div class="desc">${desc}</div>
+      <div class="btns"><button class="ok">喜欢这种风格</button><button class="alt">备选</button><button class="no">不适合</button></div>`;
+    const ifr = c.querySelector("iframe");
+    c.querySelector(".rp").onclick = () => { if (ifr.contentWindow && ifr.contentWindow.replay) ifr.contentWindow.replay(); else ifr.src = `demo.html?id=${id}&r=${Date.now()}`; };
+    c.querySelector(".zm").onclick = () => openModal(id, `${title.split("·")[1]} · ${name}`);
+    ["ok", "alt", "no"].forEach(v => c.querySelector("." + v).onclick = () => {
+      if (c.dataset.v === v) { delete c.dataset.v; delete PICKS[id]; } else { c.dataset.v = v; PICKS[id] = v; }
+      try { localStorage.setItem(KEY, JSON.stringify(PICKS)); } catch (e) {}
+      update();
+    });
+    grid.appendChild(c); io.observe(ifr);
+  });
+  mainEl.appendChild(sec);
+});
+
+function buildText() {
+  const L = { ok: "喜欢", alt: "备选", no: "不适合" };
+  return "6大破圈新风格我的选择：\n" + WORLDS.map(([_, t, __, ___, items]) =>
+    t + "：" + items.map(([id, n]) => `${id}${n}(${PICKS[id] ? L[PICKS[id]] : "未选"})`).join("、")
+  ).join("\n");
+}
+function update() {
+  const n = Object.keys(PICKS).length, ok = Object.values(PICKS).filter(v => v === "ok").length;
+  stEl.textContent = `已评 ${n} / 12（喜欢 ${ok} 个）`;
+  outEl.value = buildText();
+}
+document.getElementById("cp").onclick = async () => {
+  update(); outEl.select();
+  try { await navigator.clipboard.writeText(outEl.value); stEl.textContent = "✓ 已复制，粘贴回对话即可！"; }
+  catch (e) { document.execCommand("copy"); stEl.textContent = "✓ 已全选，请按 Cmd+C 复制"; }
+};
+const modal = document.getElementById("modal"), mFrame = document.getElementById("mFrame"), mTitle = document.getElementById("mTitle");
+function openModal(id, t) { mTitle.textContent = t; mFrame.src = `demo.html?id=${id}`; modal.classList.add("open"); }
+document.getElementById("mReplay").onclick = () => { if (mFrame.contentWindow && mFrame.contentWindow.replay) mFrame.contentWindow.replay(); };
+document.getElementById("mClose").onclick = () => { modal.classList.remove("open"); mFrame.removeAttribute("src"); };
+modal.onclick = e => { if (e.target === modal) document.getElementById("mClose").click(); };
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "id": "CC-05",
+  "name": "底部字幕条",
+  "scene": "caption",
+  "description": "画面下方一条半透明深色圆角条，字幕一句一句换，不抢画面。",
+  "fits": "全片跟着口播走的字幕，叠在正文画面上面用。",
+  "prompt": "用【底部字幕条】，字幕是「{lines}」，每句开始的秒数是「{times}」，最后在第「{end}」秒收掉",
+  "duration": 5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "常驻",
+    "字幕"
+  ],
+  "params": [
+    {
+      "id": "lines",
+      "type": "string",
+      "label": "字幕，一句一段，用 | 隔开",
+      "default": "现在不会用 GitHub|就像十年前|不会用智能手机"
+    },
+    {
+      "id": "times",
+      "type": "string",
+      "label": "每句开始的秒数，用 | 隔开；不填就每 1.4 秒一句做演示",
+      "default": ""
+    },
+    {
+      "id": "end",
+      "type": "string",
+      "label": "最后一句收掉的秒数；不填就停在最后",
+      "default": ""
+    },
+    {
+      "id": "lift",
+      "type": "string",
+      "label": "离底边多高（vmin）",
+      "default": "12",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 底部字幕条",
+  "tier": "free",
+  "license": "MIT",
+  "overlay": true
+}

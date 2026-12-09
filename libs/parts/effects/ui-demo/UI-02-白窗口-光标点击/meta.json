@@ -1,0 +1,25 @@
+{
+  "id": "UI-02",
+  "name": "白窗口 + 光标点击",
+  "scene": "ui-demo",
+  "description": "一个白色软件窗口，光标真的移过去点搜索框、打字，再点“安装”，点到的地方有蓝色涟漪。最像真的在操作。",
+  "fits": "教学最核心的画面",
+  "prompt": "用【白窗口 + 光标点击】",
+  "duration": 3.67,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 U1",
+  "tier": "free",
+  "license": "MIT"
+}

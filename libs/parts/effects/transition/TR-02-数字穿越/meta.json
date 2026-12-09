@@ -1,0 +1,50 @@
+{
+  "id": "TR-02",
+  "name": "数字穿越",
+  "scene": "transition",
+  "description": "巨大的章节号从远处冲向镜头，大到填满画面、穿过去，背后就是新章节的标题。",
+  "fits": "每一章开头的转场，一出来就知道进了第几章。",
+  "prompt": "用【数字穿越】转场，数字「{number}」，小字「{kicker}」，章节标题「{title}」",
+  "duration": 3,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [
+    "章节",
+    "大数字",
+    "速度"
+  ],
+  "params": [
+    {
+      "id": "number",
+      "type": "string",
+      "label": "大数字",
+      "default": "03"
+    },
+    {
+      "id": "kicker",
+      "type": "string",
+      "label": "小字",
+      "default": "第 3 章"
+    },
+    {
+      "id": "title",
+      "type": "string",
+      "label": "章节标题",
+      "default": "看懂界面"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "教学选片 T2",
+  "tier": "free",
+  "license": "MIT"
+}

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小源真 3D 脑洞实验室 · 30 种 Three.js 进阶特效展厅</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #090C12; color: #F1F5F9;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    padding: 28px 34px 110px;
+  }
+  .wrap { max-width: 1560px; margin: 0 auto; }
+  .hero { border-bottom: 1px solid rgba(255,255,255,0.09); padding-bottom: 20px; margin-bottom: 24px; }
+  .hero h1 { font-size: 32px; font-weight: 900; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .pill { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: rgba(249,115,22,0.18); color: #FDBA74; border: 1px solid rgba(249,115,22,0.45); font-weight: 800; }
+  .pill.bl { background: rgba(56,189,248,0.16); color: #7DD3FC; border-color: rgba(56,189,248,0.4); }
+  .hero p { margin-top: 10px; font-size: 14px; color: #94A3B8; line-height: 1.65; max-width: 1080px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .fbtn {
+    border: 1px solid rgba(255,255,255,0.14); background: #131926; color: #CBD5E1;
+    padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .fbtn.active { background: #F97316; color: #09090B; border-color: #FB923C; }
+
+  .sec { margin-bottom: 34px; }
+  .sec-title { font-size: 20px; font-weight: 900; color: #F8FAFC; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .sec-sub { font-size: 13px; color: #64748B; font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; }
+  .card { background: #111622; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .chead { padding: 11px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .cid { font-family: Menlo, monospace; font-size: 12px; font-weight: 900; padding: 3px 7px; border-radius: 6px; background: #F97316; color: #09090B; }
+  .cname { font-size: 15px; font-weight: 800; color: #FFF; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .media { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; overflow: hidden; cursor: pointer; }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+  .media:hover img { transform: scale(1.03); }
+  .play-badge {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    padding: 8px 18px; border-radius: 999px; background: rgba(15,23,42,0.82); color: #FFF;
+    border: 1px solid rgba(255,255,255,0.28); font-size: 13px; font-weight: 900;
+    backdrop-filter: blur(6px); opacity: 0.92; pointer-events: none;
+  }
+  .media iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .cbody { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .desc { font-size: 13px; color: #94A3B8; line-height: 1.5; min-height: 38px; }
+  .acts { display: flex; gap: 6px; }
+  .abtn { flex: 1; border: 1px solid rgba(255,255,255,0.14); background: #192234; color: #E2E8F0; padding: 7px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .abtn:hover { background: #24324D; }
+  .abtn.pri { background: #F97316; color: #09090B; border-color: #FB923C; }
+  .votes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .vbtn { border: 1px solid rgba(255,255,255,0.11); background: #161E2E; color: #94A3B8; padding: 7px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .vbtn.on-yes { background: #10B981; color: #052E16; border-color: #34D399; }
+  .vbtn.on-mid { background: #F59E0B; color: #09090B; border-color: #FBBF24; }
+  .vbtn.on-no  { background: #EF4444; color: #FFF; border-color: #F87171; }
+
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: rgba(9,12,18,0.95); backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.12); padding: 14px 34px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .copy-btn { padding: 11px 22px; border-radius: 12px; border: 0; background: #F97316; color: #09090B; font-size: 14px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+  .summary { flex: 1; font-size: 12px; color: #94A3B8; font-family: Menlo, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  #modal {
+    position: fixed; inset: 0; background: rgba(4,6,12,0.94); z-index: 999;
+    display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 20px;
+  }
+  #modal.open { display: flex; }
+  #mBox { width: min(92vw, 1380px); aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.18); background: #000; }
+  #mBox iframe { width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>小源真 3D 脑洞实验室 · 30 种进阶特效 <span class="pill">6 大脑洞维度 × 5 招 = 30 种零重复</span> <span class="pill bl">点击任意卡片即时 60fps 真 3D 播放</span></h1>
+    <p>为防止同时开 30 个 WebGL 引擎卡死浏览器，画廊默认展示每招真实渲染的高清峰值画面，<b>点击任意卡片即可秒切实时 60fps 真 3D 播放</b>，点「⤢ 大屏剧场」可拖动时间条逐帧细看光影与物理动画。挑出最击中你的招式，一键复制发给我即可并入母库！</p>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="fbtn active" data-g="all">全部 30 招</button>
+    <button class="fbtn" data-g="A">A · 物理机关与因果隐喻 (5)</button>
+    <button class="fbtn" data-g="B">B · 微缩建筑与商业世界 (5)</button>
+    <button class="fbtn" data-g="C">C · 3D 空间数据与金融 (5)</button>
+    <button class="fbtn" data-g="D">D · 产品解构与装置艺术 (5)</button>
+    <button class="fbtn" data-g="E">E · 科幻粒子与宇宙动力 (5)</button>
+    <button class="fbtn" data-g="F">F · 电影镜头与超现实空间 (5)</button>
+  </div>
+
+  <div id="mount"></div>
+</div>
+
+<div class="dock">
+  <button class="copy-btn" id="copyBtn">📋 复制我的 30 种 3D 脑洞选择</button>
+  <span id="stat" style="font-size:14px;font-weight:900;flex-shrink:0;">已选入母库 0 / 30</span>
+  <div class="summary" id="summary">点击卡片下方「收入母库 / 备选 / 不要」即可自动汇总...</div>
+</div>
+
+<div id="modal">
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+    <span id="mTitle" style="font-size:18px;font-weight:900;"></span>
+    <span style="font-size:13px;color:#94A3B8;">拖帧：</span>
+    <input id="mRange" type="range" min="0" max="5.6" step="0.05" value="0" style="width:220px;accent-color:#F97316;">
+    <button class="fbtn" id="mReplay">↻ 重播</button>
+    <button class="fbtn" id="mClose">✕ 关闭</button>
+  </div>
+  <div id="mBox"><iframe id="mFrame"></iframe></div>
+</div>
+
+<script>
+const GROUPS = [
+  {
+    g: 'A', title: '维度 A · 物理机关 & 因果隐喻', sub: '用真实 3D 物理规则把商业/认知底层讲透',
+    items: [
+      { id: 'X01', name: '3D 高尔顿弹珠概率机', desc: '金属钉柱阵 + 105 颗橙白 3D 弹珠物理碰撞弹跳，自然掉入 5 档流量分桶。' },
+      { id: 'X02', name: '3D 多米诺骨牌连锁引爆', desc: '26 块厚实白橙 3D 骨牌沿 S 弯依次推倒，小选题连锁砸倒 4 米高千万爆款巨牌。' },
+      { id: 'X03', name: '3D 精密齿轮咬合复利引擎', desc: '7 枚真实齿牙金属/机械橙 3D 齿轮严丝合缝反向咬合传动，演绎多模块协同。' },
+      { id: 'X04', name: '3D 巨型物理杠杆翘起巨石', desc: '橙色 AI 小立方砸向长臂支点，瞬间将 10 倍重灰色巨石高高弹飞空中翻滚。' },
+      { id: 'X05', name: '3D 沙漏时间粒子流逝漏斗', desc: '双层玻璃沙漏 + 800 颗发光金色 3D 粒子穿颈滴落，底部逐渐堆起实体金沙丘。' }
+    ]
+  },
+  {
+    g: 'B', title: '维度 B · 微缩建筑 & 商业世界', sub: '造一座有光影斜影的微缩 3D 商业帝国',
+    items: [
+      { id: 'X06', name: '3D 微缩商业园区航拍生长', desc: '绿底微缩地图上三座厂房拔地而起，悬浮白色 3D 数据牌在屋顶投下清晰斜影。' },
+      { id: 'X07', name: '3D 玻璃摩天楼集群数据城市', desc: '49 座半透明玻璃 + 发光橙核摩天大楼拔地冲天，360° 低空航拍环绕穿梭。' },
+      { id: 'X08', name: '3D 立体阶梯金字塔晋升路径', desc: '5 级白橙 3D 台阶依次升高，发光能量球抛物线逐级跃升登顶「超级个体」。' },
+      { id: 'X09', name: '3D 环形体育场聚光灯舞台', desc: '四层环形看台 + 4 束体积蓝光汇集中央 3D 悬浮八面体金钻，王牌产品发布绝杀。' },
+      { id: 'X10', name: '3D 跨海斜拉大桥流光通车', desc: '高耸机械橙斜拉桥塔 + 钢缆阵列，发光流光车队飞驰跨海连通两岸。' }
+    ]
+  },
+  {
+    g: 'C', title: '维度 C · 3D 空间数据 & 金融核爆', sub: '彻底干翻平面折线图和 PPT 柱状图',
+    items: [
+      { id: 'X11', name: '3D 玻璃圆柱液体注水仪', desc: '5 根透明玻璃试管柱，五色 3D 能量液面依次咕嘟涨满，直观对比留存断层。' },
+      { id: 'X12', name: '3D 立体地形山脉热力曲面', desc: '36×36 网格 3D 峰峦动态拔起，按海拔渐变青→黄→火红，主峰插旗锚定红利。' },
+      { id: 'X13', name: '3D 空间丝带指数飞升航道', desc: '粗壮橙色 3D 管道曲线贴着三维网格墙一路垂直冲天，球形光头领跑复利拐点。' },
+      { id: 'X14', name: '3D 机械翻牌大屏矩阵墙', desc: '18 块带中轴的机场机械翻牌波浪式 180° 翻转，铿锵亮出核心金句矩阵。' },
+      { id: 'X15', name: '3D 甜甜圈环形切片饼图爆裂', desc: '4 块倒角厚重 3D 扇片立体旋转，最大占比的橙色核心扇片沿半径轰然滑出。' }
+    ]
+  },
+  {
+    g: 'D', title: '维度 D · 产品解构 & 3D 装置艺术', sub: '对标苹果发布会与工业设计大片',
+    items: [
+      { id: 'X16', name: '3D 魔方九宫格拆散重组', desc: '27 块白橙炭灰 3D 方块空中炸开自转，再伴随弹簧惯性“咔哒”拼回完整魔方。' },
+      { id: 'X17', name: '3D 全息玻璃魔镜多层折射', desc: '5 块悬浮磨砂玻璃棱镜沿轴微转，白光激光穿透折射出 6 道七彩内容光谱。' },
+      { id: 'X18', name: '3D 精装书页立体翻折知识库', desc: '厚实 3D 精装书摊开在棚拍桌面，8 页实体白橙书页依次凌空平滑翻过。' },
+      { id: 'X19', name: '3D 金属手机模型 + UI 弹层', desc: '真 3D 金属边框手机悬停旋转，屏幕内 3 张高清战绩卡片沿 Z 轴错落悬浮弹出。' },
+      { id: 'X20', name: '3D 保险箱金属转盘密码解锁', desc: '厚重工业金属 3D 保险箱，金色机械转盘旋转对齐，大门缓开炸出内部金光。' }
+    ]
+  },
+  {
+    g: 'E', title: '维度 E · 科幻粒子 & 宇宙动力学', sub: '电影级空间粒子物理，零廉价荧光味',
+    items: [
+      { id: 'X21', name: '3D 星系旋臂粒子黑洞引力', desc: '2,400 颗蓝橙渐变 3D 粒子组成三旋臂星系高速公转，镜头俯冲穿越金色吸积盘。' },
+      { id: 'X22', name: '3D DNA 双螺旋信息链旋转', desc: '蓝橙双股发光螺旋 + 28 对金属碱基横梁在深空优雅旋转，讲底层基因绝杀。' },
+      { id: 'X23', name: '3D 神经网络脉冲脑核矩阵', desc: '64 颗悬浮三维节点 + 140 条突触连线组成 3D 脑球，14 颗橙色高能光点穿梭。' },
+      { id: 'X24', name: '3D 粒子流体波浪能量海洋', desc: '676 根发光 3D 立柱随双正弦波实时起伏，形成极具节奏感的三维数据海浪。' },
+      { id: 'X25', name: '3D 空间虫洞光环超光速穿行', desc: '28 道橙/蓝/紫六边形 3D 时空隧道光环迎面高速飞掠，强冲击转场神技。' }
+    ]
+  },
+  {
+    g: 'F', title: '维度 F · 电影镜头 & 超现实空间', sub: '把 3D 空间玩成导演级视觉大片',
+    items: [
+      { id: 'X26', name: '3D 无限回廊白橙拱门穿行', desc: '12 道白橙巨型立体拱门排成无尽隧道，镜头一镜到底连续穿门直达终点标牌。' },
+      { id: 'X27', name: '3D 实体巨字石碑 + 太阳扫影', desc: '「破局思维」四座厚重 3D 雕塑方碑矗立广场，头顶太阳移动扫出长长动态斜影。' },
+      { id: 'X28', name: '3D 雷达波纹地形扫描探测', desc: '深色三维网格盆地中心扩散发光扫描环，逐个点亮 5 处红色立体盲区坐标柱。' },
+      { id: 'X29', name: '3D 悬浮孤岛 + 粒子瀑布景观', desc: '倒锥岩石浮空岛载着低模小屋缓缓自转，悬崖边缘 320 颗蓝白粒子瀑布倾泻。' },
+      { id: 'X30', name: '3D 巨型时钟表盘时间加速', desc: '厚重金属立体表盘 + 橙色指针指数级疯狂飞转，视觉化演绎「10 倍省时间」。' }
+    ]
+  }
+];
+
+const votes = {};
+let curGroup = 'all';
+let activeInlineCard = null;
+const mount = document.getElementById('mount');
+
+function updateDock() {
+  const all = GROUPS.flatMap(x => x.items);
+  const yes = all.filter(x => votes[x.id] === 'yes');
+  const mid = all.filter(x => votes[x.id] === 'mid');
+  document.getElementById('stat').textContent = `已选入母库 ${yes.length} / 30`;
+  const txt = [
+    '小源真 3D 脑洞实验室（30 选）定稿：',
+    '【收入母库】：' + (yes.length ? yes.map(x => `${x.id}(${x.name})`).join('、') : '无'),
+    '【备选】：' + (mid.length ? mid.map(x => `${x.id}(${x.name})`).join('、') : '无')
+  ].join('\n');
+  document.getElementById('summary').textContent = txt.replace(/\n/g, ' | ');
+  document.getElementById('copyBtn').dataset.text = txt;
+}
+
+function activateInline(mediaEl, id) {
+  // Keep at most 1 inline live WebGL canvas so browser stays silky 60fps!
+  if (activeInlineCard && activeInlineCard.el !== mediaEl) {
+    activeInlineCard.el.innerHTML = `<img src="thumbs/${activeInlineCard.id}.jpg"><div class="play-badge">▶ 点击实时 3D 播放</div>`;
+  }
+  mediaEl.innerHTML = `<iframe src="stage3d.html?id=${id}"></iframe>`;
+  activeInlineCard = { el: mediaEl, id };
+}
+
+function render() {
+  activeInlineCard = null;
+  mount.innerHTML = '';
+  GROUPS.filter(g => curGroup === 'all' || g.g === curGroup).forEach(g => {
+    const sec = document.createElement('div');
+    sec.className = 'sec';
+    sec.innerHTML = `<div class="sec-title">${g.title} <span class="sec-sub">· ${g.sub}</span></div><div class="grid"></div>`;
+    const grid = sec.querySelector('.grid');
+    g.items.forEach(it => {
+      const c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = `
+        <div class="chead"><span class="cid">${it.id}</span><span class="cname">${it.name}</span></div>
+        <div class="media"><img src="thumbs/${it.id}.jpg" alt="${it.name}"><div class="play-badge">▶ 点击实时 3D 播放</div></div>
+        <div class="cbody">
+          <div class="desc">${it.desc}</div>
+          <div class="acts">
+            <button class="abtn" data-a="live">▶ 卡片内 3D 播放</button>
+            <button class="abtn pri" data-a="full">⤢ 全屏剧场</button>
+          </div>
+          <div class="votes">
+            <button class="vbtn ${votes[it.id]==='yes'?'on-yes':''}" data-v="yes">收入母库</button>
+            <button class="vbtn ${votes[it.id]==='mid'?'on-mid':''}" data-v="mid">备选</button>
+            <button class="vbtn ${votes[it.id]==='no'?'on-no':''}" data-v="no">不要</button>
+          </div>
+        </div>`;
+      const media = c.querySelector('.media');
+      media.onclick = () => { if (!media.querySelector('iframe')) activateInline(media, it.id); };
+      c.querySelector('[data-a="live"]').onclick = () => activateInline(media, it.id);
+      c.querySelector('[data-a="full"]').onclick = () => openModal(it);
+      c.querySelectorAll('.vbtn').forEach(b => b.onclick = () => {
+        const v = b.dataset.v;
+        votes[it.id] = votes[it.id] === v ? null : v;
+        c.querySelectorAll('.vbtn').forEach(x => x.className = 'vbtn');
+        if (votes[it.id]) b.classList.add('on-' + votes[it.id]);
+        updateDock();
+      });
+      grid.appendChild(c);
+    });
+    mount.appendChild(sec);
+  });
+}
+
+const modal = document.getElementById('modal'), mFrame = document.getElementById('mFrame'), mRange = document.getElementById('mRange');
+function openModal(it) {
+  document.getElementById('mTitle').textContent = `${it.id} · ${it.name}`;
+  mRange.value = 0;
+  mFrame.src = `stage3d.html?id=${it.id}`;
+  modal.classList.add('open');
+}
+document.getElementById('mClose').onclick = () => { modal.classList.remove('open'); mFrame.src = 'about:blank'; };
+document.getElementById('mReplay').onclick = () => { try { mFrame.contentWindow.replay(); } catch {} };
+mRange.oninput = () => { try { mFrame.contentWindow.__seekTo(parseFloat(mRange.value)); } catch {} };
+document.querySelectorAll('#filters .fbtn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#filters .fbtn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); curGroup = b.dataset.g; render();
+});
+document.getElementById('copyBtn').onclick = (e) => {
+  navigator.clipboard?.writeText(e.target.dataset.text || '');
+  e.target.textContent = '✓ 已复制！粘贴发给我即可';
+  setTimeout(() => e.target.textContent = '📋 复制我的 30 种 3D 脑洞选择', 1800);
+};
+render(); updateDock();
+</script>
+</body>
+</html>

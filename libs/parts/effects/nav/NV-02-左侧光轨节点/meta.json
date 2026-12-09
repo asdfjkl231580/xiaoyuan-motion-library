@@ -1,0 +1,25 @@
+{
+  "id": "NV-02",
+  "name": "左侧光轨节点",
+  "scene": "nav",
+  "description": "画面左边一条发光竖线串起 6 个节点，讲到哪一章，那个节点放大、外圈扩散光环，名字在旁边亮起。",
+  "fits": "整支片子常驻，让人知道讲到第几章（共 6 章）",
+  "prompt": "用【左侧光轨节点】",
+  "duration": 3.67,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 N2",
+  "tier": "free",
+  "license": "MIT"
+}

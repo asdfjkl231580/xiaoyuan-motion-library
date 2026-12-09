@@ -1,0 +1,28 @@
+{
+  "id": "CM-03",
+  "name": "资料清单卡",
+  "scene": "comment",
+  "description": "一张白卡片“提示词 + 完整步骤 · 共 5 节”，五行目录一行行出现。让人知道留言能拿到什么。",
+  "fits": "“评论区留言出片，我把提示词整理给你”",
+  "prompt": "用【资料清单卡】",
+  "duration": 2.9,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 Q3",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ST-03",
+  "name": "描边数字填色",
+  "scene": "step",
+  "description": "先出现空心描边的大编号，再从下往上被主色灌满；旁边滑出这一步的标题和一行小字。",
+  "fits": "每一步开头的大编号：第一步、第二步、第三步。",
+  "prompt": "用【描边数字填色】，编号「{number}」，标题「{title}」，小字「{sub}」",
+  "duration": 3,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "步骤",
+    "大数字",
+    "填色"
+  ],
+  "params": [
+    {
+      "id": "number",
+      "type": "string",
+      "label": "编号",
+      "default": "01"
+    },
+    {
+      "id": "title",
+      "type": "string",
+      "label": "这一步的标题（2–5 个字）",
+      "default": "装上技能"
+    },
+    {
+      "id": "sub",
+      "type": "string",
+      "label": "小字（可留空）",
+      "default": "在技能库里搜一下，点安装"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "light-mag",
+    "dark-glow"
+  ],
+  "origin": "视频号选片 S3",
+  "tier": "free",
+  "license": "MIT"
+}

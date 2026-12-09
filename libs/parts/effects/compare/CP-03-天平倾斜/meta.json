@@ -1,0 +1,57 @@
+{
+  "id": "CP-03",
+  "name": "天平倾斜",
+  "scene": "compare",
+  "description": "一架天平，左边先落下一张卡，天平往左沉；右边再落下一张，天平晃了几下，最后往更重的那边沉下去，那张卡变成主色，下面弹出结论。",
+  "fits": "两样东西哪个更重要、更值得：给一个明确的取舍。",
+  "prompt": "用【天平倾斜】，左边「{left}」，右边「{right}」，更重的是「{heavier}」（left 或 right），结论「{verdict}」",
+  "duration": 4.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [
+    "对比",
+    "天平",
+    "取舍"
+  ],
+  "params": [
+    {
+      "id": "left",
+      "type": "string",
+      "label": "左边那张卡",
+      "default": "拍得好看"
+    },
+    {
+      "id": "right",
+      "type": "string",
+      "label": "右边那张卡",
+      "default": "讲得有用",
+      "optional": true
+    },
+    {
+      "id": "heavier",
+      "type": "string",
+      "label": "哪边更重：left 或 right",
+      "default": "right"
+    },
+    {
+      "id": "verdict",
+      "type": "string",
+      "label": "下面的结论（可留空）",
+      "default": "有用，比好看重要"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 天平倾斜",
+  "tier": "free",
+  "license": "MIT"
+}

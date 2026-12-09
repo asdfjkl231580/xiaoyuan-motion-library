@@ -1,0 +1,15 @@
+/* K06 瑞士大字 */
+.k06 { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-weight: 700; color: #000; background: #fff; }
+.k06.inv { color: #fff; background: #000; }
+.k06.redbg { color: #fff; background: #e30613; }
+.k06 .grid { position: absolute; inset: 0; background-image: linear-gradient(90deg, #00000012 1px, transparent 1px); background-size: 160px 100%; }
+.k06.inv .grid, .k06.redbg .grid { background-image: linear-gradient(90deg, #ffffff1c 1px, transparent 1px); }
+.k06 .id { position: absolute; left: 80px; top: 64px; font-size: 30px; letter-spacing: .04em; white-space: nowrap; }
+.k06 .cn { font-family: 'Noto Sans SC'; font-weight: 600; white-space: nowrap; }
+.k06 .hv { letter-spacing: -.06em; line-height: 1; white-space: nowrap; }
+.k06 .blk { position: absolute; background: #000; }
+.k06 .red { position: absolute; background: #e30613; }
+.k06 b { font-weight: 600; }
+.k06 .sub { font-family: 'Noto Sans SC'; font-weight: 600; font-size: 54px; bottom: 56px; width: fit-content; right: 0; margin: 0 auto; padding: 6px 30px; background: #000; color: #fff; }
+.k06.inv .sub { background: #fff; color: #000; }
+.k06 .hl { position: absolute; border: 8px solid #e30613; }

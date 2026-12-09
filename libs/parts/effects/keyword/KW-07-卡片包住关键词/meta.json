@@ -1,0 +1,43 @@
+{
+  "id": "KW-07",
+  "name": "卡片包住关键词",
+  "scene": "keyword",
+  "description": "一句话先出来，念到关键词的那一下，关键词后面弹出一张微微倾斜的白色小卡片把它包住，字变成主色并放大跳一下。",
+  "fits": "一句话里要人记住的那个词，跟着口播打点。一句可以标 1–2 个词。",
+  "prompt": "用【卡片包住关键词】，句子是「{text}」（关键词用方括号括起来），在第「{at}」秒点亮",
+  "duration": 3,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [
+    "关键词",
+    "卡片",
+    "打点"
+  ],
+  "params": [
+    {
+      "id": "text",
+      "type": "string",
+      "label": "句子，关键词用 [ ] 括起来",
+      "default": "靠的就是这个技能：[HyperFrames]"
+    },
+    {
+      "id": "at",
+      "type": "string",
+      "label": "每个关键词点亮的秒数，用 | 隔开",
+      "default": "0.7"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "light-mag",
+    "dark-glow"
+  ],
+  "origin": "视频号选片 K4",
+  "tier": "free",
+  "license": "MIT"
+}

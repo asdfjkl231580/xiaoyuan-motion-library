@@ -1,0 +1,28 @@
+{
+  "id": "CM-01",
+  "name": "评论框打字发送",
+  "scene": "comment",
+  "description": "一条评论输入框，自己打出“出片”，按发送变成“✓ 已发送”。",
+  "fits": "“评论区留言出片，我把提示词整理给你”",
+  "prompt": "用【评论框打字发送】",
+  "duration": 2.3,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 Q1",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

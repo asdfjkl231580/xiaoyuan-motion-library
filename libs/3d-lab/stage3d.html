@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'AliHealth'; src: url('assets/AliHealth-Bold.ttf') format('truetype'); font-weight: 900; }
+  @font-face { font-family: 'HouDiHei';  src: url('assets/HouDiHei.ttf') format('truetype'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #ECEFF3; }
+  #c { width: 100%; height: 100%; display: block; }
+  /* Clean cinematic bottom caption strip (matching factory aesthetic) */
+  #sub {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+    padding: 8px 26px; border-radius: 8px;
+    background: rgba(255,255,255,0.88); color: #1E293B;
+    font-family: 'AliHealth', 'PingFang SC', sans-serif;
+    font-size: clamp(14px, 1.9vw, 28px); font-weight: 900; letter-spacing: 1px;
+    box-shadow: 0 6px 24px rgba(15,23,42,0.12);
+    border: 1px solid rgba(15,23,42,0.08);
+    pointer-events: none; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="sub"></div>
+<script src="three.min.js"></script>
+<script src="assets/wall_textures.js"></script>
+<script src="scenes_3d.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const ID = q.get('id') || 'T3D_4';
+  const qt = q.get('t');
+
+  const canvas = document.getElementById('c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+
+  let curScene = null;
+  let playing = qt === null;
+  let elapsed = qt !== null ? parseFloat(qt) : 0;
+  let lastTs = null;
+  let DURATION = 6.2;
+
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    if (curScene && curScene.camera) {
+      curScene.camera.aspect = w / h;
+      curScene.camera.updateProjectionMatrix();
+    }
+  }
+  window.addEventListener('resize', () => { resize(); if (!playing && curScene) renderAt(elapsed); });
+
+  function renderAt(sec) {
+    if (!curScene) return;
+    const t = Math.max(0, Math.min(DURATION, sec));
+    curScene.update(t);
+    const subEl = document.getElementById('sub');
+    const caption = curScene.getCaption ? curScene.getCaption(t) : '';
+    subEl.textContent = caption;
+    subEl.style.display = caption ? 'block' : 'none';
+    renderer.render(curScene.scene, curScene.camera);
+  }
+
+  window.__seekTo = (sec) => { playing = false; elapsed = sec; renderAt(elapsed); };
+  window.seek = window.__seekTo;
+  window.replay = () => { elapsed = 0; lastTs = null; playing = true; };
+
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    if (!playing || !curScene) return;
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    elapsed += dt;
+    if (elapsed > DURATION + 0.8) elapsed = 0;
+    renderAt(elapsed);
+  }
+
+  document.fonts.ready.then(() => {
+    try {
+      if (!window.SCENES_3D || !window.SCENES_3D[ID]) throw new Error('Unknown 3D scene: ' + ID);
+      curScene = window.SCENES_3D[ID]();
+      if (curScene.duration) DURATION = curScene.duration;
+      const startWhenReady = () => {
+        if (curScene.readyCheck && !curScene.readyCheck()) {
+          return setTimeout(startWhenReady, 30);
+        }
+        resize();
+        renderAt(elapsed);
+        window.__ready = true;
+        requestAnimationFrame(loop);
+      };
+      startWhenReady();
+    } catch (e) {
+      document.body.innerHTML = `<pre style="color:#DC2626;padding:30px;font-size:20px">${ID}: ${e.stack || e.message}</pre>`;
+      console.error(e);
+    }
+  });
+</script>
+</body>
+</html>

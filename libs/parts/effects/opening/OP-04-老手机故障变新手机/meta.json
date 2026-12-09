@@ -1,0 +1,25 @@
+{
+  "id": "OP-04",
+  "name": "老手机故障变新手机",
+  "scene": "opening",
+  "description": "一台老按键手机出现，画面故障闪烁后变成智能手机，屏幕里亮起 GitHub。把“十年前的手机”直接演出来。",
+  "fits": "前 3 秒抓住人",
+  "prompt": "用【老手机故障变新手机】",
+  "duration": 3.6,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 H3",
+  "tier": "free",
+  "license": "MIT"
+}

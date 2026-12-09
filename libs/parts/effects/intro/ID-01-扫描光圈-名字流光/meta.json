@@ -1,0 +1,25 @@
+{
+  "id": "ID-01",
+  "name": "扫描光圈 + 名字流光",
+  "scene": "intro",
+  "description": "照片外面两圈虚线光环反向旋转，一道扫描光从上扫到下；右边“名字”带着流光打出来，下面一条光束画出标语。",
+  "fits": "爆点之后 5 秒",
+  "prompt": "用【扫描光圈 + 名字流光】",
+  "duration": 4.6,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "高级"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 I1",
+  "tier": "free",
+  "license": "MIT"
+}

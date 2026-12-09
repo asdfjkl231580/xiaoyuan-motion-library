@@ -1,0 +1,28 @@
+{
+  "id": "KW-06",
+  "name": "放大变色跳一下",
+  "scene": "keyword",
+  "description": "关键词变成珊瑚色，放大再弹回。最有节奏感，适合跟着口播打点。",
+  "fits": "一句话里要人记住的那个词",
+  "prompt": "用【放大变色跳一下】",
+  "duration": 1.6,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 K3",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

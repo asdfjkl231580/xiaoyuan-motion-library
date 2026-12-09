@@ -1,0 +1,56 @@
+{
+  "id": "ED-03",
+  "name": "关注按钮光爆",
+  "scene": "ending",
+  "description": "头像下面一句话和一个发光的「＋关注」按钮，光标点下去，按钮变成「✓ 已关注」，周围炸出一圈光点。",
+  "fits": "片尾的关注引导。",
+  "prompt": "用【关注按钮光爆】收尾，头像用「{avatar}」，一句话「{line}」，按钮「{button}」，点完变成「{done}」",
+  "duration": 3.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [
+    "关注",
+    "光标",
+    "粒子"
+  ],
+  "params": [
+    {
+      "id": "avatar",
+      "type": "string",
+      "label": "头像图片路径",
+      "default": "assets/placeholder/avatar.svg"
+    },
+    {
+      "id": "line",
+      "type": "string",
+      "label": "一句话",
+      "default": "关注我，下期见"
+    },
+    {
+      "id": "button",
+      "type": "string",
+      "label": "按钮文字",
+      "default": "＋ 关注"
+    },
+    {
+      "id": "done",
+      "type": "string",
+      "label": "点完后的文字",
+      "default": "✓ 已关注"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "教学选片 E2",
+  "tier": "free",
+  "license": "MIT"
+}

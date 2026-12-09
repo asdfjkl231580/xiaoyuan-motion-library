@@ -1,0 +1,17 @@
+{
+ "chapters": ["选题", "开头"],
+ "host": { "name": "阿青", "slogan": "每天一个写作小技巧" },
+ "segments": [
+  { "type": "hook", "say": "爆款标题不是想出来的，是套出来的。", "title": "爆款标题", "subtitle": "不是想出来的，是套出来的" },
+  { "type": "point", "say": "新手最常犯两个错：标题太长，还有不说人话。", "heading": "新手两个错", "points": "标题太长|不说人话" },
+  { "type": "intro", "say": "我是阿青，每天一个写作小技巧。" },
+  { "type": "chapter", "n": 1 },
+  { "type": "flow", "say": "先找对标，再拆结构。", "title": "怎么选题", "steps": "找对标|拆结构" },
+  { "type": "keyword", "say": "记住，好标题的核心是反差。", "text": "好标题的核心是 [反差]" },
+  { "type": "chapter", "n": 2 },
+  { "type": "mindmap", "say": "开头有三种写法：提问、数字、故事。", "center": "三种开头", "branches": "提问|数字|故事" },
+  { "type": "number", "say": "前三秒决定了八成的完播率。", "label": "前三秒决定完播率", "value": 80, "suffix": "%" },
+  { "type": "recap", "say": "这两步你都会了。" },
+  { "type": "follow", "say": "想看更多就点个关注。", "line": "想看更多？" }
+ ]
+}

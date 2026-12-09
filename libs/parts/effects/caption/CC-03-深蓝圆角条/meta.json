@@ -1,0 +1,28 @@
+{
+  "id": "CC-03",
+  "name": "深蓝圆角条",
+  "scene": "caption",
+  "description": "深蓝底白字，关键词换成浅珊瑚。比黑条柔和一点。",
+  "fits": "全片跟着口播走的字幕，关键词会变色",
+  "prompt": "用【深蓝圆角条】",
+  "duration": 2.57,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 C3",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

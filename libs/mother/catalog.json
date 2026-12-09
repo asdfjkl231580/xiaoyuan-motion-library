@@ -1,0 +1,61 @@
+{
+  "version": "2.1.0",
+  "updated_at": "2026-12-03",
+  "owner": "小源 (KenYuanLin)",
+  "total_count": 32,
+  "compatible_agents": ["Claude Code", "Codex", "Antigravity", "HyperFrames"],
+  "skins": [
+    { "id": "dark-cinema", "name": "深色电影 & 超级科幻", "count": 21 },
+    { "id": "github-pro", "name": "GitHub 顶流开源新流派", "count": 8 },
+    { "id": "swiss-brutalist", "name": "瑞士新粗野 · 黑黄杂志", "count": 1 },
+    { "id": "y2k-glitch", "name": "Y2K 复古弹窗 · 酸性反杀", "count": 1 },
+    { "id": "apple-keynote", "name": "Apple 纯白发布会 · 极简神奇移动", "count": 1 }
+  ],
+  "scenes": [
+    { "id": "A", "name": "爆点开场" },
+    { "id": "B", "name": "观点反转 & 痛点重击" },
+    { "id": "C", "name": "数据核爆 & 商业实证" },
+    { "id": "D", "name": "逻辑拆解 & 结构推进" },
+    { "id": "E", "name": "真人实拍 & 界面联动" },
+    { "id": "F", "name": "品牌卡 & 电影级收尾转化" }
+  ],
+  "items": [
+    { "id": "A01", "name": "7帧快闪 + 双残影巨字砸屏", "skin": "dark-cinema", "scene": "A", "treatment": "cover", "peakT": 2.6, "dur": 4.8, "desc": "0.0 秒极速快闪破冰，双色残影巨字伴随震屏砸落。" },
+    { "id": "A02", "name": "量子全息扫描解密开场", "skin": "dark-cinema", "scene": "A", "treatment": "cover", "peakT": 2.9, "dur": 5.0, "desc": "科幻青色全息扫描线 + 字符矩阵乱码逐字解码锁死主题。" },
+    { "id": "A03", "name": "高能激光对角线切割黑金装甲", "skin": "dark-cinema", "scene": "A", "treatment": "cover", "peakT": 2.8, "dur": 4.8, "desc": "熔岩激光斜切黑金装甲板，爆出高能火花露出爆点标题。" },
+    { "id": "W4_2", "name": "Win98 复古报错连环弹窗 → 酸性接管", "skin": "y2k-glitch", "scene": "A", "treatment": "cover", "peakT": 3.0, "dur": 4.8, "desc": "三连 Win98 像素警告框叠加制造紧迫感，随后被黑底酸性绿荧光大字强行接管反杀。" },
+    { "id": "GH11", "name": "高定遮罩上推 + 弧形路径字 + 瞬间反色", "skin": "github-pro", "scene": "A", "treatment": "cover", "peakT": 2.9, "dur": 4.8, "source": "iart-ai/kinetic-typography", "desc": "0% 荧光发光！SVG 弧形流动字 + 底线精准裁切抬升 + 瞬间黑白反色切换，对标商业大片。" },
+
+    { "id": "B01", "name": "激光红斩劈碎旧认知 → 喷泉新判", "skin": "dark-cinema", "scene": "B", "treatment": "cover", "peakT": 3.0, "dur": 5.0, "desc": "红色高能光刃斜劈旧观点碎裂飞散，金火喷泉托举新判断。" },
+    { "id": "B03", "name": "3D 巨石砸翻认知天平 + 火星", "skin": "dark-cinema", "scene": "B", "treatment": "cover", "peakT": 3.1, "dur": 5.0, "desc": "物理杠杆天平失衡倾覆，核心筹码砸落溅起物理火星。" },
+    { "id": "B04", "name": "视觉撕裂双屏对撞 + 闪电 VS", "skin": "dark-cinema", "scene": "B", "treatment": "cover", "peakT": 2.9, "dur": 4.9, "desc": "左右对立双屏高速相撞，中线裂出高压电弧 VS 符号。" },
+    { "id": "W3_1", "name": "黑黄双跑马灯 + 粗黑框网格硬切", "skin": "swiss-brutalist", "scene": "B", "treatment": "cover", "peakT": 2.9, "dur": 5.0, "desc": "上下黑黄高速滚动宣言条 + 四象限不对称瑞士粗黑框网格硬切，零模糊强态度。" },
+    { "id": "W5_1", "name": "Apple Keynote 纯白神奇移动换词", "skin": "apple-keynote", "scene": "B", "treatment": "cover", "peakT": 2.8, "dur": 4.8, "desc": "纯白留白舞台，旧概念柔焦推走，核心新词渐变放大落定，极致克制高级。" },
+    { "id": "GH01", "name": "Dan Koe 极简黑白复利分形树", "skin": "github-pro", "scene": "B", "treatment": "cover", "peakT": 3.1, "dur": 4.9, "source": "claude-animation-skills/dan-koe", "desc": "纯黑底 + 1.5px 白线，一个白点长出 8 层二进制分形树 + 末梢光点呼吸，海外认知哲学号顶流画风。" },
+    { "id": "GH05", "name": "极简几何点阵磁力瞬间对齐", "skin": "github-pro", "scene": "B", "treatment": "cover", "peakT": 2.9, "dur": 4.8, "source": "claude-animation-skills/minimalistic-graphics", "desc": "96 个杂乱内耗灰点在磁场瞬间对齐成笔直箭头，纯白极简风演绎方向大于努力。" },
+
+    { "id": "C01", "name": "320px 烫金巨字飙升 + 火焰喷泉", "skin": "dark-cinema", "scene": "C", "treatment": "cover", "peakT": 2.8, "dur": 4.8, "desc": "超大烫金数字卡词狂飙到位，底部金色粒子火焰喷涌。" },
+    { "id": "C02", "name": "全息 3D 能量柱阵列对比", "skin": "dark-cinema", "scene": "C", "treatment": "cover", "peakT": 3.0, "dur": 5.0, "desc": "多组透视 3D 能量柱冲天升起，碾压式展示前后数据落差。" },
+    { "id": "C03", "name": "战斗机驾驶舱 HUD 仪表盘报警", "skin": "dark-cinema", "scene": "C", "treatment": "cover", "peakT": 2.9, "dur": 5.0, "desc": "科幻仪表指针冲入红区报警，直观呈现转化率/风险阈值。" },
+    { "id": "C04", "name": "霓虹指数拐点曲线 + 火星爆发", "skin": "dark-cinema", "scene": "C", "treatment": "cover", "peakT": 3.0, "dur": 5.0, "desc": "SVG 霓虹指数曲线沿路径飞升，在拐点爆出火花与关键里程碑。" },
+    { "id": "C05", "name": "3D 机械翻牌里程表 + 震屏落定", "skin": "dark-cinema", "scene": "C", "treatment": "cover", "peakT": 3.0, "dur": 4.9, "desc": "机场机械翻牌式数字高速滚动，末位震屏卡死。" },
+    { "id": "GH10", "name": "左侧参数滑块实时驱动右侧数据飙升", "skin": "github-pro", "scene": "C", "treatment": "cover", "peakT": 3.0, "dur": 4.9, "source": "hyperframes/panel-edit-live-sync", "desc": "双栏联动控制台：拖动滑块实时调参，右侧完播率曲线与柱图同步暴涨。" },
+
+    { "id": "D02", "name": "神经网络节点光脉冲传导闭环", "skin": "dark-cinema", "scene": "D", "treatment": "cover", "peakT": 3.0, "dur": 5.0, "desc": "多节点系统拓扑图依次点亮，高能光脉冲沿连线跑通闭环。" },
+    { "id": "D03", "name": "全息蓝图三核能量磁吸咬合", "skin": "dark-cinema", "scene": "D", "treatment": "cover", "peakT": 3.0, "dur": 5.0, "desc": "三枚核心模块旋转磁吸咬合成完整引擎，适合讲三步法/三角模型。" },
+    { "id": "D05", "name": "思维盲区科幻声呐雷达扫描", "skin": "dark-cinema", "scene": "D", "treatment": "cover", "peakT": 3.0, "dur": 5.0, "desc": "声呐雷达扇面旋转扫描，精准锁定并高亮隐藏盲区坐标。" },
+    { "id": "GH02", "name": "3D 立体分层爆炸结构拆解", "skin": "github-pro", "scene": "D", "treatment": "cover", "peakT": 3.2, "dur": 5.0, "source": "claude-animation-skills/breakdown", "desc": "如拆 iPhone 般把爆款切片在 3D 空间分层拉升拆解成 5 层，并拉出工程引线标注。" },
+    { "id": "GH04", "name": "3D 等高线地形航线追踪地图", "skin": "github-pro", "scene": "D", "treatment": "cover", "peakT": 3.2, "dur": 5.0, "source": "claude-animation-skills/map-route", "desc": "矢量等高线地图 + 虚拟相机跟随金色航线飞跃三个里程碑坐标，讲成长/商业路线绝杀。" },
+    { "id": "GH09", "name": "超大无限白板一镜到底镜头穿梭", "skin": "github-pro", "scene": "D", "treatment": "cover", "peakT": 3.3, "dur": 5.0, "source": "hyperframes/spatial-pan-stations", "desc": "4200px 宽无限画布，虚拟摄影机零硬切丝滑推拉穿梭 3 个站点，一镜讲透商业闭环。" },
+
+    { "id": "E01", "name": "3D 网页狙击弹大 + 放大镜 + 红章", "skin": "dark-cinema", "scene": "E", "treatment": "cover", "peakT": 3.1, "dur": 5.0, "desc": "真实产品/网页截图 3D 弹出，光学放大镜扫过细节并重盖红章。" },
+    { "id": "E02", "name": "真人实拍 · 钢铁侠式 AR 战术 HUD", "skin": "dark-cinema", "scene": "E", "treatment": "overlay", "peakT": 2.9, "dur": 5.0, "desc": "在真人实拍画面上叠加透明 AR 战术追踪框与动态数据指标（严格避开人脸）。" },
+    { "id": "E03", "name": "微信 / AI 高情商对话激光反杀", "skin": "dark-cinema", "scene": "E", "treatment": "cover", "peakT": 3.1, "dur": 5.0, "desc": "真实聊天泡泡逐条弹出，激光划出关键反转回复。" },
+    { "id": "E04", "name": "真人丝滑缩屏画中画 + 能量步轨", "skin": "dark-cinema", "scene": "E", "treatment": "overlay", "peakT": 3.0, "dur": 5.0, "desc": "口播真人丝滑缩放退居左侧画中画，右侧同步展开多步拆解清单。" },
+    { "id": "E05", "name": "爆款手机通知瀑布 + 实时监控屏", "skin": "dark-cinema", "scene": "E", "treatment": "cover", "peakT": 3.0, "dur": 5.0, "desc": "手机成交/涨粉通知如瀑布倾泻，右侧实时大屏刷新业务数据。" },
+    { "id": "GH07", "name": "AI 命令框实时输入 → 流式生成卡片", "skin": "github-pro", "scene": "E", "treatment": "cover", "peakT": 3.2, "dur": 5.0, "source": "hyperframes/prompt-type-submit-generate", "desc": "苹果风悬浮输入框逐字打字提交，上滑并流式吐出 3 张结构化执行结果卡。" },
+
+    { "id": "F01", "name": "300 粒子引力涡旋 → 真人品牌卡", "skin": "dark-cinema", "scene": "F", "treatment": "cover", "peakT": 3.2, "dur": 5.2, "desc": "300 颗粒子引力螺旋向中心坍缩，爆闪凝结成真人高质感品牌名片。" },
+    { "id": "F04", "name": "深空粒子星云 → 光标点赞关注爆", "skin": "dark-cinema", "scene": "F", "treatment": "cover", "peakT": 3.1, "dur": 5.0, "desc": "深空粒子星云中，鼠标光标精准点击关注/点赞触发强引导光爆。" }
+  ]
+}

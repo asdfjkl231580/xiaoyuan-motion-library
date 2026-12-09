@@ -1,0 +1,55 @@
+{
+  "id": "CM-02",
+  "name": "大字 + 箭头 + 评论框",
+  "scene": "comment",
+  "description": "超大的关键词压在画面上，下面一个粗箭头一直往下点；接着一条评论框自己打出这个词，按下发送变成「已发送」。",
+  "fits": "引导评论区留言某个词来领资料。",
+  "prompt": "用【大字 + 箭头 + 评论框】，小字「{kicker}」，要留言的词「{word}」，按钮写「{button}」，发送后显示「{done}」",
+  "duration": 4,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [
+    "评论",
+    "箭头",
+    "打字"
+  ],
+  "params": [
+    {
+      "id": "kicker",
+      "type": "string",
+      "label": "上面的小字",
+      "default": "评论区留言"
+    },
+    {
+      "id": "word",
+      "type": "string",
+      "label": "要留言的词（1–4 个字）",
+      "default": "出片"
+    },
+    {
+      "id": "button",
+      "type": "string",
+      "label": "按钮文字",
+      "default": "发送"
+    },
+    {
+      "id": "done",
+      "type": "string",
+      "label": "发送后的文字",
+      "default": "✓ 已发送"
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "light-mag",
+    "dark-glow"
+  ],
+  "origin": "视频号选片 Q2",
+  "tier": "free",
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+/* K05 纸张拼贴 */
+.k05 { font-family: 'Noto Serif SC', serif; color: #111; background: #d8c6a2; }
+.k05 .tex { position: absolute; left: 0; top: 0; opacity: .5; mix-blend-mode: multiply; z-index: 40; pointer-events: none; }
+.k05 .sh { position: absolute; left: 0; top: 0; filter: drop-shadow(5px 9px 0 rgba(40,25,5,.28)); }
+.k05 .pp { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 900; }
+.k05 .dot { background-image: radial-gradient(#00000055 28%, transparent 30%); background-size: 22px 22px; border-radius: 50%; }
+.k05 .pin { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff8a8a, #c1121f 60%); box-shadow: 4px 8px 0 rgba(0,0,0,.3); }
+.k05 b { font-weight: 900; }
+.k05 .sub { width: fit-content; right: 0; margin: 0 auto; padding: 8px 44px; background: #f7f2e6; font-size: 54px; font-weight: 900; box-shadow: 5px 8px 0 rgba(40,25,5,.28); bottom: 56px; }

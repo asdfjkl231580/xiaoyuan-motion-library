@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh" data-composition-variables='[{"id": "label", "type": "string", "label": "上面的小字", "default": "从丢文稿到出片"}, {"id": "value", "type": "string", "label": "目标数字", "default": "20"}, {"id": "unit", "type": "string", "label": "单位", "default": "分钟"}, {"id": "compare", "type": "string", "label": "两条对比：名称:显示的字:数值，用 | 隔开（可留空）", "default": "以前自己剪一条:4 小时:240|这条:20 分钟:20"}, {"id": "sBg", "type": "color", "label": "皮肤·sBg", "default": "#F6F7FB"}, {"id": "sHalo1", "type": "color", "label": "皮肤·sHalo1", "default": "#4C6FFF29"}, {"id": "sHalo2", "type": "color", "label": "皮肤·sHalo2", "default": "#FF5A3621"}, {"id": "sGrid", "type": "color", "label": "皮肤·sGrid", "default": "#00000000"}, {"id": "sFg", "type": "color", "label": "皮肤·sFg", "default": "#161A24"}, {"id": "sMuted", "type": "color", "label": "皮肤·sMuted", "default": "#687087"}, {"id": "sAccent", "type": "color", "label": "皮肤·sAccent", "default": "#FF5A36"}, {"id": "sAccent2", "type": "color", "label": "皮肤·sAccent2", "default": "#4C6FFF"}, {"id": "sPanel", "type": "color", "label": "皮肤·sPanel", "default": "#FFFFFF"}, {"id": "sGlow", "type": "color", "label": "皮肤·sGlow", "default": "#00000000"}, {"id": "sOnAccent", "type": "color", "label": "皮肤·sOnAccent", "default": "#FFFFFF"}, {"id": "sMark", "type": "color", "label": "皮肤·sMark", "default": "#FFC629"}]'>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>NM-02 数字滚动 + 对比条</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head>
+<body>
+<style>
+/* 颜色只来自皮肤变量；下面是没有外部皮肤时的默认值 */
+:root { --sBg:#F6F7FB; --sHalo1:#4C6FFF29; --sHalo2:#FF5A3621; --sGrid:#00000000; --sFg:#161A24; --sMuted:#687087; --sAccent:#FF5A36; --sAccent2:#4C6FFF; --sPanel:#FFFFFF; --sGlow:#00000000; --sOnAccent:#FFFFFF; --sMark:#FFC629; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Black.otf"); font-weight: 900; }
+@font-face { font-family: "NSC"; src: url("assets/fonts/NotoSansSC-Bold.otf"); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow: hidden; background: var(--sBg); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "NSC", sans-serif; color: var(--sFg); }
+.fx-bg { position: absolute; inset: 0; background: radial-gradient(circle at 80% 15%, var(--sHalo1), transparent 45%), radial-gradient(circle at 12% 90%, var(--sHalo2), transparent 42%), var(--sBg); }
+.fx-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--sGrid) 2px, transparent 2px), linear-gradient(90deg, var(--sGrid) 2px, transparent 2px); background-size: 7.4vmin 7.4vmin; }
+.fx-dot { position: absolute; left: -0.6vmin; top: -0.6vmin; width: 1.2vmin; height: 1.2vmin; border-radius: 50%; background: var(--sAccent2); box-shadow: 0 0 1.6vmin var(--sAccent2); opacity: 0; }
+.fx-dot.c { background: var(--sAccent); box-shadow: 0 0 1.6vmin var(--sAccent); }
+#NM-02-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 2vmin; padding: 0 8vmin; }
+#NM-02-lab { font-size: 5.4vmin; font-weight: 900; color: var(--sMuted); }
+#NM-02-row { display: flex; align-items: baseline; gap: 2.4vmin; font-weight: 900; line-height: 1; }
+#NM-02-num { font-size: 44vmin; letter-spacing: -0.03em; color: var(--sAccent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#NM-02-unit { font-size: 11vmin; }
+#NM-02-cmp { display: flex; flex-direction: column; gap: 3.4vmin; margin-top: 4vmin; }
+.NM-02-c { display: flex; flex-direction: column; gap: 1.2vmin; }
+.NM-02-cn { display: flex; justify-content: space-between; font-size: 4.6vmin; font-weight: 900; }
+.NM-02-tr { position: relative; height: 4.4vmin; }
+.NM-02-bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 1vmin; background: color-mix(in srgb, var(--sMuted) 45%, transparent); }
+.NM-02-c.hot .NM-02-bar { background: var(--sAccent); }
+.NM-02-c.hot .NM-02-cn { color: var(--sAccent); }
+</style>
+
+<div id="root" data-composition-id="NM-02" data-start="0" data-width="1080" data-height="1920" data-duration="4">
+  <div class="fx-bg"></div><div class="fx-grid"></div>
+  <div id="NM-02-r" style="position:absolute;inset:0 0 var(--safeB, 0px) 0">
+  <div id="NM-02-wrap"><div id="NM-02-lab"></div><div id="NM-02-row"><div id="NM-02-num"></div><div id="NM-02-unit"></div></div><div id="NM-02-cmp"></div></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ID = "NM-02";
+  const DEF = {"label": "从丢文稿到出片", "value": "20", "unit": "分钟", "compare": "以前自己剪一条:4 小时:240|这条:20 分钟:20"}; /*DEF*/
+  const hv = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+  const V = Object.assign({}, DEF); Object.keys(DEF).forEach((k) => { if (hv[k] != null && hv[k] !== "") V[k] = hv[k]; });
+  const R = document.getElementById(ID + "-r");
+
+  // 画面底部可以留一段不放内容（配方用 --safeB 指定），H 是实际能用的高度
+  const W = window.innerWidth, H = R.clientHeight || window.innerHeight, vmin = Math.min(W, window.innerHeight) / 100, P = window.innerHeight > W;
+  const $ = (s) => document.getElementById(ID + "-" + s);
+  const mk = (cls, parent, html) => { const d = document.createElement("div"); if (cls) d.className = cls; if (html != null) d.innerHTML = html; parent.appendChild(d); return d; };
+  const list = (s) => String(s).split("|").map((x) => x.trim()).filter(Boolean);
+  const nums = (s) => String(s || "").split("|").map(Number).filter((x) => !isNaN(x));
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  // 按序号算出来的「随机数」，每次渲染都一样
+  const rnd = (i, k) => { const x = Math.sin(i * 127.1 + (k || 0) * 311.7) * 43758.5453; return x - Math.floor(x); };
+  function burst(tl, x, y, t, n, spread, alt) {
+    for (let i = 0; i < n; i++) {
+      const d = mk("fx-dot" + (alt && i % 2 ? " c" : alt ? "" : " c"), R), ang = rnd(i, x + y) * Math.PI * 2, dist = spread * (0.4 + rnd(i, 9));
+      tl.fromTo(d, { x: x, y: y, opacity: 1, scale: 1.4 }, { x: x + Math.cos(ang) * dist, y: y + Math.sin(ang) * dist, opacity: 0, scale: 0.3, duration: 0.8 + rnd(i, 5) * 0.4, ease: "power2.out", immediateRender: false }, t);
+    }
+  }
+  function shake(tl, el, t) { tl.fromTo(el, { x: 0, y: 0 }, { keyframes: [{ x: -1.4 * vmin, y: 0.8 * vmin, duration: 0.04 }, { x: 1.1 * vmin, y: -0.7 * vmin, duration: 0.04 }, { x: -0.6 * vmin, y: 0.3 * vmin, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }], immediateRender: false }, t); }
+  function build() {
+    const tl = gsap.timeline({ paused: true });
+
+    const target = parseFloat(String(V.value).replace(/,/g, "")) || 0, dec = (String(V.value).split(".")[1] || "").length;
+    const fmt = (v) => (dec ? v.toFixed(dec) : String(Math.round(v))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    $("lab").textContent = V.label; $("unit").textContent = V.unit || "";
+    const dn = [...fmt(target)].length; if (dn > 2) $("num").style.fontSize = Math.max(16, 44 * 2.3 / dn) + "vmin";
+    $("num").textContent = fmt(target); $("num").style.minWidth = $("num").getBoundingClientRect().width + "px"; $("num").textContent = fmt(0);
+    tl.fromTo($("lab"), { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.03);
+    tl.fromTo($("row"), { opacity: 0, y: 3 * vmin }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.08);
+    const o = { v: 0 };
+    tl.fromTo(o, { v: 0 }, { v: target, duration: 0.7, ease: "power2.out", onUpdate: () => { $("num").textContent = fmt(o.v); } }, 0.1);
+    tl.fromTo($("row"), { scale: 1 }, { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, transformOrigin: "0% 80%", immediateRender: false }, 0.8);
+    const rows = list(V.compare).map((r) => r.split(":")), mx = Math.max(...rows.map((r) => parseFloat(r[2]) || 0), 1);
+    rows.forEach((r, i) => {
+      const d = mk("NM-02-c" + (i === rows.length - 1 ? " hot" : ""), $("cmp"), '<div class="NM-02-cn"><span>' + esc(r[0] || "") + "</span><span>" + esc(r[1] || "") + '</span></div><div class="NM-02-tr"><div class="NM-02-bar"></div></div>');
+      d.querySelector(".NM-02-bar").style.width = Math.max(5, (parseFloat(r[2]) || 0) / mx * 100) + "%";
+      tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.95 + i * 0.4);
+      tl.fromTo(d.querySelector(".NM-02-bar"), { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 1.0 + i * 0.4);
+    });
+    tl.to({}, { duration: 0.01 }, 4 - 0.01);
+    window.__timelines = window.__timelines || {};
+    window.__timelines[ID] = tl;
+  }
+  // 等字体到位再排版，量出来的位置才准
+  const ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 16px "NSC"'), document.fonts.load('700 16px "NSC"')]) : Promise.resolve();
+  ready.then(build, build);
+})();
+</script>
+</body>
+</html>

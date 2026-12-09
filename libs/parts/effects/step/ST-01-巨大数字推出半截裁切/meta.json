@@ -1,0 +1,28 @@
+{
+  "id": "ST-01",
+  "name": "巨大数字推出、半截裁切",
+  "scene": "step",
+  "description": "“01”大到出框，从下面推上来，只露一大半，右边标题被色块擦出。杂志感最强。",
+  "fits": "每一步开头出现的大编号",
+  "prompt": "用【巨大数字推出、半截裁切】",
+  "duration": 1.8,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 S1",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

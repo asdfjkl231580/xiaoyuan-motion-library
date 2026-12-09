@@ -1,0 +1,28 @@
+{
+  "id": "CC-02",
+  "name": "白卡片 + 阴影",
+  "scene": "caption",
+  "description": "圆角白卡片、黑字、轻阴影，关键词珊瑚色。跟科技卡片最搭。",
+  "fits": "全片跟着口播走的字幕，关键词会变色",
+  "prompt": "用【白卡片 + 阴影】",
+  "duration": 2.57,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 C2",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

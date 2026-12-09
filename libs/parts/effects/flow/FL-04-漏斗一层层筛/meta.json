@@ -1,0 +1,51 @@
+{
+  "id": "FL-04",
+  "name": "漏斗一层层筛",
+  "scene": "flow",
+  "description": "一个上宽下窄的漏斗，一层一层从上面落下来接上，每层写着名字和数字，数字跟着跳出来；最底下那层是主色，落下时迸出星火。",
+  "fits": "讲「越筛越少」：多少人看到、多少人点进来、最后多少人留下。2–5 层。",
+  "prompt": "用【漏斗一层层筛】，标题「{title}」，每层是「{stages}」",
+  "duration": 4.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "流程",
+    "漏斗",
+    "数字"
+  ],
+  "params": [
+    {
+      "id": "title",
+      "type": "string",
+      "label": "标题（可留空）",
+      "default": "100 个人刷到，最后剩几个"
+    },
+    {
+      "id": "stages",
+      "type": "string",
+      "label": "每层写成 名称:数字，用 | 隔开，从上到下",
+      "default": "刷到:100|点开:32|看完:11|关注:3"
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "label": "每一项出现的秒数，用 | 隔开；不填就按固定间隔出",
+      "default": "",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 漏斗一层层筛",
+  "tier": "free",
+  "license": "MIT"
+}

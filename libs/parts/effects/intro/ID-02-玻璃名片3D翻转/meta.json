@@ -1,0 +1,25 @@
+{
+  "id": "ID-02",
+  "name": "玻璃名片 3D 翻转",
+  "scene": "intro",
+  "description": "一张发光的玻璃名片从背面（只有“根”字标志）3D 翻过来，正面是照片、名字和标语，翻完一道反光扫过卡面。",
+  "fits": "爆点之后 5 秒",
+  "prompt": "用【玻璃名片 3D 翻转】",
+  "duration": 3.0,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "portrait",
+  "mood": [
+    "高级"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 I2",
+  "tier": "free",
+  "license": "MIT"
+}

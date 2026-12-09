@@ -1,0 +1,25 @@
+{
+  "id": "KW-03",
+  "name": "光束底线",
+  "scene": "keyword",
+  "description": "关键词下面一条光束从左画到右，前端拖着一颗火花，画完整条还在微微发亮。最克制、最高级。",
+  "fits": "一句话里要人记住的那个词 / 那个数字",
+  "prompt": "用【光束底线】",
+  "duration": 3.5,
+  "aspect": [
+    "16:9"
+  ],
+  "needs": "text",
+  "mood": [
+    "俏皮"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "dark-glow"
+  ],
+  "origin": "教学选片 K3",
+  "tier": "free",
+  "license": "MIT"
+}

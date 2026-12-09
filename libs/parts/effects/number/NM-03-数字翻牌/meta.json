@@ -1,0 +1,28 @@
+{
+  "id": "NM-03",
+  "name": "数字翻牌",
+  "scene": "number",
+  "description": "两格黑色翻牌翻到“20”，跟片尾成绩板同一套语言。",
+  "fits": "“不到 20 分钟”这种要人记住的数字",
+  "prompt": "用【数字翻牌】",
+  "duration": 1.47,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "冲"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 D2",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ST-02",
+  "name": "数字翻牌",
+  "scene": "step",
+  "description": "黑色翻牌一格一格翻到“01”，像车站时刻表，标题跟着滑进来。",
+  "fits": "每一步开头出现的大编号",
+  "prompt": "用【数字翻牌】",
+  "duration": 1.73,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 S2",
+  "tier": "free",
+  "license": "MIT",
+  "lintWaived": [
+    "gsap_non_transform_motion"
+  ]
+}

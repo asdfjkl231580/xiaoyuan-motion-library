@@ -1,0 +1,52 @@
+{
+  "id": "FL-03",
+  "name": "循环圆环",
+  "scene": "flow",
+  "description": "几个环节围成一个圆，一颗光点沿着圆走，走到哪个环节，哪个就变成主色，走过的弧线留下一道亮边；最后回到起点，中间的字跳一下。",
+  "fits": "讲一个会一直转下去的循环：做完最后一步又回到第一步。3–6 个环节。",
+  "prompt": "用【循环圆环】，中间写「{center}」，环节是「{steps}」",
+  "duration": 5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳",
+    "高级"
+  ],
+  "tags": [
+    "流程",
+    "循环",
+    "圆环"
+  ],
+  "params": [
+    {
+      "id": "center",
+      "type": "string",
+      "label": "圆中间的字",
+      "default": "越做越好"
+    },
+    {
+      "id": "steps",
+      "type": "string",
+      "label": "环节，用 | 隔开，从正上方开始顺时针排",
+      "default": "发布|看数据|找问题|改一版"
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "label": "每一项出现的秒数，用 | 隔开；不填就按固定间隔出",
+      "default": "",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 循环圆环",
+  "tier": "free",
+  "license": "MIT"
+}

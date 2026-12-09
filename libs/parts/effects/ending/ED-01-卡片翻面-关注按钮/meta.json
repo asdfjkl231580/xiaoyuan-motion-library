@@ -1,0 +1,25 @@
+{
+  "id": "ED-01",
+  "name": "卡片翻面 + 关注按钮",
+  "scene": "ending",
+  "description": "“跑通 ✓”卡片翻面露出成绩，下面光标点“＋ 关注我”，按钮变成“✓ 已关注”带涟漪。",
+  "fits": "每集固定的结尾",
+  "prompt": "用【卡片翻面 + 关注按钮】",
+  "duration": 3.37,
+  "aspect": [
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [],
+  "params": [],
+  "level": "L1",
+  "skins": [
+    "light-mag"
+  ],
+  "origin": "视频号选片 E3",
+  "tier": "free",
+  "license": "MIT"
+}

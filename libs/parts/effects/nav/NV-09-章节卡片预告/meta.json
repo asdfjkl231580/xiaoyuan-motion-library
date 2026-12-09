@@ -1,0 +1,51 @@
+{
+  "id": "NV-09",
+  "name": "章节卡片预告",
+  "scene": "nav",
+  "description": "一句总起先出来，下面的章节卡片一张张翻进来排成几排，每张一个大编号加章节名。",
+  "fits": "正文开始前预告「这期讲哪几件事」，最多 8 章。",
+  "prompt": "用【章节卡片预告】，总起写「{title}」，章节是「{chapters}」",
+  "duration": 4.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "卡片",
+    "翻转",
+    "目录"
+  ],
+  "params": [
+    {
+      "id": "title",
+      "type": "string",
+      "label": "总起一句",
+      "default": "这一期讲 6 件事"
+    },
+    {
+      "id": "chapters",
+      "type": "string",
+      "label": "章节名，用 | 隔开",
+      "default": "注册登录|搜索项目|看懂界面|判断项目|找热门|让 AI 安装"
+    },
+    {
+      "id": "gap",
+      "type": "string",
+      "label": "每张卡间隔秒数",
+      "default": "0.22",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 章节卡片预告",
+  "tier": "free",
+  "license": "MIT"
+}

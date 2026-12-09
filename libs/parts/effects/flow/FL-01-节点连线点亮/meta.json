@@ -1,0 +1,51 @@
+{
+  "id": "FL-01",
+  "name": "节点连线点亮",
+  "scene": "flow",
+  "description": "几张步骤卡排成一排，先是暗的；讲到哪一步，连线就流过去，那张卡亮起来、描上主色边。",
+  "fits": "讲一件事的先后步骤：先做什么、再做什么、最后得到什么。最多 5 步。",
+  "prompt": "用【节点连线点亮】，标题「{title}」，步骤是「{steps}」",
+  "duration": 4.5,
+  "aspect": [
+    "16:9",
+    "9:16"
+  ],
+  "needs": "text",
+  "mood": [
+    "稳"
+  ],
+  "tags": [
+    "流程",
+    "节点",
+    "连线"
+  ],
+  "params": [
+    {
+      "id": "title",
+      "type": "string",
+      "label": "标题（可留空）",
+      "default": "一条视频是这样做出来的"
+    },
+    {
+      "id": "steps",
+      "type": "string",
+      "label": "步骤，用 | 隔开",
+      "default": "找选题|写文案|配声音|做画面"
+    },
+    {
+      "id": "cues",
+      "type": "string",
+      "label": "每一项出现的秒数，用 | 隔开；不填就按固定间隔出",
+      "default": "",
+      "optional": true
+    }
+  ],
+  "level": "L2",
+  "skins": [
+    "dark-glow",
+    "light-mag"
+  ],
+  "origin": "新做 2026-11-20 节点连线点亮",
+  "tier": "free",
+  "license": "MIT"
+}

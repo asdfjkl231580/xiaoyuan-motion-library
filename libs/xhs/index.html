@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動效菜單挑選</title>
+<style>
+:root{--bg:#0b0d13;--card:#11141d;--line:#232839;--tx:#e9ecf3;--mut:#8b95ad;--co:#FF6B4A;--ok:#2E9E5B;--bl:#3D8BFF}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"PingFang TC","PingFang SC",sans-serif}
+header,section,footer{max-width:1500px;margin:auto;padding:18px 20px}
+h1{margin:0 0 8px;font-size:26px}h2{margin:26px 0 4px;font-size:22px;border-left:6px solid var(--co);padding-left:12px}
+p{color:var(--mut);line-height:1.75;font-size:15px;margin:4px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:16px;margin-top:12px}
+.c{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px}
+.c[data-v="ok"]{border-color:var(--ok)}.c[data-v="alt"]{border-color:var(--bl)}.c[data-v="no"]{opacity:.45}
+.c h3{margin:2px 4px 8px;font-size:15px}.c h3 b{color:#F2B544;margin-right:6px}
+.f{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#07090F;display:block}
+.d{margin:8px 4px;font-size:13px;line-height:1.6;color:var(--mut);min-height:42px}
+.b{display:flex;gap:8px}.b button{flex:1;background:#1d2232;color:var(--tx);border:1px solid #33405c;border-radius:8px;padding:8px 4px;font-size:14px;cursor:pointer}
+.c[data-v="ok"] .ok{background:var(--ok);border-color:var(--ok)}.c[data-v="alt"] .alt{background:var(--bl);border-color:var(--bl)}.c[data-v="no"] .no{background:#7a2b2b;border-color:#7a2b2b}
+footer{position:sticky;bottom:0;background:rgba(11,13,19,.95);border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer button{background:var(--co);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
+textarea{flex:1;min-width:200px;height:44px;background:#0d1018;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;box-sizing:border-box}
+</style></head><body>
+<header><h1>動效菜單：請你挑</h1>
+<p>每一格是一個現有的動效，照影片的 10 個位置分組，滑到的那一格會自動播放。每格按一個鈕：<b style="color:#6fcf97">核准</b>（以後這個位置可以用）、<b style="color:#7fb0ff">備選</b>（偶爾換口味用）、<b style="color:#e88">不要</b>（下架）。沒按的我當作「沒意見，先當備選」。</p>
+<p>示範裡的文字都是假口播，只看動的方式和版式。全部選完，按最下面「複製我的選擇」，貼回對話給我。</p></header>
+<div id="m"></div>
+<footer><button id="cp">複製我的選擇</button><span id="st" style="color:var(--mut)"></span><textarea id="out" readonly placeholder="按上面的鈕，選擇會出現在這裡；也可以手動全選複製"></textarea></footer>
+<script>
+const G=[
+["A","開場爆點（0–3 秒）","全片最強的一個動作。",[
+ ["A1","字帶殘影砸進來","關鍵詞一個字一個字砸到鏡頭前，震屏炸粒子。適合一句很短的結論。"],
+ ["A2","人後大字灌色","你的照片在前，身後描邊大字從下往上灌滿顏色。適合主題詞。"],
+ ["A3","爆閃連切 → 落大字","0.3 秒一鏡連閃真實截圖和單字，最後落一句大字。適合「東西很多」。"],
+ ["A4","巨型數字飆升","一個大數字從 0 衝上去、粒子往上噴。適合開場就是一個狠數字。"],
+ ["A5","問句 + 紅章否定","先出一句大家以為的話，紅章「不用」砸下去。適合反常識開場。"]]],
+["B","說清楚這件事（3–10 秒）","講這件事跟觀眾有什麼關係。",[
+ ["B1","三張真實頁面依次彈出","念到哪張彈哪張，各貼標籤，最後蓋章。適合舉三個例子。"],
+ ["B2","扇形攤牌 → 網格","一疊截圖攤成扇形再鋪成網格，計數器跳動。適合講「量很多」。"],
+ ["B3","新舊對比滑桿","滑桿拉過去，舊畫面換成新畫面。適合前後對比。"],
+ ["B4","痛點氣泡","兩句觀眾的心聲氣泡彈出，接一句「你也是這樣嗎」。適合講痛點。"]]],
+["C","預告與暗號（10–20 秒）","說出看完能拿到什麼。",[
+ ["C1","發牌翻面 → 底部膠囊","章節牌飛入、翻面，收成底部常駐的章節導航。"],
+ ["C2","贈品清單 + 評論卡打暗號","左邊一條條列出贈品，右邊評論框打出暗號、迸星火。"],
+ ["C3","右上角暗號角標","開場 1 秒就出現的常駐小角標。"]]],
+["D","品牌卡","固定一句自我介紹。",[
+ ["D1","粒子聚合成人","上百顆光點聚成圓，照片浮現，名字凝出來。（目前固定用這個）"],
+ ["D2","聲波流進頭像","聲波被吸進頭像，名字升起。"],
+ ["D3","名片翻進來（新）","一張名片從側面翻進來，照片在左、名字在右，一道光掃過。穩重。"],
+ ["D4","逐字砸出名字（新）","小頭像先到，「根源」兩個大字一個一個砸下來，底下畫線、標語逐字出現。字最大。"],
+ ["D5","光圈畫圓揭開照片（新）","橘色光圈畫一圈，照片從圓心擴開，名字在下方逐字彈出。置中、對稱。"],
+ ["D6","左右分屏（新）","左半邊是大照片拉幕出現，右半邊名字、標語和三個定位標籤。照片最大。"]]],
+["E","章節轉場","每換一章用一次。",[
+ ["E1","章節號穿越","巨大的章節號衝向鏡頭穿過去，後面是章節標題。（目前固定用這個）"],
+ ["E2","膠囊點亮 + 章節標題","底部導航跳到下一格，中間升起章節名。比較安靜、比較快。"],
+ ["E3","斜色帶掃過（新）","橘、藍兩道斜色帶掃過全屏，掃完就是新章節的標題。最快、最乾脆。"],
+ ["E4","進度條走一格（新）","頂部五段進度條，這一格填滿，中間跳出「2 / 5」和章節名。觀眾知道看到哪了。"],
+ ["E5","翻牌換號（新）","左邊翻牌從 01 翻到 02，右邊章節名逐字出現。"],
+ ["E6","上一章收進角落（新）","上一章的畫面縮成小卡收到左下角打勾，新章節名從模糊拉近變清楚。有「講完一段」的感覺。"]]],
+["F","頁面講解（正文主力）","講真實網頁和操作。",[
+ ["F1","光標點擊 → 彈出放大卡","光標點一下，那一塊彈出來放大，貼說明標籤。（目前的主力）"],
+ ["F2","放大鏡","圓形放大鏡拉線連到原位置。適合看一個小數字、小細節。"],
+ ["F3","聊天發送","打一句話送出，對方逐行回覆。適合「跟 AI 說一句」。"],
+ ["F4","終端逐行打出","終端視窗一行行跑指令。適合安裝、跑命令。"],
+ ["F5","截圖視窗往下捲","整個頁面慢慢往下捲。適合「往下拉看內容」。"],
+ ["F6","真實頁內查找","瀏覽器自己反白選中的截圖，再彈出放大。適合「搜到了」。"],
+ ["F7","兩步依序點擊","同一頁上先點這裡、再點那裡，各彈一張卡。適合操作步驟。"]]],
+["G","重點標注","強調一個詞或一個數字。",[
+ ["G1","關鍵詞發光星火","關鍵詞變珊瑚色、彈一下、迸星火。"],
+ ["G2","數字飆升","數字從 0 衝到目標，粒子往上噴，一震定住。"],
+ ["G3","老虎機數字","數字像老虎機一格格轉停。"],
+ ["G4","劃掉舊數字 → 新數字","舊數字被紅線劃掉變淡，新數字彈出。適合「從 A 變成 B」。"],
+ ["G5","發光大印章","一個大章斜著砸在畫面上。適合強調或否定。"],
+ ["G6","膠囊依序點亮","三個並列的詞，念到哪個亮哪個。"],
+ ["G7","按鍵砸下","鍵帽從上方砸下、按下發光。適合快捷鍵。"],
+ ["G8","開關撥動","開關從左撥到右、變色。適合「換一種做法」。"],
+ ["G9","常駐打勾卡","左上小卡跨好幾鏡常駐，念到哪條勾哪條。適合「三個要點」分幾段講。"]]],
+["H","流程與關係","講 A 到 B、誰跟誰有關。",[
+ ["H1","流光連線","一條發光曲線從左卡流到右卡，光點跑過去。"],
+ ["H2","聲波流入","聲波條被吸進目標。適合「把聲音／資料送進去」。"],
+ ["H3","代碼瀑布 + 行數","背景代碼往下刷，前面數字跳。適合「AI 在幹活」。"],
+ ["H4","兩圓接通","兩個圓彈出，中間流光接通、貼標籤。適合講兩者的關係。"],
+ ["H5","圖標卡翻入","三張圖標卡依序翻進來。適合列工具。"]]],
+["I","收束","回扣開場，給一張帶得走的東西。",[
+ ["I1","清單逐條打勾","一條條打勾、光掃過。"],
+ ["I2","整屏截圖小抄","整屏總表逐行點亮，標「建議截圖保存」，念完靜止。"],
+ ["I3","標語甩開","第一行被甩出，第二行大字升起、關鍵詞點亮。適合金句。"],
+ ["I4","回扣開場大字","開場那句再砸一次。適合首尾呼應。"]]],
+["J","內容鉤子","最後 5–8 秒。",[
+ ["J1","關注按鈕光爆","頭像旁的「＋關注」被點成「✓ 已關注」，炸光。"],
+ ["J2","收納打包","幾張卡飛進文件夾，貼上暗號標籤。"],
+ ["J3","留言框打暗號送出","留言框打出暗號，光標點發送，光爆。"]]],
+["W","白底樣張 甲：暖白紙感","底色偏米白（#F4EFE6），像紙。六個你核准過的動效換成白底，只看整體感覺。這一組和下一組挑一種白就好。",[["W1","開場：人後大字灌色","同一個動效換成白底的樣子。","id=A2&th=warm"],["W2","品牌卡：左右分屏","照片不變，右半邊變白底黑字。","id=D6&th=warm"],["W3","轉場：進度條走一格","白底上珊瑚色更跳。","id=E4&th=warm"],["W4","講頁面：放大鏡","白色網頁截圖放在白底上，邊界靠陰影分開。","id=F2&th=warm"],["W5","收束：整屏小抄","白卡黑字，最像一張可以截圖帶走的紙。","id=I2&th=warm"],["W6","鉤子：收納打包","白卡飛進珊瑚色文件夾。","id=J2&th=warm"]]],
+["X","白底樣張 乙：冷白","底色偏冷的乾淨白（#F5F7FB），比較科技感。動效和上一組一樣。",[["X1","開場：人後大字灌色","同一個動效換成白底的樣子。","id=A2&th=cool"],["X2","品牌卡：左右分屏","照片不變，右半邊變白底黑字。","id=D6&th=cool"],["X3","轉場：進度條走一格","白底上珊瑚色更跳。","id=E4&th=cool"],["X4","講頁面：放大鏡","白色網頁截圖放在白底上，邊界靠陰影分開。","id=F2&th=cool"],["X5","收束：整屏小抄","白卡黑字，最像一張可以截圖帶走的紙。","id=I2&th=cool"],["X6","鉤子：收納打包","白卡飛進珊瑚色文件夾。","id=J2&th=cool"]]],
+["K","數字人版式","示範用現有的分身片段（靜音循環）。看人放多大、放哪裡。帶「白」的是同一版式放白底。",[
+ ["K1","開場露臉全屏","只在開場 0–20 秒用：人滿屏，大字壓在下方。正文不出鏡。最省點數。","id=K1"],
+ ["K2","左右分屏（黑底）","人佔左邊三分之一，右邊照常講頁面。適合觀點、經歷、廣告。","id=K2"],
+ ["K2w","左右分屏（白）","同上，白底。","id=K2&th=cool"],
+ ["K3","人像卡 + 要點（黑底）","人裝在一張圓角卡裡，右邊一條條出要點。黑底用這個比較不跳。","id=K3"],
+ ["K3w","人像卡 + 要點（白）","同上，白底。","id=K3&th=cool"],
+ ["K4","右下大圓頭（黑底）","比現在的小圓頭大一倍多，畫面還是主角。適合操作教學。","id=K4"],
+ ["K4w","右下大圓頭（白）","同上，白底。","id=K4&th=cool"],
+ ["K5","全程露臉 + 字卡（黑底）","人在右邊全程講，左邊字卡一張張出。適合故事、個人經歷。","id=K5"],
+ ["K5w","全程露臉 + 字卡（白）","同上，白底。","id=K5&th=cool"]]]];
+const m=document.getElementById("m"),KEY="menu-picks-v1";let P={};try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target;if(e.isIntersecting){if(!f.src)f.src=f.dataset.src}else if(f.src){f.removeAttribute("src")}}),{rootMargin:"150px"});
+G.forEach(([k,ti,sub,items])=>{const s=document.createElement("section");s.innerHTML=`<h2>${k}　${ti}</h2><p>${sub}</p><div class="g"></div>`;m.appendChild(s);
+ items.forEach(([id,n,d,qs])=>{const c=document.createElement("div");c.className="c";c.dataset.id=id;if(P[id])c.dataset.v=P[id];
+  c.innerHTML=`<h3><b>${id}</b>${n}</h3><iframe class="f" data-src="demo.html?${qs||"id="+id}"></iframe><div class="d">${d}</div><div class="b"><button class="ok">核准</button><button class="alt">備選</button><button class="no">不要</button></div>`;
+  ["ok","alt","no"].forEach(v=>c.querySelector("."+v).onclick=()=>{if(c.dataset.v===v){delete c.dataset.v;delete P[id]}else{c.dataset.v=v;P[id]=v}try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}show()});
+  s.querySelector(".g").appendChild(c);io.observe(c.querySelector("iframe"))})});
+function text(){const L={ok:"核准",alt:"備選",no:"不要"};return "動效菜單我的選擇：\n"+G.map(([k,ti,_,items])=>k+" "+ti.split("（")[0]+"："+items.map(([id])=>id+(P[id]?L[P[id]]:"未選")).join("、")).join("\n")}
+function show(){const n=Object.keys(P).length;document.getElementById("st").textContent=`已選 ${n} / ${G.reduce((a,g)=>a+g[3].length,0)}`;document.getElementById("out").value=text()}
+document.getElementById("cp").onclick=async()=>{show();const o=document.getElementById("out");o.select();try{await navigator.clipboard.writeText(o.value);document.getElementById("st").textContent="已複製，貼回對話給我"}catch(e){document.execCommand("copy");document.getElementById("st").textContent="已選取，請按複製"}};
+show();
+</script></body></html>
