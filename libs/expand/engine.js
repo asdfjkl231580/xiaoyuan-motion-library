@@ -8,10 +8,12 @@ const E = { o: (x) => 1 - Math.pow(1 - x, 3), i: (x) => x * x * x, io: (x) => x 
 const P = { k: "#0b0d14", w: "#f5f3ee", r: "#ff4d4f", o: "#ff8a3d", y: "#ffd23f", g: "#3ddc97", b: "#3d8bff", v: "#9b6bff", p: "#ff6fb5", c: "#22d3ee", gr: "#8a8f9c", pa: "#efe6d2", ink: "#1a1612" };
 const FT = '"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif', SF = '"Songti SC","Noto Serif SC",serif', MN = 'Menlo,Consolas,monospace', IM = 'Impact,"Arial Black",sans-serif', KT = '"Kaiti SC","KaiTi",serif', XK = '"Xingkai SC","Kaiti SC",serif', DD = 'Didot,"Playfair Display",Georgia,serif';
 const bg = (c, col) => { c.fillStyle = col; c.fillRect(0, 0, W, H); };
-// 换字：舞台网址带 &txt={"旧字":"新字"} 时，整段一样的字会被换掉
+// 换字：舞台网址带 &txt={"旧字":"新字"} 时，精确匹配或忽略空格匹配整段字都会被换掉
 const TXT = (() => { try { return JSON.parse(new URLSearchParams(location.search).get("txt") || "{}"); } catch (e) { return {}; } })();
-const tx = (c, s, x, y, z, col, al, f, w) => { s = TXT[s] != null ? TXT[s] : s; c.font = (w || 900) + " " + z + "px " + (f || FT); c.fillStyle = col || "#fff"; c.textAlign = al || "center"; c.textBaseline = "middle"; c.fillText(s, x, y); };
-const tw = (c, s, z, f, w) => { c.font = (w || 900) + " " + z + "px " + (f || FT); return c.measureText(s).width; };
+const TXT_NS = Object.fromEntries(Object.entries(TXT).map(([k, v]) => [String(k).replace(/\s+/g, ""), v]));
+const subTxt = (s) => { const str = String(s); if (TXT[str] != null) return TXT[str]; const ns = str.replace(/\s+/g, ""); return TXT_NS[ns] != null ? TXT_NS[ns] : str; };
+const tx = (c, s, x, y, z, col, al, f, w) => { s = subTxt(s); c.font = (w || 900) + " " + z + "px " + (f || FT); c.fillStyle = col || "#fff"; c.textAlign = al || "center"; c.textBaseline = "middle"; c.fillText(s, x, y); };
+const tw = (c, s, z, f, w) => { s = subTxt(s); c.font = (w || 900) + " " + z + "px " + (f || FT); return c.measureText(s).width; };
 const rr = (c, x, y, w, h, r, fill, stroke, lw) => { c.beginPath(); c.roundRect(x, y, w, h, r); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 4; c.stroke(); } };
 const ci = (c, x, y, r, fill, stroke, lw) => { c.beginPath(); c.arc(x, y, Math.max(r, 0), 0, PI2); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 4; c.stroke(); } };
 const arc = (c, x, y, r, a0, a1, col, lw) => { c.beginPath(); c.arc(x, y, r, a0, a1); c.strokeStyle = col; c.lineWidth = lw || 6; c.lineCap = "round"; c.stroke(); };
@@ -27,7 +29,7 @@ const vg = (c, a) => { const g = c.createRadialGradient(W / 2, H / 2, H * .35, W
 const lb = (c, p) => { const h = 140 * p; c.fillStyle = "#000"; c.fillRect(0, 0, W, h); c.fillRect(0, H - h, W, h); };
 const lg = (c, x0, y0, x1, y1, stops) => { const g = c.createLinearGradient(x0, y0, x1, y1); stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s)); return g; };
 const rg = (c, x, y, r0, r1, stops) => { const g = c.createRadialGradient(x, y, r0, x, y, r1); stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s)); return g; };
-const ty = (s, p) => Array.from(TXT[s] != null ? TXT[s] : s).slice(0, Math.round(Array.from(TXT[s] != null ? TXT[s] : s).length * cl(p))).join("");
+const ty = (s, p) => { const u = Array.from(subTxt(s)); return u.slice(0, Math.round(u.length * cl(p))).join(""); };
 const hsl = (h, s, l, a) => "hsla(" + h + "," + s + "%," + l + "%," + (a == null ? 1 : a) + ")";
 // 火柴人：(x,y) 是脚下，s 是身高，a 是手臂抬起的角度，w 是走路相位
 const man = (c, x, y, s, col, a = 0, w = 0) => { c.strokeStyle = col; c.lineWidth = s * .07; c.lineCap = "round"; ci(c, x, y - s * .86, s * .13, null, col, s * .07); c.beginPath(); c.moveTo(x, y - s * .73); c.lineTo(x, y - s * .35); const sw = Math.sin(w) * s * .16; c.moveTo(x, y - s * .35); c.lineTo(x - s * .14 + sw, y); c.moveTo(x, y - s * .35); c.lineTo(x + s * .14 - sw, y); c.moveTo(x, y - s * .64); c.lineTo(x - s * .22, y - s * .64 + Math.sin(-a + .9) * s * .26); c.moveTo(x, y - s * .64); c.lineTo(x + s * .24 * Math.cos(a), y - s * .64 - Math.sin(a) * s * .26); c.stroke(); };

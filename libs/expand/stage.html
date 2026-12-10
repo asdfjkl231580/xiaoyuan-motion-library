@@ -17,7 +17,7 @@ if(!fx){window.__err.push("没有这个动效 "+ID)}else{
   const T={THREE,scene,cam,ren,mat,
    box:(w,h,d,col,o)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(col,o)),sph:(r,col,o)=>new THREE.Mesh(new THREE.SphereGeometry(r,32,20),mat(col,o)),
    cyl:(r1,r2,h,col,n,o)=>new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,n||32),mat(col,o)),
-   lab:(s,col,sz)=>{const k=document.createElement("canvas");k.width=512;k.height=128;const x=k.getContext("2d");x.font="900 84px "+FT;x.fillStyle=col||"#fff";x.textAlign="center";x.textBaseline="middle";x.fillText(s,256,66);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(k),transparent:true}));sp.scale.set((sz||2)*4,sz||2,1);return sp},
+   lab:(s,col,sz)=>{s=subTxt(s);const k=document.createElement("canvas");k.width=512;k.height=128;const x=k.getContext("2d");x.font="900 84px "+FT;x.fillStyle=col||"#fff";x.textAlign="center";x.textBaseline="middle";x.fillText(s,256,66);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(k),transparent:true}));sp.scale.set((sz||2)*4,sz||2,1);return sp},
    pts:(arr,col,size)=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(arr,3));return new THREE.Points(g,new THREE.PointsMaterial({color:col,size:size||.08}))},
    add:(...m)=>{m.forEach(x=>scene.add(x));return m[0]}};
   try{up=fx.setup(T)}catch(e){window.__err.push("setup "+e.message)}

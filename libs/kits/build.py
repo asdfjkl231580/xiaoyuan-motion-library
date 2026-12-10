@@ -274,6 +274,11 @@ def render(work, segs, total, tag, name, outdir):
         print(tag, "渲染失败\n", (r.stdout + r.stderr)[-1500:]); return None
     outdir.mkdir(parents=True, exist_ok=True)
     final = outdir / f"{tag}-{name}.mp4"
+    if final.exists():
+        _n = 2
+        while final.with_name(f"{final.stem}_{_n}{final.suffix}").exists():
+            _n += 1
+        final = final.with_name(f"{final.stem}_{_n}{final.suffix}")
     if voice(segs, total, work / "voice.m4a"):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(work / "silent.mp4"), "-i", str(work / "voice.m4a"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-movflags", "+faststart", str(final)], check=True)
     else: shutil.copy(work / "silent.mp4", final)
@@ -295,12 +300,21 @@ def main():
     bad = [k for k in list(mix) if k not in SLOTS[:12]] + [v for v in mix.values() if v not in KITS]
     if bad: print("--mix 写法：位置=套组号，例如 hook=K10,flow=K07。认不出：", bad); sys.exit(1)
     ids = sorted(KITS) if "--all" in a else [opt("--kit") or "K03"]
-    outdir = Path(opt("--out")).resolve() if opt("--out") else HERE / "out" / spath.parent.name
+    out_base = (HERE / "out").resolve()
+    if opt("--out"):
+        _raw = Path(opt("--out"))
+        if _raw.is_absolute() or ".." in _raw.parts:
+            raise SystemExit(f"为防止越界写入，--out 只允许写在本文件夹的 out/ 内：{opt('--out')}")
+        outdir = (HERE / _raw).resolve() if _raw.parts and _raw.parts[0] == "out" else (out_base / _raw).resolve()
+        if outdir != out_base and out_base not in outdir.parents:
+            raise SystemExit(f"为防止越界写入，--out 只允许写在本文件夹的 out/ 内：{opt('--out')}")
+    else:
+        outdir = out_base / spath.parent.name
     times = None
     if "--snap" in a:
         v = opt("--snap"); times = [float(x) for x in v.split(",")] if v and re.match(r"^[\d.,]+$", v) else []
     for id in ids:
-        if id not in KITS: print("没有这一套：", id, "（免费版只带其中几套；用 --list 看手上有哪些）"); sys.exit(1)
+        if id not in KITS: print("没有这一套：", id, "（请用 --list 查看可用的套组编号 K01–K10）"); sys.exit(1)
         if "--bg" in a:
             work, *_ = build(spath, id, {}, KITS, True); run(["npx", "--yes", HF, "render", "-o", "bg.mp4"], cwd=work); print(id, "背景好了"); continue
         work, segs, total, tag, name = build(spath, id, mix, KITS)

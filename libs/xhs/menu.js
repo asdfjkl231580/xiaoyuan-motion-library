@@ -24,7 +24,7 @@ A3() { const end = flashCut([IMG("tsinghua.png"), bigWord("免", CO), IMG("llmco
 A4() { put("这个仓库的星星数", "left:0;right:0;top:250px;text-align:center;font-size:64px;font-weight:900;color:#B8C4DC;z-index:40", ""); countUp(430, 360, 544495, 0.5, 1.6, 280); },
 A5() { const t = put("学 AI 一定要会写代码？", "left:0;right:0;top:330px;text-align:center;font-size:130px;font-weight:900;z-index:30", ""); rise(t, 0.3); stamp("不用", 700, 520, 1.6, null, -8, "#FF4A4A"); tl.to(t, { opacity: 0.35, duration: 0.3 }, 1.8); burst(900, 620, 1.8, 40); },
 // ───── B 說清楚 ─────
-B1() { [["tsinghua.png", 90, 190, "清北名校课"], ["llmcourse.png", 680, 150, "AI 效率神器"], ["howtocook.png", 1270, 190, "做饭指南"]].forEach(([im, x, y, lb], i) => { const t = 0.3 + i * 1.1; const f = win(im, x, y, 560, 428, t); tl.to(f, { rotation: x < 600 ? -3 : x > 1200 ? 3 : 0, duration: 0.4 }, t + 0.5); chipAt(lb, x + 20, y + 450, t + 0.3, "rgba(61,139,255,.9)"); chipAt("免费开源", x + 330, y - 30, t + 0.45); }); stamp("全免费", 700, 660, 4.0, null, -6); },
+B1() { [["tsinghua.png", 90, 190, "公开课资料库"], ["llmcourse.png", 680, 150, "AI 实战路线图"], ["howtocook.png", 1270, 190, "创作效率手册"]].forEach(([im, x, y, lb], i) => { const t = 0.3 + i * 1.1; const f = win(im, x, y, 560, 428, t); tl.to(f, { rotation: x < 600 ? -3 : x > 1200 ? 3 : 0, duration: 0.4 }, t + 0.5); chipAt(lb, x + 20, y + 450, t + 0.3, "rgba(61,139,255,.9)"); chipAt("免费开源", x + 330, y - 30, t + 0.45); }); stamp("全免费", 700, 660, 4.0, null, -6); },
 B2() { fanToGrid(["tsinghua.png", "llmcourse.png", "howtocook.png", "clawd.png", "trending.png", "search_pet.png", "awesome.png", "ayangweb.png"].map(IMG), 0.3, 1.8, null, 400, 250); const c = put('<span class="cnum">0</span> 个项目', "left:120px;top:80px;font-size:70px;font-weight:900;z-index:60", ""); rise(c, 0.3); const o = { v: 0 }; tl.to(o, { v: 233, duration: 2.4, onUpdate: () => c.querySelector(".cnum").textContent = Math.round(o.v) }, 0.4); },
 B3() { const l = '<div style="position:relative;width:1200px;height:675px">' + IMG("old38_70.jpg") + '<div style="position:absolute;left:20px;top:16px;padding:6px 18px;border-radius:10px;background:#FF4A4A;font-size:30px;font-weight:900">以前</div></div>';
   const r = '<div style="position:relative;width:1200px;height:675px">' + IMG("new38_70.jpg") + '<div style="position:absolute;right:20px;top:16px;padding:6px 18px;border-radius:10px;background:#2E9E5B;font-size:30px;font-weight:900">现在</div></div>'; slider(l, r, 360, 170, 1200, 675, 0.3, 1.6); },
@@ -66,11 +66,11 @@ E5() { const flap = (txt, t, show) => { const e = put(txt, "left:330px;top:300px
   const sub = put("目标明确，直接搜", "left:880px;top:660px;font-size:52px;font-weight:900;color:#B8C4DC;z-index:30", ""); rise(sub, 2.3, 30); },
 E6() { tuckAway("trending.png", "✓ 第一招", "02", "关键词搜索", 0.1); },
 // ───── F 頁面講解 ─────
-F1() { const f = win("clawd.png", 160, 130, 1000, 760, 0.3); popOut(f, 1440, [1050, 300, 290, 92], 1.6, 4.2, 1180, 200, 600, "跟着 AI 干活状态切动作"); popOut(f, 1440, [1225, 188, 100, 30], 4.6, 7.5, 1300, 560, 380, "6.8k 星"); },
-F2() { const f = win("search_pet.png", 310, 120, 1300, 760, 0.3); lens(f, 1440, 400, 114, 1.6, 6.5, 1380, 300, 360, 3.0); chipAt("9.8k 个仓库", 1410, 690, 2.2); },
-F3() { chatSend("去 GitHub 帮我挑几个好用的桌宠，顺便介绍怎么用", "帮你挑好了 5 个：<br>① BongoCat　② clawd-on-desk<br>③ VPet ……每个都附了地址和安装步骤", 550, 200, 0.8, 2.4, null, "豆包 / Claude Code"); },
-F4() { terminal("zsh", ['<span style="color:#6FCF97">$</span> git clone https://github.com/ayangweb/BongoCat', "Cloning into 'BongoCat'...", "Receiving objects: 100% (4821/4821)", '<span style="color:#6FCF97">$</span> cd BongoCat && pnpm install', '<span style="color:' + CO + '">✔ 安装完成</span>'], 360, 220, 1200, 0.5, null, 0.7); },
-F5() { win("awesome.png", 360, 100, 1200, 800, 0.3, null, [4, 100]); chipAt("往下拉，看 README", 1180, 60, 1.2, "rgba(61,139,255,.9)"); },
+F1() { const f = win("clawd.png", 160, 130, 1000, 760, 0.3); popOut(f, 1440, [1050, 300, 290, 92], 1.6, 4.2, 1180, 200, 600, "跟着 AI 干活状态切动作"); popOut(f, 1440, [1225, 188, 100, 30], 4.6, 7.5, 1300, 560, 380, "6.8k 收藏"); },
+F2() { const f = win("search_pet.png", 310, 120, 1300, 760, 0.3); lens(f, 1440, 400, 114, 1.6, 6.5, 1380, 300, 360, 3.0); chipAt("9.8k 个模板", 1410, 690, 2.2); },
+F3() { chatSend("帮我挑几个好用的效率动效模板，顺便介绍怎么用", "帮你挑好了 5 个：<br>① 桌面状态助手　② 截图标注卡<br>③ 放大镜聚焦 ……每个都附了编号和用法", 550, 200, 0.8, 2.4, null, "AI 助手"); },
+F4() { terminal("zsh", ['<span style="color:#6FCF97">$</span> python3 render.py --pick 5,210 --shot', "Loading catalog.json (832 items)...", "Rendering preview frames (1920x1080)...", '<span style="color:#6FCF97">$</span> python3 render.py --pick 5,210 -o out/demo.mp4', '<span style="color:' + CO + '">✔ 渲染完成</span>'], 360, 220, 1200, 0.5, null, 0.7); },
+F5() { win("awesome.png", 360, 100, 1200, 800, 0.3, null, [4, 100]); chipAt("往下拉，看使用文档", 1180, 60, 1.2, "rgba(61,139,255,.9)"); },
 F6() { const g = win("awesome_cc_find.png", 140, 130, 1100, 764, 0.3); chipAt("Ctrl + F 页内查找", 1290, 200, 1.0, "rgba(61,139,255,.9)"); popOut(g, 1440, [160, 560, 840, 95], 2.0, 7, 1000, 400, 860, "浏览器自己反白选中的结果"); },
 F7() { const f = win("ayangweb.png", 160, 130, 1100, 760, 0.3); popOut(f, 1440, [560, 102, 150, 30], 1.4, 3.6, 1290, 220, 460, "① 先点这里"); popOut(f, 1440, [935, 102, 115, 30], 4.0, 7, 1290, 520, 420, "② 再点这里"); },
 // ───── G 重點標注 ─────
@@ -107,11 +107,11 @@ J2() { packUp(["GitHub 五招<br>寻宝小抄", "高级搜索<br>命令", "Aweso
 J3() { commentSend("这份清单我整理好了", "寻宝", 0.2, 1.9, 2.9); },
 // ───── K 數字人版式（示範片段是現有的「根源 -- 1」分身，靜音循環）─────
 K1() { mkAV(); avShow(0, "K1", 0.02); avTitle("一行代码看不懂", '也能把 <span style="color:' + CO + '">GitHub 挖空</span>', 0.4, 1.3); burst(900, 860, 1.6, 30); chipAt("评论区打「寻宝」领小抄", 1420, 50, 2.2); },
-K2() { mkAV(); avShow(0, "K2", 0.1); const f = win("search_pet.png", 720, 150, 1120, 720, 0.6); lens(f, 1440, 400, 114, 1.8, 6.5, 1400, 330, 320, 3.0); chipAt("9.8k 个仓库", 1380, 690, 2.6); },
+K2() { mkAV(); avShow(0, "K2", 0.1); const f = win("search_pet.png", 720, 150, 1120, 720, 0.6); lens(f, 1440, 400, 114, 1.8, 6.5, 1400, 330, 320, 3.0); chipAt("9.8k 个模板", 1380, 690, 2.6); },
 K3() { const c = put(AV("left:-472px;top:-40px;width:1600px;height:900px"), "left:120px;top:150px;width:560px;height:700px;border-radius:32px;overflow:hidden;border:5px solid rgba(255,255,255,.22);box-shadow:0 40px 110px rgba(0,0,0,.6);z-index:20", ""); pop(c, 0.2);
   const tg = put("根源", "left:150px;top:770px;padding:8px 28px;border-radius:14px;background:" + CO + ";font-size:38px;font-weight:900;color:#fff;z-index:24", ""); pop(tg, 0.7);
   put("挑开源项目，看三样", "left:790px;top:190px;font-size:76px;font-weight:900;z-index:30", ""); 
   ["看 Stars 星星数", "看最后更新时间", "看 Issues 讨论区"].forEach((x, i) => { const e = glass('<b style="color:' + CO + ';margin-right:24px">0' + (i + 1) + '</b>' + x, "left:790px;top:" + (340 + i * 150) + "px;padding:26px 44px;font-size:58px;font-weight:900;z-index:30"); rise(e, 1.0 + i * 0.9, 40); }); },
-K4() { mkAV(); const f = win("search_pet.png", 200, 110, 1280, 780, 0.3); lens(f, 1440, 400, 114, 1.6, 6.5, 1150, 240, 340, 3.0); chipAt("9.8k 个仓库", 1130, 620, 2.4); avShow(0, "K4", 0.5); },
+K4() { mkAV(); const f = win("search_pet.png", 200, 110, 1280, 780, 0.3); lens(f, 1440, 400, 114, 1.6, 6.5, 1150, 240, 340, 3.0); chipAt("9.8k 个模板", 1130, 620, 2.4); avShow(0, "K4", 0.5); },
 K5() { mkAV(); avShow(0, "K5", 0.02); avCards("为什么我只推荐这三个", [["免费", "不用付一分钱", 0.8], ["有人维护", "上周还在更新", 2.1], ["看得懂", "说明书有中文", 3.4]], 0.3); },
 };

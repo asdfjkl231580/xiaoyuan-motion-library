@@ -71,6 +71,31 @@ def concat(files, dst):
     lst = dst.with_suffix(".txt"); lst.write_text("".join(f"file '{f}'\n" for f in files), encoding="utf8")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(dst)], check=True); lst.unlink()
 
+def safe_out_path(raw, out_dir):
+    """把输出路径严格限制在本文件夹的 out/ 内，拒绝绝对路径和 .. 跳出目录。"""
+    base = out_dir.resolve()
+    if not raw:
+        return base / "pick.mp4"
+    p = Path(raw)
+    if p.is_absolute() or ".." in p.parts:
+        raise SystemExit(f"为防止越界写入，-o 只允许写在本文件夹的 out/ 内（不支持绝对路径或 ..）：{raw}")
+    cand = (H / p).resolve() if p.parts and p.parts[0] == "out" else (base / p).resolve()
+    if base not in cand.parents:
+        raise SystemExit(f"为防止越界写入，-o 只允许写在本文件夹的 out/ 内：{raw}")
+    cand.parent.mkdir(parents=True, exist_ok=True)
+    return cand
+
+def unique_path(dst):
+    """同名文件已存在时自动加序号另存（如 foo_2.mp4），避免静默覆盖。"""
+    if not dst.exists():
+        return dst
+    n = 2
+    while True:
+        cand = dst.with_name(f"{dst.stem}_{n}{dst.suffix}")
+        if not cand.exists():
+            return cand
+        n += 1
+
 def main():
     a = sys.argv[1:]; opt = lambda k: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else None
     if "--list" in a:
@@ -86,25 +111,35 @@ def main():
     picks = [int(x.strip().lstrip("#")) for x in opt("--pick").split(",") if x.strip()]
     bad = [n for n in picks if n not in ITEMS]
     if bad: print("没有这些编号：", bad, "（编号是 1 到", len(ITEMS), "）"); sys.exit(1)
-    txt = dict(x.split("=", 1) for x in opt("--text").split("|")) if opt("--text") else None
+    txt = None
+    if opt("--text"):
+        pairs = [x for x in opt("--text").split("|") if x.strip()]
+        if any("=" not in x for x in pairs):
+            raise SystemExit('--text 格式为 "旧字=新字|旧字2=新字2"，缺少 = 号')
+        txt = dict(x.split("=", 1) for x in pairs)
     out = H / "out"; out.mkdir(exist_ok=True)
+    final_dst = None if "--shot" in a else unique_path(safe_out_path(opt("-o"), out))
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         b = browser(pw); pg = b.new_page(viewport={"width": 1920, "height": 1080})
         if "--shot" in a:
             for n in picks:
                 it = ITEMS[n]
+                if it["kind"] == "none": print(f"#{n:03d} {it['name']} 仅保留源码、暂无示范，跳过"); continue
                 if it["kind"] != "iframe": print(f"#{n:03d} 的示范是视频，直接看 {it['preview']}"); continue
-                pg.goto(url_of(it, dur_of(it) * .7, txt)); pg.wait_for_timeout(700); pg.screenshot(path=str(out / f"{n:03d}.png")); print("截图在", out / f"{n:03d}.png")
+                shot_dst = unique_path(out / f"{n:03d}.png")
+                pg.goto(url_of(it, dur_of(it) * .7, txt)); pg.wait_for_timeout(700); pg.screenshot(path=str(shot_dst)); print("截图在", shot_dst)
             b.close(); return
+        tmp_clips = H / ".frames" / "_clips"; shutil.rmtree(tmp_clips, ignore_errors=True); tmp_clips.mkdir(parents=True, exist_ok=True)
         files = []
-        for n in picks:
-            it = ITEMS[n]; dst = out / f"{n:03d}.mp4"
+        for idx, n in enumerate(picks, 1):
+            it = ITEMS[n]; dst = tmp_clips / f"{idx:03d}_{n:03d}.mp4"
             if it["kind"] == "none": print(f"#{n:03d} {it['name']} 没有示范可以渲染，跳过"); continue
             s = clip(pg, it, dst, float(opt("--sec")) if opt("--sec") else None, txt=txt); files.append(dst); print(f"#{n:03d} {it['name']}  {s:.1f} 秒")
         b.close()
     if files:
-        dst = Path(opt("-o")).resolve() if opt("-o") else out / "pick.mp4"; concat(files, dst); print("好了 →", dst)
+        concat(files, final_dst); print("好了 →", final_dst)
+    shutil.rmtree(tmp_clips, ignore_errors=True)
 
 if __name__ == "__main__":
     main()
